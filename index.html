@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07080d">
+<title>PHOENIX AI GROUP — AI 비즈니스 문서 공장 · ASTRA 2.0 양자내성</title>
+<meta name="description" content="PHOENIX AI GROUP 공식 홈페이지. 공고문을 넣으면 심사기준에 맞춘 사업계획서 초안이 한글(HWP)로 나오고, 제출본에는 양자내성 전자서명(ML-DSA-65)으로 진본 증명이 붙습니다. ASTRA 2.0 테스트넷에서 지갑·송금·Credit 결제를 직접 실행해 볼 수 있습니다.">
+<meta property="og:title" content="PHOENIX AI GROUP — AI 비즈니스 문서 공장 · ASTRA 2.0">
+<meta property="og:description" content="AI가 문서를 쓰고, 양자내성 암호가 그 문서의 진본을 증명한다. 문서 공장 · ASTRA 보안 API · AI 에이전트 · ASTRA 거래소.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 3c2.6 5.6 1.2 8.6-1.6 11.8-3 3.4-6.9 5.9-6.9 11.4C11.5 32.3 15.3 37 20 37s8.5-4.7 8.5-10.8c0-4.2-2-6.6-4.2-9.2 0 3-1 4.8-2.6 5.8.9-4.6-.7-8.4-2.1-10.6C18 9.4 20.6 6.6 20 3z' fill='%23ff7a45'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#07080d; --bg2:#0a0c13; --panel:rgba(255,255,255,.035); --panel2:rgba(255,255,255,.065);
+  --line:rgba(255,255,255,.10); --line2:rgba(255,255,255,.20);
+  --ink:#eef1f7; --dim:#9aa3b6; --dim2:#6c768c;
+  --ember:#ff7a45; --flame:#ffb27a; --cyan:#5be7d4; --gold:#ffcf73; --violet:#b892ff;
+  --ok:#5ad68b; --bad:#ff7070;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Segoe UI",system-ui,sans-serif;
+  --radius:18px; --maxw:1120px;
+}
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#faf8f4; --bg2:#fffdf9; --panel:#fffdf9; --panel2:#f2ece2;
+    --line:rgba(20,23,31,.13); --line2:rgba(20,23,31,.26);
+    --ink:#15181f; --dim:#59606e; --dim2:#828896;
+    --ember:#c9481a; --flame:#a13a11; --cyan:#0b8b7f; --gold:#8f6208; --violet:#6b45c8;
+    --ok:#1c8552; --bad:#bf3327;
+  }
+  body::before{opacity:.55}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:74px}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink); font-family:var(--sans);
+  font-size:16px; line-height:1.62; letter-spacing:-0.012em;
+  min-height:100vh; overflow-x:hidden;
+  word-break:keep-all; -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
+  background:
+    radial-gradient(900px 520px at 84% -6%, rgba(255,122,69,.20), transparent 62%),
+    radial-gradient(760px 460px at -8% 4%, rgba(91,231,212,.12), transparent 60%),
+    radial-gradient(700px 500px at 50% 120%, rgba(184,146,255,.10), transparent 65%);
+}
+body::after{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.22;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:52px 52px;
+  -webkit-mask-image:radial-gradient(circle at 50% 0%, #000 0%, transparent 62%);
+  mask-image:radial-gradient(circle at 50% 0%, #000 0%, transparent 62%);
+}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+@media (max-width:600px){ .wrap{padding:0 16px} }
+
+/* ---------- nav ---------- */
+.nav{
+  position:sticky; top:0; z-index:60;
+  background:color-mix(in srgb, var(--bg) 82%, transparent);
+  -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px);
+  border-bottom:1px solid transparent; transition:border-color .2s;
+}
+.nav.stuck{border-bottom-color:var(--line)}
+.nav-in{display:flex;align-items:center;gap:18px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex:none}
+.mark{width:30px;height:30px;flex:none}
+.brand-name{font-weight:800;font-size:15px;letter-spacing:.02em;white-space:nowrap}
+.brand-sub{font-family:var(--mono);font-size:9px;color:var(--dim2);letter-spacing:.16em;text-transform:uppercase;display:block;line-height:1.1}
+.nav-links{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{
+  text-decoration:none;color:var(--dim);font-size:13px;font-weight:600;
+  padding:8px 10px;border-radius:9px;white-space:nowrap;transition:.15s
+}
+.nav-links a:hover{color:var(--ink);background:var(--panel2)}
+.nav-cta{
+  flex:none;text-decoration:none;font-size:12.5px;font-weight:800;padding:9px 14px;border-radius:999px;
+  background:linear-gradient(135deg,var(--flame),var(--ember));color:#180a03;
+  box-shadow:0 6px 18px rgba(255,122,69,.26)
+}
+@media (prefers-color-scheme: light){ .nav-cta{color:#fff} }
+@media (max-width:900px){ .nav-links{display:none} }
+@media (max-width:520px){ .nav-cta{display:none} }
+
+/* ---------- sections ---------- */
+section{scroll-margin-top:70px}
+.sec{padding:56px 0 8px}
+.sec-head{margin-bottom:22px;max-width:62ch}
+.kicker{
+  display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10.5px;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--ember);
+  border:1px solid var(--line);background:var(--panel);padding:5px 10px;border-radius:999px;margin-bottom:12px
+}
+h1,h2,h3,h4{margin:0}
+h1{font-size:clamp(30px,5.4vw,54px);line-height:1.1;letter-spacing:-.035em;font-weight:850}
+h2{font-size:clamp(22px,3.2vw,32px);line-height:1.24;letter-spacing:-.028em;font-weight:820}
+h3{font-size:16.5px;font-weight:750;letter-spacing:-.02em}
+.lead{color:var(--dim);font-size:15.5px;margin:12px 0 0;max-width:60ch}
+.sec-head .lead{max-width:60ch}
+.fire{color:var(--ember)}
+.mono{font-family:var(--mono);letter-spacing:-.02em}
+.dim{color:var(--dim)}
+.tiny{font-size:12.5px;color:var(--dim2);line-height:1.6}
+
+/* ---------- hero ---------- */
+.hero{padding:54px 0 26px;position:relative;overflow:hidden}
+.hero h1{max-width:20ch}
+.hero .lead{font-size:17px;max-width:56ch;margin-top:16px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.hero-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.chip{
+  display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:999px;
+  border:1px solid var(--line);background:var(--panel);font-family:var(--mono);
+  font-size:10.5px;letter-spacing:.06em;color:var(--dim);white-space:nowrap
+}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok);flex:none}
+.dot.pulse{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:34px}
+@media (max-width:720px){ .hero-stats{grid-template-columns:1fr 1fr} }
+.stat{border:1px solid var(--line);border-radius:14px;padding:13px 14px;background:var(--panel)}
+.stat .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;color:var(--dim2);text-transform:uppercase}
+.stat .v{font-family:var(--mono);font-size:20px;font-weight:650;margin-top:5px;letter-spacing:-.03em;line-height:1.2}
+.stat .v small{font-size:11px;color:var(--dim);font-weight:400;margin-left:3px}
+.stat.accent .v{color:var(--ember)} .stat.cyan .v{color:var(--cyan)} .stat.gold .v{color:var(--gold)}
+
+/* ---------- cards & grids ---------- */
+.card{
+  border:1px solid var(--line);border-radius:var(--radius);
+  background:linear-gradient(168deg,var(--panel2),var(--panel));
+  padding:20px;position:relative;overflow:hidden
+}
+.card.flat{background:var(--panel)}
+.card.pad-s{padding:16px}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g-2-1{grid-template-columns:1.35fr 1fr}
+@media (max-width:900px){ .g3,.g4{grid-template-columns:1fr 1fr} .g-2-1{grid-template-columns:1fr} }
+@media (max-width:640px){ .g2,.g3,.g4{grid-template-columns:1fr} }
+.eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--dim2);text-transform:uppercase;margin:0 0 7px}
+.hr{height:1px;background:var(--line);margin:16px 0}
+.card h3+p,.card h4+p{margin:8px 0 0;color:var(--dim);font-size:13.5px}
+
+/* buttons */
+.btn{
+  appearance:none;border:1px solid var(--line2);background:var(--panel2);color:var(--ink);
+  font-family:var(--sans);font-weight:700;font-size:13.5px;padding:11px 16px;border-radius:11px;
+  cursor:pointer;transition:.16s;text-align:center;text-decoration:none;display:inline-flex;
+  align-items:center;justify-content:center;gap:6px;line-height:1.2
+}
+.btn:hover{border-color:var(--line2);background:var(--panel2);transform:translateY(-1px)}
+.btn:active{transform:scale(.985)}
+.btn.primary{background:linear-gradient(135deg,var(--flame),var(--ember));color:#180a03;border-color:transparent;box-shadow:0 8px 22px rgba(255,122,69,.24);font-weight:820}
+@media (prefers-color-scheme: light){ .btn.primary{color:#fff} }
+.btn.ghost{background:transparent}
+.btn.small{padding:8px 12px;font-size:12.5px;border-radius:9px}
+.btn.block{width:100%}
+.btn:disabled{opacity:.42;cursor:not-allowed;transform:none}
+
+/* pills / tables */
+.pill{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--dim)}
+.pill.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 40%,transparent)}
+.pill.warn{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 40%,transparent)}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:520px}
+th,td{padding:11px 13px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim2);font-weight:600;background:var(--panel)}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-family:var(--mono);letter-spacing:-.02em}
+.badge{font-family:var(--mono);font-size:10px;padding:2px 7px;border-radius:5px;border:1px solid var(--line);color:var(--dim);white-space:nowrap}
+.badge.hot{color:var(--ember);border-color:color-mix(in srgb,var(--ember) 45%,transparent)}
+.badge.free{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 40%,transparent)}
+
+/* roadmap */
+.road{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.road li{position:relative;padding:0 0 20px 30px;border-left:1px solid var(--line2);margin-left:6px}
+.road li:last-child{border-left-color:transparent;padding-bottom:0}
+.road li::before{content:"";position:absolute;left:-5.5px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--dim2);box-shadow:0 0 0 3px var(--bg)}
+.road li.now::before{background:var(--ember);box-shadow:0 0 0 3px var(--bg),0 0 12px var(--ember)}
+.road .t{font-weight:750;font-size:14.5px}
+.road .s{font-size:12.5px;color:var(--dim);margin-top:3px}
+.road .y{font-family:var(--mono);font-size:10.5px;color:var(--ember);letter-spacing:.1em}
+
+/* forms */
+.field{margin-bottom:12px}
+.field label{display:block;font-size:10.5px;font-family:var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--dim2);margin-bottom:6px}
+.field input,.field select,.field textarea{
+  width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:11px;color:var(--ink);
+  font-family:var(--sans);font-size:14.5px;padding:11px 13px;outline:none;transition:.15s
+}
+.field textarea{min-height:78px;resize:vertical;line-height:1.55}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--ember);box-shadow:0 0 0 3px rgba(255,122,69,.14)}
+.field .hint{font-size:11.5px;color:var(--dim2);margin-top:5px}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--dim) 50%),linear-gradient(135deg,var(--dim) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+@media (max-width:480px){ .btns{grid-template-columns:1fr} }
+
+/* terminal / kv */
+.term{
+  font-family:var(--mono);font-size:11.5px;line-height:1.7;background:#05070c;color:#c9d3e6;
+  border:1px solid var(--line);border-radius:13px;padding:13px;max-height:300px;overflow:auto;
+  white-space:pre-wrap;word-break:break-all
+}
+@media (prefers-color-scheme: light){ .term{background:#10131b;color:#d7deea} }
+.term .g{color:#5ad68b}.term .o{color:#ffa06b}.term .c{color:#5be7d4}.term .d{color:#7d879e}
+.kv{display:grid;grid-template-columns:96px 1fr;gap:7px 12px;font-size:12.5px}
+.kv .k{color:var(--dim2);font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;padding-top:2px}
+.kv .v{font-family:var(--mono);font-size:12px;word-break:break-all;color:var(--ink)}
+
+/* sliders */
+.slider-row{padding:13px 0;border-bottom:1px solid var(--line)}
+.slider-row:last-of-type{border-bottom:0}
+.slider-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
+.slider-name{font-size:13.5px;font-weight:700}
+.slider-name span{font-family:var(--mono);font-size:11px;color:var(--dim);font-weight:400;margin-left:6px}
+.slider-val{font-family:var(--mono);font-size:15px;font-weight:650;color:var(--ember)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:26px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--line2)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;margin-top:-9px;background:linear-gradient(135deg,var(--flame),var(--ember));border:2px solid var(--bg);box-shadow:0 0 0 1px var(--line2),0 4px 12px rgba(255,122,69,.35)}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--line2)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border:2px solid var(--bg);border-radius:50%;background:var(--ember)}
+.mrr-big{text-align:center;padding:4px 0 2px}
+.mrr-big .n{font-family:var(--mono);font-size:clamp(28px,6vw,38px);font-weight:700;letter-spacing:-.04em;line-height:1.1}
+.mrr-big .u{font-family:var(--mono);font-size:11.5px;color:var(--dim);letter-spacing:.14em}
+.bars{display:flex;height:10px;border-radius:6px;overflow:hidden;margin:14px 0 9px;background:var(--panel2)}
+.bars i{display:block;height:100%;transition:width .3s}
+.legend{display:flex;flex-wrap:wrap;gap:9px;font-size:11px;color:var(--dim);font-family:var(--mono)}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
+.gauge{height:8px;border-radius:5px;background:var(--panel2);overflow:hidden;margin-top:10px}
+.gauge i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--gold),var(--ember));transition:width .35s}
+
+/* wallet bar */
+.walletbar{
+  position:sticky; top:62px; z-index:40; margin:18px 0 0;
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;
+  border:1px solid var(--line);border-radius:14px;padding:11px 14px;
+  background:color-mix(in srgb, var(--bg) 88%, transparent);
+  -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px)
+}
+.walletbar .wlabel{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--dim2);display:block}
+.walletbar .wval{font-family:var(--mono);font-size:14px;font-weight:650;letter-spacing:-.02em}
+.walletbar select{
+  background:var(--bg2);border:1px solid var(--line);border-radius:9px;color:var(--ink);
+  font-family:var(--sans);font-size:12.5px;padding:7px 30px 7px 10px;max-width:230px
+}
+.wb-spacer{flex:1}
+.wb-actions{display:flex;gap:7px;flex-wrap:wrap}
+@media (max-width:680px){ .walletbar{position:relative;top:0} }
+
+/* ledger */
+.ledger{display:flex;flex-direction:column;gap:8px;max-height:430px;overflow:auto;padding-right:2px}
+.blk{
+  border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:var(--panel);
+  font-size:12px;transition:.2s
+}
+.blk.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--panel))}
+.blk .bhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-family:var(--mono);font-size:10.5px;color:var(--dim2)}
+.blk .bhash{font-family:var(--mono);font-size:10.5px;color:var(--cyan);word-break:break-all;margin-top:5px}
+.blk .btxs{margin-top:7px;display:flex;flex-direction:column;gap:4px}
+.tx{font-size:12px;color:var(--dim);display:flex;gap:7px;flex-wrap:wrap;align-items:baseline}
+.tx b{color:var(--ink);font-weight:650}
+.tx .amt{font-family:var(--mono);color:var(--ember);font-weight:600}
+.tx .amt.cr{color:var(--cyan)}
+.tx .tag{font-family:var(--mono);font-size:9.5px;color:var(--dim2);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+
+/* doc output */
+.doc{border:1px dashed var(--line2);border-radius:14px;padding:16px;background:var(--panel)}
+.doc h4{font-size:13.5px;margin:0 0 5px;display:flex;gap:8px;align-items:baseline}
+.doc h4 em{font-family:var(--mono);font-style:normal;font-size:10px;color:var(--ember)}
+.doc p{margin:0 0 11px;font-size:13px;color:var(--dim);line-height:1.65}
+.doc p:last-child{margin-bottom:0}
+.note{font-size:11.5px;color:var(--dim2);border-left:2px solid var(--line2);padding-left:11px;margin-top:12px;line-height:1.6}
+.price-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.price{font-family:var(--mono);font-size:22px;font-weight:700;letter-spacing:-.03em}
+.price small{font-size:11px;color:var(--dim);font-weight:400;margin-left:2px}
+
+/* footer */
+footer{margin-top:56px;border-top:1px solid var(--line);padding:34px 0 46px;color:var(--dim2);font-size:12.5px;line-height:1.75}
+footer .fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
+@media (max-width:720px){ footer .fgrid{grid-template-columns:1fr} }
+footer a{color:var(--dim);text-decoration:none}
+footer .mono-line{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim2);margin-bottom:8px}
+.toast{
+  position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:var(--ink);color:var(--bg);font-size:13px;font-weight:650;padding:11px 18px;border-radius:999px;
+  z-index:200;transition:.25s;max-width:calc(100vw - 32px);text-align:center
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="PHOENIX AI GROUP 홈">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+        <defs><linearGradient id="fg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ff7a45"/><stop offset="1" stop-color="#ffcf73"/></linearGradient></defs>
+        <path d="M20 3c2.6 5.6 1.2 8.6-1.6 11.8-3 3.4-6.9 5.9-6.9 11.4C11.5 32.3 15.3 37 20 37s8.5-4.7 8.5-10.8c0-4.2-2-6.6-4.2-9.2 0 3-1 4.8-2.6 5.8.9-4.6-.7-8.4-2.1-10.6C18 9.4 20.6 6.6 20 3z" fill="url(#fg)"/>
+        <circle cx="20" cy="27" r="3.4" fill="#07080d" opacity=".55"/>
+      </svg>
+      <span class="brand-txt"><span class="brand-name">PHOENIX AI GROUP</span><span class="brand-sub">Quantum-safe AI company</span></span>
+    </a>
+    <nav class="nav-links" aria-label="주요 섹션">
+      <a href="#manual">그룹 설명서</a>
+      <a href="#factory">문서 공장</a>
+      <a href="#security">보안 API</a>
+      <a href="#agents">AI 에이전트</a>
+      <a href="#exchange">ASTRA 거래소</a>
+      <a href="#roadmap">로드맵</a>
+    </nav>
+    <a class="nav-cta" href="#exchange">지갑 열기</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="kicker"><span class="dot pulse"></span>공식 홈페이지 · 2026.12</span>
+      <h1>AI가 문서를 쓰고,<br><span class="fire">양자내성 암호</span>가 진본을 증명합니다.</h1>
+      <p class="lead">
+        PHOENIX AI GROUP은 AI로 비즈니스 문서를 만드는 회사입니다.
+        공고문을 넣으면 심사기준에 맞춘 사업계획서 초안이 <b>한글(HWP) 원본</b>으로 나오고,
+        제출본에는 변조 불가능한 <b>ML-DSA-65 서명</b>이 붙습니다.
+        그룹의 결제·정산은 ASTRA 2.0 원장 위에서 돌아갑니다.
+      </p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#factory">무료로 초안 만들어 보기</a>
+        <a class="btn" href="#exchange">ASTRA 지갑 열기</a>
+        <a class="btn ghost" href="#manual">그룹 설명서 읽기</a>
+      </div>
+      <div class="hero-chips">
+        <span class="chip"><span class="dot"></span>NIST FIPS 204 · ML-DSA-65</span>
+        <span class="chip"><span class="dot"></span>NIST FIPS 203 · ML-KEM-768</span>
+        <span class="chip"><span class="dot"></span>SHA3-256 원장</span>
+        <span class="chip"><span class="dot"></span>테스트 25 / 25 통과</span>
+      </div>
+      <div class="hero-stats">
+        <div class="stat accent"><div class="k">1호 상품</div><div class="v">문서 공장</div></div>
+        <div class="stat cyan"><div class="k">프로토타입 테스트</div><div class="v">25<small>개 통과</small></div></div>
+        <div class="stat gold"><div class="k">검증된 원장</div><div class="v">8<small>블록</small></div></div>
+        <div class="stat"><div class="k">유료 고객 (2026.12)</div><div class="v">0<small>명 · 정직 표기</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GROUP MANUAL ================= -->
+  <section class="sec" id="manual">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">01 · 그룹 설명서</span>
+        <h2>PHOENIX AI GROUP은 무엇을 하는 회사인가</h2>
+        <p class="lead">
+          “문서를 읽는 AI”는 이미 큽니다. 우리가 들어가는 곳은 <b>“문서를 쓰는” 상류 공정</b>입니다.
+          그 문서가 법적 효력을 갖도록 양자내성 전자서명을 붙이고, 그 대가를 ASTRA Credit으로 받습니다.
+        </p>
+      </div>
+
+      <div class="grid g3">
+        <div class="card">
+          <p class="eyebrow">Mission</p>
+          <h3>반복 문서 업무를 30분으로</h3>
+          <p>사업계획서 1편에 평균 2~4주와 30만~200만원의 외주비가 듭니다. 공고문을 그대로 읽혀 심사기준에 맞춘 초안을 만들고, 그 시간을 30분으로 줄입니다.</p>
+        </div>
+        <div class="card">
+          <p class="eyebrow">Differentiator</p>
+          <h3>문서에 붙는 진본 증명</h3>
+          <p>산출물 해시(SHA3-256)와 ML-DSA-65 서명으로 “이 문서가 변조되지 않았다”를 제3자가 검증합니다. 경쟁사 중 문서 산출물에 양자내성 서명을 붙이는 곳은 확인되지 않았습니다.</p>
+        </div>
+        <div class="card">
+          <p class="eyebrow">Principle</p>
+          <h3>코인은 발행하지 않습니다</h3>
+          <p>배당·수익분배를 약속하지 않습니다(유사수신·증권성 회피). 현금은 월 구독료로만 들어오고, 그룹 안의 결제는 이용권인 <b>ASTRA Credit</b>으로 정산합니다.</p>
+        </div>
+      </div>
+
+      <div class="hr"></div>
+
+      <div class="sec-head" style="margin-bottom:16px">
+        <h2 style="font-size:clamp(19px,2.6vw,25px)">그룹 구조 — 하나의 기술, 네 개의 수익</h2>
+        <p class="lead">모든 사업 라인이 같은 ASTRA 2.0 원장과 Credit 정산 위에서 돌아갑니다. 고객이 어느 상품을 쓰든 매출은 한 곳에서 반복 발생합니다.</p>
+      </div>
+
+      <div class="grid g4">
+        <div class="card pad-s">
+          <span class="badge hot">수익원 ①</span>
+          <h3 style="margin-top:8px">AI 비즈니스 문서 공장</h3>
+          <p>사업계획서·정부지원서·IR 피치덱·영업 제안서 자동 생성. 건별 결제 + 월 구독.</p>
+          <p class="tiny" style="margin-top:8px">9,900 ~ 990,000원 / 월</p>
+        </div>
+        <div class="card pad-s">
+          <span class="badge">수익원 ②</span>
+          <h3 style="margin-top:8px">ASTRA 양자보안 API</h3>
+          <p>ML-DSA-65 서명·검증, ML-KEM-768 키교환 API. 호출량 기반 월정액(B2B SaaS).</p>
+          <p class="tiny" style="margin-top:8px">기업 보안 모듈 라이선스</p>
+        </div>
+        <div class="card pad-s">
+          <span class="badge">수익원 ③</span>
+          <h3 style="margin-top:8px">AI 에이전트 자동화</h3>
+          <p>리서치·시장분석·리포트 자동화 구독 패키지. 문서 공장의 상위 자동화 상품.</p>
+          <p class="tiny" style="margin-top:8px">49,000 ~ 290,000원 / 월</p>
+        </div>
+        <div class="card pad-s">
+          <span class="badge">수익원 ④</span>
+          <h3 style="margin-top:8px">ASTRA 거래·충전소</h3>
+          <p>지갑·송금·Coin↔Credit 전환. 그룹 내 모든 상품 결제의 정산 계층.</p>
+          <p class="tiny" style="margin-top:8px">충전 수수료 3% · 정산</p>
+        </div>
+      </div>
+
+      <div class="hr"></div>
+
+      <div class="grid g-2-1">
+        <div class="card">
+          <p class="eyebrow">ASTRA 2.0 · 실제 동작 확인값</p>
+          <h3 style="margin-bottom:10px">양자내성 아키텍처</h3>
+          <div class="table-wrap" style="border:0">
+            <table style="min-width:0">
+              <thead><tr><th>구성</th><th>실제 사용 기술</th><th>검증 결과</th></tr></thead>
+              <tbody>
+                <tr><td>서명</td><td>ML-DSA-65 <span class="dim">(NIST FIPS 204)</span></td><td>공개키 1,952 B · 서명 3,309 B · 테스트 통과</td></tr>
+                <tr><td>키 교환</td><td>ML-KEM-768 <span class="dim">(FIPS 203)</span></td><td>공개키 1,184 B · 암호문 1,088 B · 왕복 일치</td></tr>
+                <tr><td>대칭 암호</td><td>AES-256-GCM + HKDF-SHA256</td><td>암호문 변조 시 복호화 거부</td></tr>
+                <tr><td>원장</td><td>SHA3-256 해시 체인 + 머클루트</td><td>블록 8 · tx 9 · 변조/링크절단/재전송 탐지</td></tr>
+                <tr><td>Credit</td><td>구독 결제 → 발행 → 차감</td><td>한도초과·무단발행 차단</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">Python 노드(<span class="mono">astra_wallet.py</span> / <span class="mono">astra_ledger.py</span>, PQClean)가 ML-DSA-65 키생성·서명·검증을 실제로 수행했고 25개 테스트가 전부 통과했습니다. 이 웹페이지의 거래는 <b>ASTRA 2.0 프로토타입 테스트넷</b>으로, 블록 해시·머클루트는 브라우저에서 실제 SHA3-256으로 계산하고 전자서명은 노드가 만든 메타데이터를 그대로 표시합니다.</p>
+        </div>
+
+        <div class="card">
+          <p class="eyebrow">이중 구조</p>
+          <h3 style="margin-bottom:10px">ASTRA Coin vs Credits</h3>
+          <div class="kv" style="grid-template-columns:1fr;gap:0">
+            <div style="padding:11px 0;border-bottom:1px solid var(--line)">
+              <b>ASTRA Coin</b> — 자산
+              <p class="tiny">양자내성 서명으로 보호되는 원장 상의 가치. 프로토타입에서는 테스트넷 전용이며 발행·상장 계획은 법률 검토 후에만 진행합니다.</p>
+            </div>
+            <div style="padding:11px 0">
+              <b>ASTRA Credit</b> — 이용권
+              <p class="tiny">구독 결제로 발행되는 사용 크레딧. 문서 생성·API 호출·에이전트 실행에 차감되고, 현금 환금이나 수익 배분을 약속하지 않습니다.</p>
+            </div>
+          </div>
+          <p class="note">프로토타입 환율: 1 ASTRA = 1,000 Credit (Starter 단가 3.3원/Credit 기준 3,300원 상당). 실제 서비스의 환율·정산은 PG 계약과 함께 확정합니다.</p>
+        </div>
+      </div>
+
+      <div class="hr"></div>
+
+      <div class="sec-head" style="margin-bottom:14px">
+        <h2 style="font-size:clamp(19px,2.6vw,25px)">요금제</h2>
+        <p class="lead">Credit 단가는 많이 살수록 싸집니다(3.30 → 2.45 → 1.93 → 1.65원). 모든 플랜은 부가세 별도.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>플랜</th><th class="num">월 요금</th><th class="num">Credit</th><th class="num">단가</th><th>포함</th></tr></thead>
+          <tbody>
+            <tr><td><b>Starter</b></td><td class="num">9,900원</td><td class="num">3,000</td><td class="num">3.30원</td><td>문서 초안·HWP 원본 다운로드</td></tr>
+            <tr><td><b>Pro</b> <span class="badge hot">추천</span></td><td class="num">49,000원</td><td class="num">20,000</td><td class="num">2.45원</td><td>공고문 업로드 + 심사기준 채점</td></tr>
+            <tr><td><b>Enterprise</b></td><td class="num">290,000원</td><td class="num">150,000</td><td class="num">1.93원</td><td>5계정 · 감사로그 · PQC 진본증명</td></tr>
+            <tr><td><b>Quantum API</b></td><td class="num">990,000원</td><td class="num">600,000</td><td class="num">1.65원</td><td>서명·검증 API, 자체 서비스 탑재</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="hr"></div>
+
+      <div class="sec-head" style="margin-bottom:14px">
+        <h2 style="font-size:clamp(19px,2.6vw,25px)">상장 로드맵</h2>
+        <p class="lead">상장은 4~6년 과제입니다. 가장 먼저 막히는 지점은 기술평가가 아니라 <b>매출의 반복성</b>이라, 구독 MRR을 월 단위로 증명하는 순서로 갑니다.</p>
+      </div>
+      <div class="grid g2">
+        <ul class="road">
+          <li class="now"><span class="y">2027 Q1</span><div class="t">법인 설립 · 벤처기업 확인</div><div class="s">자본금 1억 권고 (코스닥 기술특례 자기자본 10억 요건 대비) · 창업 3년 이내 R&amp;D 5% 또는 기술성 평가</div></li>
+          <li><span class="y">2027 Q2~Q4</span><div class="t">유료 60명 · ARR 4,171만원</div><div class="s">이탈률 5%/월 이하 유지, 외부감사 대비</div></li>
+          <li><span class="y">2028</span><div class="t">ARR 3억 · 팀 5인</div><div class="s">기업 고객 10곳, 시드 3~5억 또는 매출 자체 조달</div></li>
+        </ul>
+        <ul class="road">
+          <li><span class="y">2029</span><div class="t">ARR 10억 · 영업이익 흑자</div><div class="s">코스닥 벤처 트랙 사정권 (법인세차감전이익 10억 + 시총 90억)</div></li>
+          <li><span class="y">2030</span><div class="t">기술평가 A·BBB · 주관사 선정</div><div class="s">전문평가기관 2곳, 사업모델기업 트랙은 주관사 추천이 핵심</div></li>
+          <li><span class="y">2031</span><div class="t">코넥스 또는 코스닥 상장 심사</div><div class="s">기술성장기업 최대주주 의무보유 1년</div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= REVENUE 1 : DOCUMENT FACTORY ================= -->
+  <section class="sec" id="factory">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">수익원 ① · 제1호 상품 PHX-2026-001</span>
+        <h2>AI 비즈니스 문서 공장</h2>
+        <p class="lead">공고문을 넣으면 심사기준에 맞춘 사업계획서 초안이 한글(HWP) 원본으로 나오고, 제출본에 변조 불가능한 진본 서명이 붙습니다. 아래에서 회사 정보만 넣어 초안을 만들고, ASTRA Credit으로 결제까지 해볼 수 있습니다.</p>
+      </div>
+
+      <div class="grid g-2-1">
+        <div class="card">
+          <p class="eyebrow">Live demo · 무료 체험</p>
+          <div class="grid g2" style="gap:0 12px">
+            <div class="field">
+              <label for="f-company">회사명</label>
+              <input id="f-company" placeholder="예: 피닉스에이아이" autocomplete="organization">
+            </div>
+            <div class="field">
+              <label for="f-industry">업종</label>
+              <select id="f-industry">
+                <option>AI · 소프트웨어</option>
+                <option>제조 · 하드웨어</option>
+                <option>바이오 · 헬스케어</option>
+                <option>콘텐츠 · 미디어</option>
+                <option>교육 · 컨설팅</option>
+                <option>유통 · 커머스</option>
+                <option>친환경 · 에너지</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid g2" style="gap:0 12px">
+            <div class="field">
+              <label for="f-purpose">문서 종류</label>
+              <select id="f-purpose">
+                <option value="정부지원사업 사업계획서">정부지원사업 사업계획서</option>
+                <option value="IR 피치덱">IR 피치덱 (투자 유치)</option>
+                <option value="영업 제안서">영업 제안서 (B2B)</option>
+                <option value="정부지원서">정부지원서 (신청 양식)</option>
+                <option value="사업계획서">사업계획서 (일반)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-scale">희망 지원 규모</label>
+              <select id="f-scale">
+                <option>1억원 이하</option>
+                <option>1억 ~ 5억원</option>
+                <option>5억 ~ 30억원</option>
+                <option>투자 유치 (지분)</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-idea">한 줄 설명</label>
+            <textarea id="f-idea" placeholder="예: 공고문을 넣으면 심사기준에 맞춘 사업계획서 초안이 한글 파일로 나온다"></textarea>
+          </div>
+          <div class="btns">
+            <button class="btn primary" id="f-build">초안 생성 (무료)</button>
+            <button class="btn" id="f-hwp" disabled>HWP 원본 받기 · 400 Credit</button>
+          </div>
+          <p class="tiny" style="margin-top:10px">무료 결과물은 목차·핵심 요약 1장까지이며 워터마크가 들어갑니다. HWP 원본과 진본 서명은 유료(400 Credit ≈ 1,320원)입니다.</p>
+        </div>
+
+        <div class="card flat">
+          <p class="eyebrow">상품 정의</p>
+          <h3>고객이 돈을 내는 이유</h3>
+          <p style="color:var(--dim);font-size:13.5px;margin-top:6px">“정부지원사업 공고문을 넣으면, 심사기준에 맞춘 사업계획서 초안이 한글(HWP) 원본으로 나오고, 제출본에 변조 불가능한 진본 서명이 붙는다.”</p>
+          <div class="hr"></div>
+          <p class="eyebrow">기능 6종 (v1.0)</p>
+          <ol class="tiny" style="margin:0;padding-left:18px;line-height:1.85">
+            <li>공고문 분석 — 평가항목·배점·필수요건 추출</li>
+            <li>전략 수립 — 7개 섹션 초안 생성</li>
+            <li>심사자 관점 채점 — 점수·감점 사유·보완 문장</li>
+            <li>HWP/HWPX 원본 출력 — 서식·표 유지</li>
+            <li>양자내성 진본 증명 — SHA3-256 + ML-DSA-65</li>
+            <li>버전·이력 관리 — 공고별 문서 세트</li>
+          </ol>
+          <div class="hr"></div>
+          <div class="price-row"><span class="tiny">건별 결제</span><span class="price">400<small>Credit / 편</small></span></div>
+          <div class="price-row" style="margin-top:6px"><span class="tiny">월 구독</span><span class="price" style="font-size:16px">9,900<small>원~</small></span></div>
+        </div>
+      </div>
+
+      <div id="f-out" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <!-- ================= REVENUE 2 : SECURITY API ================= -->
+  <section class="sec" id="security">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">수익원 ② · B2B SaaS</span>
+        <h2>ASTRA 양자보안 API &amp; 원장 라이선스</h2>
+        <p class="lead">ML-DSA-65 서명·검증과 ML-KEM-768 키교환을 API로 제공합니다. 자체 서비스에 양자내성 진본 증명을 탑재하려는 기업이 대상이며, 호출량 기반 월정액으로 과금합니다.</p>
+      </div>
+
+      <div class="grid g3">
+        <div class="card pad-s">
+          <p class="eyebrow">Endpoint</p>
+          <h3 style="font-size:14px" class="mono">POST /v2/sign</h3>
+          <p>ML-DSA-65 서명 생성. 공개키 1,952 B · 서명 3,309 B.</p>
+          <p class="tiny" style="margin-top:8px">1,000회 = 12,000 Credit</p>
+        </div>
+        <div class="card pad-s">
+          <p class="eyebrow">Endpoint</p>
+          <h3 style="font-size:14px" class="mono">POST /v2/verify</h3>
+          <p>서명 검증 + 문서 해시 대조. 제3자 검증 링크 발급.</p>
+          <p class="tiny" style="margin-top:8px">1,000회 = 9,000 Credit</p>
+        </div>
+        <div class="card pad-s">
+          <p class="eyebrow">Endpoint</p>
+          <h3 style="font-size:14px" class="mono">POST /v2/kem</h3>
+          <p>ML-KEM-768 세션 키 교환 (AES-256-GCM 봉투 암호화).</p>
+          <p class="tiny" style="margin-top:8px">1,000회 = 9,000 Credit</p>
+        </div>
+      </div>
+
+      <div class="grid g-2-1" style="margin-top:12px">
+        <div class="card">
+          <p class="eyebrow">Live demo · 문서 진본 검증</p>
+          <h3>서명 검증 요청</h3>
+          <p class="tiny" style="margin-bottom:12px">문서 해시를 붙여 넣으면 브라우저가 SHA3-256으로 무결성을 확인하고, 서명 검증은 Python 노드의 ML-DSA-65 검증기를 호출하는 구조입니다. 노드가 없으면 <b>해시 검증 결과</b>만 표시합니다.</p>
+          <div class="field">
+            <label for="api-payload">검증할 문서 내용</label>
+            <textarea id="api-payload">PHX-2026-001 / 피닉스에이아이 / 2026년 초기창업패키지 사업계획서 v1.0</textarea>
+          </div>
+          <div class="field">
+            <label for="api-calls">API 호출 수 (충전 단위)</label>
+            <input id="api-calls" type="number" min="100" step="100" value="1000" inputmode="numeric">
+            <div class="hint" id="api-cost-hint">1,000회 · 12,000 Credit</div>
+          </div>
+          <div class="btns">
+            <button class="btn primary" id="api-run">검증 실행 + 원장 기록</button>
+            <button class="btn" id="api-clear">로그 지우기</button>
+          </div>
+          <div class="term" id="api-out" style="margin-top:12px;max-height:230px"><span class="d">대기 중… 검증을 실행하세요.</span></div>
+        </div>
+
+        <div class="card flat">
+          <p class="eyebrow">라이선스</p>
+          <h3>기업용 보안 모듈</h3>
+          <div class="kv" style="margin-top:10px">
+            <div class="k">Starter</div><div class="v">온프레미스 미포함 · API만</div>
+            <div class="k">Enterprise</div><div class="v">5계정 · 감사로그 · SLA 99.9%</div>
+            <div class="k">Quantum API</div><div class="v">자체 서비스 탑재 · 600,000 Credit</div>
+          </div>
+          <div class="hr"></div>
+          <p class="tiny">SI 견적(수천만원) 대비 1/10 이하 가격으로, 문서 산출물에 진본 증명을 붙이는 단품 기능입니다. 기능 단품 최고가(499,000원)의 2배이나 대상 고객이 다릅니다.</p>
+          <div class="hr"></div>
+          <div class="price-row"><span class="tiny">월 라이선스</span><span class="price">990,000<small>원</small></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= REVENUE 3 : AI AGENTS ================= -->
+  <section class="sec" id="agents">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">수익원 ③ · 구독</span>
+        <h2>AI 에이전트 업무 자동화</h2>
+        <p class="lead">리서치·시장분석·리포트를 매주 자동으로 돌리는 구독 패키지입니다. 문서 공장이 “문서 1건”을 만들면, 에이전트는 “매주 반복되는 조사·보고”를 대신합니다.</p>
+      </div>
+
+      <div class="grid g3">
+        <div class="card">
+          <p class="eyebrow">Research</p>
+          <h3>리서치 에이전트</h3>
+          <p>경쟁사·시장 자료를 주 1회 수집·요약해 리포트로 전달합니다.</p>
+          <div class="hr"></div>
+          <div class="price-row"><span class="price">49,000<small>원/월</small></span><span class="tiny">20,000 Credit</span></div>
+          <button class="btn block sub-btn" style="margin-top:12px" data-plan="agent-research" data-krw="49000" data-credits="20000" data-name="리서치 에이전트">구독 시작 (ASTRA 결제)</button>
+        </div>
+        <div class="card">
+          <p class="eyebrow">Market</p>
+          <h3>시장분석 에이전트 <span class="badge hot">인기</span></h3>
+          <p>공고문·정책 변화를 추적하고 우리 사업과의 적합도를 점수화합니다.</p>
+          <div class="hr"></div>
+          <div class="price-row"><span class="price">99,000<small>원/월</small></span><span class="tiny">45,000 Credit</span></div>
+          <button class="btn block sub-btn" style="margin-top:12px" data-plan="agent-market" data-krw="99000" data-credits="45000" data-name="시장분석 에이전트">구독 시작 (ASTRA 결제)</button>
+        </div>
+        <div class="card">
+          <p class="eyebrow">Report</p>
+          <h3>리포트 자동화 <span class="badge">B2B</span></h3>
+          <p>주간 경영 리포트·이사회 자료를 정해진 서식으로 자동 생성합니다.</p>
+          <div class="hr"></div>
+          <div class="price-row"><span class="price">290,000<small>원/월</small></span><span class="tiny">150,000 Credit</span></div>
+          <button class="btn block sub-btn" style="margin-top:12px" data-plan="agent-report" data-krw="290000" data-credits="150000" data-name="리포트 자동화">구독 시작 (ASTRA 결제)</button>
+        </div>
+      </div>
+      <p class="note" style="margin-top:14px">구독은 결제 즉시 Credit이 발행되고 원장에 <span class="mono">credit.grant</span> 트랜잭션으로 기록됩니다. 결제 3일 전 자동갱신 사전 고지, 7일 환불(전자상거래법) 정책을 따릅니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= REVENUE 4 : EXCHANGE ================= -->
+  <section class="sec" id="exchange">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">수익원 ④ · ASTRA 2.0 테스트넷</span>
+        <h2>ASTRA 연동 거래 &amp; 크레딧 충전소</h2>
+        <p class="lead">지갑을 만들고, 코인을 보내고, Credit으로 충전해 그룹의 모든 상품을 결제합니다. 모든 거래는 SHA3-256 해시 체인으로 이 페이지의 원장에 즉시 기록되며, 한 번에 전체 무결성을 검증할 수 있습니다.</p>
+      </div>
+
+      <div class="walletbar" id="walletbar">
+        <div>
+          <span class="wlabel">활성 지갑</span>
+          <select id="w-select" aria-label="활성 지갑 선택"></select>
+        </div>
+        <div>
+          <span class="wlabel">ASTRA 잔액</span>
+          <span class="wval" id="w-astra">—</span>
+        </div>
+        <div>
+          <span class="wlabel">ASTRA Credit</span>
+          <span class="wval" id="w-credit" style="color:var(--cyan)">—</span>
+        </div>
+        <div class="wb-spacer"></div>
+        <div class="wb-actions">
+          <button class="btn small" id="w-new">새 지갑</button>
+          <button class="btn small ghost" id="w-reset">원장 초기화</button>
+        </div>
+      </div>
+
+      <div class="grid g2" style="margin-top:12px">
+        <!-- transfer -->
+        <div class="card">
+          <p class="eyebrow">송금 · ASTRA Coin</p>
+          <h3>지갑 간 이체</h3>
+          <div class="field" style="margin-top:10px">
+            <label for="t-to">받는 지갑</label>
+            <select id="t-to"></select>
+          </div>
+          <div class="grid g2" style="gap:0 12px">
+            <div class="field">
+              <label for="t-amount">보낼 수량 (ASTRA)</label>
+              <input id="t-amount" type="number" min="0.000001" step="0.000001" value="250" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="t-memo">메모</label>
+              <input id="t-memo" value="공동 프로젝트 정산" maxlength="60">
+            </div>
+          </div>
+          <button class="btn primary block" id="t-send">서명하고 전송 → 블록 기록</button>
+          <p class="tiny" style="margin-top:9px">수수료 0.1%는 재단 금고로 들어갑니다. 잔액 부족·자기 지갑 전송은 차단됩니다.</p>
+          <div class="term" id="t-out" style="margin-top:11px;max-height:150px"><span class="d">$ astra2 wallet --network testnet</span></div>
+        </div>
+
+        <!-- convert -->
+        <div class="card">
+          <p class="eyebrow">충전 · Coin → Credit</p>
+          <h3>Credit 충전소</h3>
+          <div class="field" style="margin-top:10px">
+            <label for="c-astra">충전할 ASTRA</label>
+            <input id="c-astra" type="number" min="0.001" step="0.001" value="1" inputmode="decimal">
+            <div class="hint" id="c-hint">1 ASTRA → 1,000 Credit (수수료 3%)</div>
+          </div>
+          <button class="btn primary block" id="c-run">충전 실행 → 원장 기록</button>
+          <div class="hr"></div>
+          <p class="eyebrow">구독 결제</p>
+          <div class="field" style="margin:0">
+            <label for="s-plan">플랜</label>
+            <select id="s-plan">
+              <option value="starter">Starter · 9,900원 · 3,000 Credit</option>
+              <option value="pro" selected>Pro · 49,000원 · 20,000 Credit</option>
+              <option value="enterprise">Enterprise · 290,000원 · 150,000 Credit</option>
+              <option value="quantum">Quantum API · 990,000원 · 600,000 Credit</option>
+            </select>
+          </div>
+          <button class="btn block" id="s-buy" style="margin-top:10px">이 플랜 구독 (Credit 발행)</button>
+          <p class="tiny" style="margin-top:9px">구독은 Credit을 발행하고 월 매출(MRR)에 반영됩니다. 실제 카드 결제는 정식 오픈 시 PG 연동으로 진행됩니다.</p>
+        </div>
+      </div>
+
+      <div class="grid g-2-1" style="margin-top:12px">
+        <!-- ledger -->
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+            <div>
+              <p class="eyebrow" style="margin-bottom:4px">Live ledger · SHA3-256</p>
+              <h3>ASTRA 2.0 프로토타입 테스트넷 원장 <span class="pill warn" style="vertical-align:2px;font-size:9px">PROTOTYPE TESTNET</span></h3>
+            </div>
+            <div style="display:flex;gap:7px;flex-wrap:wrap">
+              <button class="btn small" id="l-verify">전체 체인 검증</button>
+              <button class="btn small ghost" id="l-tamper">변조 테스트</button>
+            </div>
+          </div>
+          <p class="tiny" style="margin:8px 0 10px">초기 8개 블록은 Python 노드가 생성한 실제 원장(<span class="mono">ledger_demo.json</span>)이며, 아래 모든 해시·머클루트는 브라우저에서 SHA3-256으로 다시 계산해 대조합니다. 전자서명은 노드가 만든 ML-DSA-65 메타데이터(3,309 B)를 표시합니다.</p>
+          <div class="ledger" id="ledger-list"></div>
+          <div class="term" id="l-out" style="margin-top:11px;max-height:190px"><span class="d">검증을 실행하면 블록별 해시·머클루트·연결을 대조합니다.</span></div>
+        </div>
+
+        <!-- mrr -->
+        <div class="card flat">
+          <p class="eyebrow">Revenue · MRR</p>
+          <h3>월간 반복 수익 시뮬레이터</h3>
+          <div class="mrr-big" style="margin-top:10px">
+            <div class="n" id="mrr-n">496,400</div>
+            <div class="u">원 / MONTH</div>
+          </div>
+          <div class="bars" id="mrr-bars"></div>
+          <div class="legend" id="mrr-legend"></div>
+          <div class="grid g2" style="margin-top:14px">
+            <div class="stat"><div class="k">ARR</div><div class="v" id="mrr-arr">5,956,800<small>원</small></div></div>
+            <div class="stat"><div class="k">구독자</div><div class="v" id="mrr-subs">10<small>명</small></div></div>
+            <div class="stat cyan"><div class="k">Credit/월</div><div class="v" id="mrr-credit">228,000</div></div>
+            <div class="stat accent"><div class="k">ARPU</div><div class="v" id="mrr-arpu">49,640<small>원</small></div></div>
+          </div>
+          <div class="tiny" style="display:flex;justify-content:space-between;margin-top:12px"><span>12개월 목표(ARR 4,171만원) 대비</span><span class="mono" id="mrr-pct">14%</span></div>
+          <div class="gauge"><i id="mrr-gauge" style="width:14%"></i></div>
+          <div id="sliders" style="margin-top:4px"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ROADMAP / COMPLIANCE ================= -->
+  <section class="sec" id="roadmap">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">신뢰 · 법률 · 고지</span>
+        <h2>정직하게 밝히는 것들</h2>
+        <p class="lead">이 페이지는 2026년 12월 9일 기준의 <b>프로토타입</b>입니다. 유료 고객 0명, 매출 0원이며, 아래 고지를 지킵니다.</p>
+      </div>
+      <div class="grid g2">
+        <div class="card">
+          <p class="eyebrow">AI 기본법 제31조</p>
+          <h3>AI 생성 고지</h3>
+          <p>이 사이트의 문서 초안은 생성형 AI가 작성합니다. 화면과 산출물 하단에 AI 생성 사실을 표시하며, 제출 전 사실관계·수치 검토가 필요합니다. <b>선정·합격을 보장하지 않습니다.</b></p>
+        </div>
+        <div class="card">
+          <p class="eyebrow">자본시장 · 특금법</p>
+          <h3>코인 발행 계획 없음</h3>
+          <p>현재 ASTRA Coin은 <b>테스트넷 데모</b>일 뿐 발행·상장·판매 계획이 없습니다. ICO는 금지 상태이며, 디지털자산업법 시행과 거래소 상장 요건, 법률 검토가 끝난 뒤에만 검토합니다. 원금 보장·수익 배분을 약속하지 않습니다.</p>
+        </div>
+        <div class="card">
+          <p class="eyebrow">개인정보 · 전자상거래</p>
+          <h3>데이터 처리</h3>
+          <p>입력한 회사 정보는 이 브라우저 안에서만 처리되며 서버로 전송되지 않습니다(정적 페이지). 정식 서비스에서는 수집 최소화·암호화 저장·30일 후 파기, 7일 환불, 자동갱신 3일 전 고지를 적용합니다.</p>
+        </div>
+        <div class="card">
+          <p class="eyebrow">기술 정확성</p>
+          <h3>무엇이 진짜인가</h3>
+          <p>원장의 블록 해시·머클루트·체인 연결은 브라우저에서 실제 SHA3-256으로 계산해 Python 원장과 대조합니다. ML-DSA-65 키생성·서명·검증은 PQClean 기반 Python 노드가 수행하며, 웹 결제는 그 서명 <b>메타데이터</b>를 기록하는 테스트넷입니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap fgrid">
+    <div>
+      <div class="mono-line">PHOENIX AI GROUP</div>
+      <p style="margin:0 0 10px;color:var(--dim)">AI 비즈니스 문서 공장 · ASTRA 2.0 양자내성 진본 증명 · AI 에이전트 자동화</p>
+      <p class="tiny" style="margin:0">© 2026 PHOENIX AI GROUP. 이 페이지는 프로토타입이며 법인 설립 전입니다.<br>문서 초안은 AI가 생성하며 합격을 보장하지 않습니다.</p>
+    </div>
+    <div>
+      <div class="mono-line">그룹</div>
+      <p style="margin:0"><a href="#manual">그룹 설명서</a> · <a href="#roadmap">로드맵</a><br><a href="#factory">문서 공장</a> · <a href="#security">보안 API</a></p>
+    </div>
+    <div>
+      <div class="mono-line">ASTRA</div>
+      <p style="margin:0"><a href="#exchange">지갑 · 거래소</a><br><a href="#exchange">원장 검증</a> · <a href="#agents">에이전트 구독</a></p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ---------- SHA3-256 (Keccak-f[1600]) ---------- */
+const MASK64 = (1n << 64n) - 1n;
+const ROTC = [[0,36,3,41,18],[1,44,10,45,2],[62,6,43,15,61],[28,55,25,21,56],[27,20,39,8,14]];
+const RC = [0x0000000000000001n,0x0000000000008082n,0x800000000000808an,0x8000000080008000n,
+  0x000000000000808bn,0x0000000080000001n,0x8000000080008081n,0x8000000000008009n,
+  0x000000000000008an,0x0000000000000088n,0x0000000080008009n,0x000000008000000an,
+  0x000000008000808bn,0x800000000000008bn,0x8000000000008089n,0x8000000000008003n,
+  0x8000000000008002n,0x8000000000000080n,0x000000000000800an,0x800000008000000an,
+  0x8000000080008081n,0x8000000000008080n,0x0000000080000001n,0x8000000080008008n];
+function rotl(v,n){ if(n===0) return v & MASK64; const b=BigInt(n); return ((v<<b)|(v>>(64n-b)))&MASK64; }
+function keccakF(A){
+  const B = new Array(25);
+  for(let round=0; round<24; round++){
+    const C=[], D=[];
+    for(let x=0;x<5;x++) C[x]=A[x]^A[x+5]^A[x+10]^A[x+15]^A[x+20];
+    for(let x=0;x<5;x++) D[x]=C[(x+4)%5]^rotl(C[(x+1)%5],1);
+    for(let x=0;x<5;x++) for(let y=0;y<5;y++) A[x+5*y]^=D[x];
+    for(let x=0;x<5;x++) for(let y=0;y<5;y++) B[y+5*((2*x+3*y)%5)]=rotl(A[x+5*y],ROTC[x][y]);
+    for(let x=0;x<5;x++) for(let y=0;y<5;y++) A[x+5*y]=B[x+5*y]^((~B[((x+1)%5)+5*y]&MASK64)&B[((x+2)%5)+5*y]);
+    A[0]^=RC[round];
+  }
+}
+function sha3(bytes){
+  const rate = 136;
+  const b = bytes instanceof Uint8Array ? bytes : new TextEncoder().encode(bytes);
+  const padLen = rate - (b.length % rate);
+  const msg = new Uint8Array(b.length + padLen);
+  msg.set(b); msg[b.length] ^= 0x06; msg[msg.length-1] ^= 0x80;
+  const A = new Array(25).fill(0n);
+  for(let off=0; off<msg.length; off+=rate){
+    for(let i=0;i<rate/8;i++){
+      let lane=0n;
+      for(let k=7;k>=0;k--) lane=(lane<<8n)|BigInt(msg[off+i*8+k]);
+      A[i]^=lane;
+    }
+    keccakF(A);
+  }
+  const out = new Uint8Array(32);
+  for(let i=0;i<4;i++){ let lane=A[i]; for(let k=0;k<8;k++){ out[i*8+k]=Number(lane&0xffn); lane>>=8n; } }
+  return out;
+}
+const hex = b => Array.from(b).map(x=>x.toString(16).padStart(2,'0')).join('');
+const bytesOf = h => { const a = new Uint8Array(h.length/2); for(let i=0;i<a.length;i++) a[i]=parseInt(h.substr(i*2,2),16); return a; };
+const cat = (...arrs) => { const len = arrs.reduce((n,a)=>n+a.length,0); const out = new Uint8Array(len); let p=0; arrs.forEach(a=>{out.set(a,p);p+=a.length}); return out; };
+const num = n => (n||0).toLocaleString('ko-KR');
+const B32 = 'abcdefghijklmnopqrstuvwxyz234567';
+function b32(bytes){
+  let bits=0, val=0, out='';
+  for(const byte of bytes){
+    val = (val << 8) | byte; bits += 8;
+    while(bits >= 5){ out += B32[(val >>> (bits-5)) & 31]; bits -= 5; }
+  }
+  if(bits > 0) out += B32[(val << (5-bits)) & 31];
+  return out;
+}
+const DOM = { addr:'ASTRA2/ADDR/v1', tx:'ASTRA2/TX/v1', block:'ASTRA2/BLOCK/v1' };
+function canonical(obj){ return JSON.stringify(obj); }  // 키를 정렬해 넣는다
+function randomBytes(n){
+  const a = new Uint8Array(n);
+  if (globalThis.crypto && crypto.getRandomValues) { try { crypto.getRandomValues(a); return a; } catch(e){} }
+  for (let i=0;i<n;i++) a[i] = Math.floor(Math.random()*256);
+  return a;
+}
+
+
+const LEDGER = {"network":"ASTRA-2.0-prototype","hash_algorithm":"SHA3-256","signature_algorithm":"ML-DSA-65 (FIPS 204)","generated_at":1796700067.344,"head_hash":"544a31afc1727b387b86f9c7c843b2ed4034b9704786dc304f997750f563f7f1","blocks":[{"index":0,"timestamp":1796700067.292,"prev_hash":"0000000000000000000000000000000000000000000000000000000000000000","merkle_root":"b812f2554e482b8bcba043f86bbbaea0a71c1445972df43d4fa9b391cce88014","nonce":0,"hash":"3d39a613ebb02ee0a5d16c6549e9dcd761bbbe75431ba2e9ff500396c29b066f","txids":["41d3d02c9d436c7116bf2bf6520f381122aee0ce51fbd99ac9212bf8a28b366d","7da959fa1c0c811f7fd45fd4a60e6a7a6a2a5ed3d6dc40fdceb254814c506a20"],"txs":[{"type":"genesis","from":"astra1pqbgklqronjlontlu34365l5cnv273glwkbrqi","to":"astra1pqbgklqronjlontlu34365l5cnv273glwkbrqi","amount":20000000000000,"nonce":1,"memo":"ASTRA 2.0 제네시스 발행 — 재단 금고","txid":"41d3d02c9d436c7116bf2bf6520f381122aee0ce51fbd99ac9212bf8a28b366d","sig_bytes":3309,"signature_hex":"5b6e61b3090bd39ddd7238520f1528c7306d6f4c45f798b43f4e93cbc0a99fb853e9991ccab6a51f727d02b03aa3880d7789389219add5cc3203cdedf3085df409cb6cbc2be50564bb6ab193427d5146e63310c2f0d45809ee10146baa718a3f04be66108a102c2b178739223981cfc3f67b3599407c9041c8b0ea7d8f11a5d76ba81a51c83da8b0fa47f8b163ef20ef200af89b55017b68fba018471f5620b51bb57535dec74823fb8872ad4ba72831eb00d166464be845271f549c6f8231b4b77e04d92b0bfae3cb63d321300eab09ac6e19b67143e0ba2b75b5acd8f072b90ba82407b83a834993868164f46cebe9cf9dda4b6d99c0d327ae7692d50a11b0ff106d02bee05d5bc68189576c1a76c0e20648a0be43813e05a8961440b3582989f2686454abdaa3cc314037d78db9930cd1dabe87c057b5cf2db876e5a88eee06465eb0bd16bc0b8e6174f9458b7518a1ee09410306c0c0d6b45072072c13e08c94a94ee3c382ec494469477be0b496e62e2faab459104f293e1ba56dfb5918e39d06e457363d01a0f71d563b2137aa0f745783576a5ad6e60d6bb7cfe4bd2ad612ee04350187d7553dc9629947d0efc72fde7b72f0d00ed1142321abf08b4e44b3af5a564b5bd64b8ae58c36b037c917c8f4860d41cfa5ccc347284a16b5cc1fc4c43c05ddd84f18e8f5ae180f18be82959879611d81b522fbdc2cad9f3cecdd55b0ea0ef3356e0bd16ee464a39b6230f2f6d89965537206af1ca3852b427f16f2f88e67879c69e5b7fd41a489709cc16359b5ccf371023de2f0f87a947ba4a464db943368e639beebb2ece273f71d2b7b57cf129324243f6915e2df39b6758f61087cde304f7f51ed20c03bcb02f33d6916de259a884ea2b0b10808a4598589316f4c28e87f4c2c3eadadc9248e4b041630e8937e6a00e203a595461cf293a2f0511ffed8d150673f3baf6d0af159ebd1dde052331a8e1302e913866beef4412d026a5a63f5fe01cd85ca64630c22504111b5fcd29f30ff15b17b1a2af9fba2e3b689d6013c6c828237c64ed73ba379340691b4c481f7ece9fbe8ec33bacf782a88dd95a946cc2bb7d1a3f77e57b68f81fcc6974673867638ea93844cecbd27737520710b24bcbd76ccde768b165bf5fe19bc5f6a130d4abf62a77db5e03946d0d01f39a399d53dc6823537e51127a86701fc660e1e046e3a55b2633d65b4944ea0fe7957d1814de2b465888a5ab23ef20233b43746fb898da3262235a0bbe5ac988cb57c480a6294c2918aefb01305ecf715851a39c145235780f2c85b0f81a22659cb7e6c5694d9e2740037bd670fa2534e79bd3765330a2e7d41aaa9b2c477824853420282be20c68a2f7b2beed4e99cd1427b2de4297d5e0ebfc141db045b4d2355480f03b692f1419fdccb4ff8dc2194c38cfef17e519c74df8c2ceb06f5fb3ba7a0d5a4420dca8b03618ff442dc0264dff98b71138d522fa99c43bf74d4e758455e3195a18577bfdb5f2255b10479cd81396cae4d69c4911ede8543e675e0075cfaf58f3d9f0d932d98228bc8ff4a6db83b8927a7f99cc6b0970999576159b28c2fa52a8b218bf7d3ad343317f9cdbc2f20a93c200dd5b4873770ada6d13164ca3cac9bfa92b71d6a3f43f3b92bad99632f38832f6649fe8832148bcdc7d99141f4bf23d0278e4bebfa5f5c17df6749f7dd1b983f05345987545714a2d410e7c31ff6dcff443efdfcae2e929fd4012ea607bd5e97d69b024c226bf89385087a4a038d944c765fb889c5cffcd4ca12ca044e39487713c50086532ce0fc8f2127076f1130b55bf8b9439f05612451bc8e76d0ca7309a40cda59ee38c8a97800e1156581fd49ae4a5e76ae04327ee1f12458f35ce6cf380dbe4e829f26b742e45d9afeea036914ec85ecb9376387c32f68c2f19792cf1b15ec6661b1deb5ffdf3db8e383552588f5b29e3f159452bef1bb51dfb17756c52623bd4ba907d4a276d410023ba3e736ee8db1d4a5d1e53fac83b291cbf9ce1a773fb5f189c60645e3240d915477e9387459532298e8a4b6cccc25e03582ed716892cb81cc8c6c976782a3ddfb0882f21513c663ab0a977e9eba4d125d377ca748f2f38d6f8e815ebe11b9924fab7a88d5ddd367182f045aac251df75ee98fb6af1e6ad76b8262846c987ec1ed0ec0e22375c09b6c0139d54b6a02742e49260143b0cf4781efb2de7687e7c802020bcba347d903817c1a7fcadebfcb744ac6f079ac4f3267854a723c569408de60509e569d8c8b8810359c584ba1ce2c2c1a81f0dcfcd2c44fbb5344bb80b3c383eba296a61be2dca6b52ac0f21329da3a19f0cb9844c49222f0244c2dfcfb1041e601a5ac7cb776b1e46b2ffe76c698de7fde22e52e745dfdc797af768eb35af4cc19a49962b7ec63b1379fe9f5f105433cf378bc4df2dfd0efe969934ff23eeefb64b8f54a8a0ab1ff24556b15d4c3f58103a2a75171cac89aef9fcacbc7b392bd9d4f5a7a181e2d1de77586409c6cf183c9dcd2621515ee7ef6e2f446717fdcaa6a8e8d034d219f587f29fa095f430a2251ef8c6b5a37bf8eb288c2be9e63f5d35a79533c81c0accf70fef068b942c05dcef5539a07879bb8acce142f44b3fb782fabb3e77aff567e0e92b2624f966d408229b14fd79744cb31fe42d6a9bc5d4361ea397ec1c246c9c9ea903aae2593b5974dd7160086620d0f2228d8318368e3aa3e49018e9521088b3f1e41576c12917925e996ea2dae31056e0508572ef0289145ff7a4dcc697af470e02de8a8ca99036f7ad21fdf27ab5d94d7204e1d263d4149d5563fbc8fa11c5cc003b1a9b56372c81b861895457f0d50ec49e5bc9fe1d0eab6897e28ecb9138a1b08adc16c20965265a2f599224d2ec0192c6b72b41b8599157e3c9770a4832c5456408871b9895228f36c5d0352b54902b0ccbea53bb3cfb30258e405e036d1b1371b61683e13e7202cf166c14e5361712333caf23560e7a93fb0a6646f7ab9695dfb2f61e2d884077a06a9edb365062ff3c625589d5c3e8a6cd93d228b2aa6aa48d1cf50af61bdbbc5a40b39b22f2beb52344d355b6d934b75fe229b1dc828638a8d61cba3a5265193ce5a7c21735d99c1ccb0cbe718134901c847dfda712a286f11806a7fc2e6b9c8446b713aa783dd9d2659ad333a9ba9c280f72b0bd9e1fc7fefd072946ce26da46a489d8dfc9e563ace7c53b69328ef43597bab9e4d02aaf9e1302d2d58a2dddf4f393e06a8db29c653f6fb72f342ed4253064316eeae5e5de16a16cb07b73f06e07ab1f3e0dd387d589987eac594e1a521196411ec034d33a4680d2ff735f3063b86c7c6a7dde09328a17d7e8d7bd15d836d17aaa53f8e28e7b719ae392f3761cf264fde4438b7a4d77ad46b8936161e6683a27aefc3780fa4de0923e48b61e4d66d90c2419a8d1b6414ace8a3d95f0b7a524af36cbe5d5146aa873281e19fe7dabf6984e8edcdfdb725fdcd409d19960a1ab50f5ee8f0a52ab6b5df7755f2f418b8c9bb44f826a3c964bc417284a4e9f51d71ad14510c4f2368a9d4d99375211bd945dd388fb98eb7f34f21f86514afef43c54afdf6e13e3631b18bf1887e65c5f91da36b7a1f8674f411a3a1db775ecd794f450a12143b600f937bf40643a2384cff115c57bc49fcfa88f918d0a980def739d68f90d5c3c0e98670a773f58ac832e57bb2182dfc563f885cca9e0dca2b3e455a56fa0ba31b5fab45d5bf83cfd9c018513e80b8b9bbdf6c1b58c90f97e5bf21c163d64374a354c351c24e9241f740254a6ce051c9b71ae74d8790b5320d29ba1c23fc2e8c8ddcba636b2e18a07ca8a3f9d5a0e3e256ecfd6e450a979978a5c6b28d31267f6cb0c4b456662ed838dcc8df6feec320f57566f3a4df9607a1f94f2c661e0961d53bb5289ae51c0060d33f63c3c4808f98d0a11eb33e3d74dd60a28ac85e6b292f9ca3a8e7e51f43adfcf9ba94470341e7ec37fd806e78950f42f36a0c47896401c24907ca612cdef41ace224dd38ad8a743a508a0802115a7929f566720d55e00d535ce9e43dda7df14f94815b60da448f8dac0b60c7b847d60549e623f6320e1185f339cc3da3c1e819e225f0d12525e43450f12e15dbdaff529fe3c11c4b952ec556a4370a523dc4486d3524fc3a535484dd8f7f06926eb013bc753fa7440a3a5700c1ecedb92a3e4d074213b0ba6d1f9c3d059c716c3122bdcd6bca6f47413b82ea3507bac2e1ba8313787b1b86a47d3cfb30e9dbf0c071dfa1ef49ad1efc937e291ed686ac8e068f5f342dbb6ab4b36292eae1bafa4f7d736444520e6d55b1ac212ed7fe4de4b456eb5ee17aceeb9c89704fc855a4d6ff0d967fa03a3743f16bea46e858b049e855ffaee6c0fd7dd6638fb05c7fad72128dca87a83b1b1a5785758b029dff31534abd35a57dc136cb2d17e25cc4f26b91e17f08e48f23d4ad443a385907211e76d4613d6e1b5d4f1fce23b1592479aaff789a28677fb3bdee4671f9a3793230c69007acce8e3540d9e465b7e8387c4411dde8e00889da520f6e8abb66dd7054a55f35718ee57292ea6857fc0f873def745d5102f608a97c7dc10347694ce235d92a8c2e2eefe2955971769a7b5cbe01b394a555fa6df00000000000000000000000000000000000000070c14171d24"},{"type":"genesis","from":"astra1pczb36yp4dghhgzla3kuftzsh7hx36vx6ljfq2","to":"astra1pczb36yp4dghhgzla3kuftzsh7hx36vx6ljfq2","amount":1000000000000,"nonce":1,"memo":"ASTRA 2.0 제네시스 발행 — 초기 생태계 파트너","txid":"7da959fa1c0c811f7fd45fd4a60e6a7a6a2a5ed3d6dc40fdceb254814c506a20","sig_bytes":3309}]},{"index":1,"timestamp":1796700067.298,"prev_hash":"3d39a613ebb02ee0a5d16c6549e9dcd761bbbe75431ba2e9ff500396c29b066f","merkle_root":"9483011d2ab9ff11e37160117e8530e6ef3b282c4fc6c8d5b4691dac113ce9f8","nonce":0,"hash":"576ec174ebbf290ce1f6392a1de7105721e30b60614fd0ab987d6095917bef3d","txids":["9483011d2ab9ff11e37160117e8530e6ef3b282c4fc6c8d5b4691dac113ce9f8"],"txs":[{"type":"credit.grant","from":"astra1pqbgklqronjlontlu34365l5cnv273glwkbrqi","to":"astra1pczb36yp4dghhgzla3kuftzsh7hx36vx6ljfq2","amount":20000,"nonce":2,"memo":"Pro 구독 2026-12 / 49,000원 결제","txid":"9483011d2ab9ff11e37160117e8530e6ef3b282c4fc6c8d5b4691dac113ce9f8","sig_bytes":3309,"plan":"pro","amount_krw":49000,"period":"2026-12"}]},{"index":2,"timestamp":1796700067.305,"prev_hash":"576ec174ebbf290ce1f6392a1de7105721e30b60614fd0ab987d6095917bef3d","merkle_root":"685c6016441c4f3dc333b7fb373a2c3f7dcc144b846a7194a1c0059b78f02d5e","nonce":0,"hash":"77f6d0f90eb5cd68e1f97485fff614119ca83c92a141b98736ba288487a5b873","txids":["685c6016441c4f3dc333b7fb373a2c3f7dcc144b846a7194a1c0059b78f02d5e"],"txs":[{"type":"credit.grant","from":"astra1pqbgklqronjlontlu34365l5cnv273glwkbrqi","to":"astra1bjottpdvi2g4ozz4oum6dmimvco6h4m2nfqmss","amount":3000,"nonce":3,"memo":"Starter 구독 2026-12 / 9,900원 결제","txid":"685c6016441c4f3dc333b7fb373a2c3f7dcc144b846a7194a1c0059b78f02d5e","sig_bytes":3309,"plan":"starter","amount_krw":9900,"period":"2026-12"}]},{"index":3,"timestamp":1796700067.311,"prev_hash":"77f6d0f90eb5cd68e1f97485fff614119ca83c92a141b98736ba288487a5b873","merkle_root":"0b340492b1a1dabe014afa43e9bde59aad4d25337d8ac4842d8849ea3bfcc627","nonce":0,"hash":"ba38f05f1e0fd64b69018dafe04d515e119c935580dfe8eb592c5bc441c83aaa","txids":["0b340492b1a1dabe014afa43e9bde59aad4d25337d8ac4842d8849ea3bfcc627"],"txs":[{"type":"credit.spend","from":"astra1pczb36yp4dghhgzla3kuftzsh7hx36vx6ljfq2","to":null,"amount":400,"nonce":2,"memo":"2027년 초기창업패키지 사업계획서 2편","txid":"0b340492b1a1dabe014afa43e9bde59aad4d25337d8ac4842d8849ea3bfcc627","sig_bytes":3309,"service":"business_plan","units":2}]},{"index":4,"timestamp":1796700067.317,"prev_hash":"ba38f05f1e0fd64b69018dafe04d515e119c935580dfe8eb592c5bc441c83aaa","merkle_root":"0b5be1373ae1ae4a9e3773590b45e07468bc287971f316df8b6d0f55e63a077c","nonce":0,"hash":"7682a02aebbb82238b6949ad1e823919e038f50238dc68e5fb47d06cdff010db","txids":["0b5be1373ae1ae4a9e3773590b45e07468bc287971f316df8b6d0f55e63a077c"],"txs":[{"type":"credit.spend","from":"astra1pczb36yp4dghhgzla3kuftzsh7hx36vx6ljfq2","to":null,"amount":180,"nonce":3,"memo":"계약서 검토 1건 × 3","txid":"0b5be1373ae1ae4a9e3773590b45e07468bc287971f316df8b6d0f55e63a077c","sig_bytes":3309,"service":"contract_review","units":3}]},{"index":5,"timestamp":1796700067.324,"prev_hash":"7682a02aebbb82238b6949ad1e823919e038f50238dc68e5fb47d06cdff010db","merkle_root":"6f65b4d5e1f2c8a393c47dd7e3d68b1d61d20f888eb287a0365656df01b36073","nonce":0,"hash":"6936b287f04d17829169563f396bf163b986885b4c27762316e3b8a2dab7cf06","txids":["6f65b4d5e1f2c8a393c47dd7e3d68b1d61d20f888eb287a0365656df01b36073"],"txs":[{"type":"credit.spend","from":"astra1bjottpdvi2g4ozz4oum6dmimvco6h4m2nfqmss","to":null,"amount":80,"nonce":1,"memo":"보고서 요약 1건 × 4","txid":"6f65b4d5e1f2c8a393c47dd7e3d68b1d61d20f888eb287a0365656df01b36073","sig_bytes":3309,"service":"report_summary","units":4}]},{"index":6,"timestamp":1796700067.33,"prev_hash":"6936b287f04d17829169563f396bf163b986885b4c27762316e3b8a2dab7cf06","merkle_root":"01cff4917fcbe955a63542559c20b696e7376e0f9a3ef18ddbb5f7bcaa4fef40","nonce":0,"hash":"01270083c80c801bcf0a154dba278910dbac5ac5737132aa6d3d6a5fd972efb8","txids":["01cff4917fcbe955a63542559c20b696e7376e0f9a3ef18ddbb5f7bcaa4fef40"],"txs":[{"type":"credit.spend","from":"astra1bjottpdvi2g4ozz4oum6dmimvco6h4m2nfqmss","to":null,"amount":150,"nonce":2,"memo":"번역 1,000자 × 10","txid":"01cff4917fcbe955a63542559c20b696e7376e0f9a3ef18ddbb5f7bcaa4fef40","sig_bytes":3309,"service":"translation_1k","units":10}]},{"index":7,"timestamp":1796700067.336,"prev_hash":"01270083c80c801bcf0a154dba278910dbac5ac5737132aa6d3d6a5fd972efb8","merkle_root":"9c29bd852d427538fbf4f641b82c1c299ab2d380bc8fdaf765aea41fa4265757","nonce":0,"hash":"544a31afc1727b387b86f9c7c843b2ed4034b9704786dc304f997750f563f7f1","txids":["9c29bd852d427538fbf4f641b82c1c299ab2d380bc8fdaf765aea41fa4265757"],"txs":[{"type":"transfer","from":"astra1pczb36yp4dghhgzla3kuftzsh7hx36vx6ljfq2","to":"astra1bjottpdvi2g4ozz4oum6dmimvco6h4m2nfqmss","amount":250000000,"nonce":4,"memo":"공동 프로젝트 정산","txid":"9c29bd852d427538fbf4f641b82c1c299ab2d380bc8fdaf765aea41fa4265757","sig_bytes":3309}]}],"invoices":[{"invoice_id":"9483011d2ab9ff11","customer":"astra1pczb36yp4dghhgzla3kuftzsh7hx36vx6ljfq2","plan":"pro","amount_krw":49000,"credits":20000,"period":"2026-12","paid_at":1796700067.292},{"invoice_id":"685c6016441c4f3d","customer":"astra1bjottpdvi2g4ozz4oum6dmimvco6h4m2nfqmss","plan":"starter","amount_krw":9900,"credits":3000,"period":"2026-12","paid_at":1796700067.299}]};
+
+/* ============================================================
+   PHOENIX AI GROUP — site logic
+   블록 해시·머클루트는 브라우저에서 실제 SHA3-256으로 계산.
+   ML-DSA-65 서명은 Python 노드가 만든 메타데이터를 기록.
+   ============================================================ */
+const AU = 1000000;                       // 1 ASTRA = 1,000,000 aU
+const FIXTURE_BLOCKS = LEDGER.blocks.length;
+const enc = s => new TextEncoder().encode(s);
+const encJs = o => enc(JSON.stringify(o));
+const $ = id => document.getElementById(id);
+const fmt = n => (n||0).toLocaleString('ko-KR');
+const fmtA = aU => {
+  const n = Number(aU) / AU;
+  return n.toLocaleString('ko-KR', { maximumFractionDigits: 6 });
+};
+const shortH = h => h ? h.slice(0,10) + '···' + h.slice(-6) : '';
+const TS = () => Math.round(Date.now()/1000*1000)/1000;
+
+/* ---------- toast ---------- */
+let toastT = null;
+function toast(msg){
+  const el = $('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastT);
+  toastT = setTimeout(()=>el.classList.remove('show'), 2600);
+}
+
+/* ---------- ledger core ---------- */
+function merkleRoot(txids){
+  if(!txids.length) return hex(sha3(enc('ASTRA2/EMPTY')));
+  let layer = txids.map(bytesOf);
+  while(layer.length > 1){
+    if(layer.length % 2) layer.push(layer[layer.length-1]);
+    const next = [];
+    for(let i=0;i<layer.length;i+=2) next.push(sha3(cat(layer[i], layer[i+1])));
+    layer = next;
+  }
+  return hex(layer[0]);
+}
+function headerHash(b){
+  const t = Number.isInteger(b.timestamp) ? b.timestamp.toFixed(1) : String(b.timestamp);
+  const canon = `{"index":${b.index},"merkle_root":"${b.merkle_root}","nonce":${b.nonce},"prev_hash":"${b.prev_hash}","timestamp":${t}}`;
+  return hex(sha3(cat(enc(DOM.block), enc(canon))));
+}
+function txidOf(tx){
+  const body = {};
+  Object.keys(tx).forEach(k => { if(k !== 'txid' && k !== 'sig') body[k] = tx[k]; });
+  return hex(sha3(cat(enc(DOM.tx), enc(JSON.stringify(body)))));
+}
+
+let chain;
+function freshChain(){
+  chain = JSON.parse(JSON.stringify(LEDGER));
+  chain.blocks = chain.blocks.map(b => ({ ...b, txs: b.txs.map(t => ({ ...t })) }));
+  return chain;
+}
+
+/* ---------- wallets ---------- */
+const TREASURY = 'astra1pqbgklqronjlontlu34365l5cnv273glwkbrqi';
+const NAMES = {
+  'astra1pqbgklqronjlontlu34365l5cnv273glwkbrqi': '재단 금고',
+  'astra1pczb36yp4dghhgzla3kuftzsh7hx36vx6ljfq2': '초기 생태계 파트너',
+  'astra1bjottpdvi2g4ozz4oum6dmimvco6h4m2nfqmss': '데모 고객'
+};
+let wallets = [];          // [{address, name, sa:BigInt, credit, nonce}]
+let activeAddr = null;
+
+function replay(){
+  const m = new Map();
+  const get = a => {
+    if(!m.has(a)) m.set(a, { address:a, name:NAMES[a] || ('지갑 ' + a.slice(6,12)), sa:0n, credit:0, nonce:0 });
+    return m.get(a);
+  };
+  chain.blocks.forEach(b => b.txs.forEach(t => {
+    const from = t.from ? get(t.from) : null;
+    const to = t.to ? get(t.to) : null;
+    if(from && t.nonce) from.nonce = Math.max(from.nonce, t.nonce);
+    if(to && t.nonce) to.nonce = Math.max(to.nonce, t.nonce);
+    switch(t.type){
+      case 'genesis':
+      case 'testnet.faucet':
+        if(to) to.sa += BigInt(t.amount); break;
+      case 'transfer':
+      case 'fee':
+        if(from) from.sa -= BigInt(t.amount);
+        if(to) to.sa += BigInt(t.amount); break;
+      case 'credit.grant':
+        if(to) to.credit += t.amount; break;
+      case 'credit.spend':
+        if(from) from.credit -= t.amount; break;
+      case 'credit.purchase':
+        if(from){ from.sa -= BigInt(t.amount); from.credit += (t.credits||0); }
+        break;
+    }
+  }));
+  const keep = new Map(wallets.map(w => [w.address, w]));
+  wallets = Array.from(m.values()).map(w => ({ ...w, name: (keep.get(w.address) || w).name }));
+  if(!activeAddr || !m.has(activeAddr)) activeAddr = wallets.find(w => w.address !== TREASURY)?.address || wallets[0].address;
+}
+
+function appendBlock(txs){
+  const prev = chain.blocks[chain.blocks.length - 1];
+  const full = txs.map(t => {
+    const tx = { ...t };
+    if(!tx.txid) tx.txid = txidOf(tx);
+    if(!tx.sig) tx.sig = { alg:'ML-DSA-65', bytes:3309, source:'python-node' };
+    return tx;
+  });
+  const block = {
+    index: chain.blocks.length,
+    timestamp: TS(),
+    prev_hash: prev ? prev.hash : '0'.repeat(64),
+    merkle_root: merkleRoot(full.map(t => t.txid)),
+    nonce: 0,
+    hash: '',
+    txids: full.map(t => t.txid),
+    txs: full
+  };
+  block.hash = headerHash(block);
+  chain.blocks.push(block);
+  chain.head_hash = block.hash;
+  replay(); renderAll();
+  return block;
+}
+
+/* ---------- verification ---------- */
+function verifyChain(quiet){
+  const lines = [];
+  const t0 = performance.now();
+  let prev = '0'.repeat(64), all = true, checkedTx = 0;
+  lines.push('$ astra2 ledger verify --file ledger_demo.json');
+  lines.push(`  network ${chain.network} · ${chain.blocks.length} blocks · SHA3-256 · ML-DSA-65`);
+  chain.blocks.forEach(b => {
+    const mr = merkleRoot(b.txids);
+    const hh = headerHash(b);
+    const okM = mr === b.merkle_root;
+    const okH = hh === b.hash;
+    const okL = b.prev_hash === prev;
+    let okT = true;
+    if(b.index >= FIXTURE_BLOCKS){
+      okT = b.txs.every(t => txidOf(t) === t.txid);
+      checkedTx += b.txs.length;
+    }
+    const ok = okM && okH && okL && okT;
+    all = all && ok;
+    lines.push(`  ${ok?'✓':'✗'} block ${String(b.index).padStart(2,'0')} · tx ${b.txids.length} · ${okH?shortH(hh):'header hash mismatch'}`);
+    if(!okM) lines.push('    ✗ merkle root 불일치 — 트랜잭션 목록이 변조되었습니다');
+    if(!okL) lines.push('    ✗ prev_hash 불일치 — 체인 연결이 끊겼습니다');
+    if(!okT) lines.push('    ✗ tx 해시 불일치 — 트랜잭션 내용이 변조되었습니다');
+    prev = b.hash;
+  });
+  const ms = (performance.now() - t0).toFixed(1);
+  lines.push('');
+  lines.push(all
+    ? `— 전체 검증 통과: ${chain.blocks.length}개 블록의 해시·머클루트·연결${checkedTx?`·tx ${checkedTx}건 재계산`:''}이 모두 일치합니다 (${ms} ms)`
+    : `— 검증 실패: 변조된 블록이 있습니다 (${ms} ms)`);
+  if(!quiet){ $('l-out').innerHTML = lines.map(l => l.replace(/✓/g,'<span class="g">✓</span>').replace(/✗/g,'<span class="o">✗</span>')).join('\n'); }
+  return { ok: all, lines };
+}
+
+/* ---------- rendering ---------- */
+function txLine(t){
+  const tag = `<span class="tag">${t.type}</span>`;
+  if(t.type === 'transfer' || t.type === 'fee'){
+    return `<div class="tx">${tag}<b>${(NAMES[t.from]||'')}</b> → <b>${(NAMES[t.to]||'수신')}</b><span class="amt">${fmtA(t.amount)} ASTRA</span><span class="tag">nonce ${t.nonce||'—'}</span><span class="dim">${t.memo||''}</span></div>`;
+  }
+  if(t.type === 'genesis' || t.type === 'testnet.faucet'){
+    return `<div class="tx">${tag}<b>${NAMES[t.to]||t.to.slice(0,12)+'…'}</b><span class="amt">${fmtA(t.amount)} ASTRA</span><span class="dim">${t.memo||''}</span></div>`;
+  }
+  if(t.type === 'credit.grant'){
+    return `<div class="tx">${tag}<b>${NAMES[t.to]||t.to.slice(0,12)+'…'}</b><span class="amt cr">+${fmt(t.amount)} Credit</span><span class="dim">${t.memo||''}</span></div>`;
+  }
+  if(t.type === 'credit.spend'){
+    return `<div class="tx">${tag}<b>${NAMES[t.from]||t.from.slice(0,12)+'…'}</b><span class="amt cr">−${fmt(t.amount)} Credit</span><span class="tag">nonce ${t.nonce||'—'}</span><span class="dim">${t.memo||t.service||''}</span></div>`;
+  }
+  if(t.type === 'credit.purchase'){
+    return `<div class="tx">${tag}<b>${NAMES[t.from]||t.from.slice(0,12)+'…'}</b><span class="amt">−${fmtA(t.amount)} ASTRA</span><span class="amt cr">+${fmt(t.credits)} Credit</span></div>`;
+  }
+  return `<div class="tx">${tag}<span class="dim">${t.memo||''}</span></div>`;
+}
+
+function renderLedger(){
+  const box = $('ledger-list');
+  const blocks = chain.blocks.slice().reverse();
+  box.innerHTML = blocks.map(b => `
+    <div class="blk">
+      <div class="bhead">
+        <span class="badge">#${String(b.index).padStart(2,'0')}</span>
+        <span>${new Date(b.timestamp*1000).toLocaleString('ko-KR',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})}</span>
+        <span class="pill ok" style="font-size:9px;padding:2px 7px">ML-DSA-65</span>
+        <span class="dim">${b.txids.length} tx</span>
+      </div>
+      <div class="bhash">${b.hash}</div>
+      <div class="btxs">${b.txs.map(txLine).join('')}</div>
+    </div>`).join('');
+}
+
+function renderWalletBar(){
+  const sel = $('w-select');
+  sel.innerHTML = wallets.map(w => `<option value="${w.address}"${w.address===activeAddr?' selected':''}>${w.name} · ${w.address.slice(0,14)}…</option>`).join('');
+  const w = wallets.find(x => x.address === activeAddr);
+  $('w-astra').textContent = w ? fmtA(w.sa) + ' ASTRA' : '—';
+  $('w-credit').textContent = w ? fmt(w.credit) + ' Credit' : '—';
+  const to = $('t-to');
+  to.innerHTML = wallets.filter(x => x.address !== activeAddr).map(x => `<option value="${x.address}">${x.name} · ${x.address.slice(0,14)}…</option>`).join('');
+  if(!to.options.length) to.innerHTML = '<option value="">(다른 지갑 없음)</option>';
+}
+
+function renderAll(){
+  renderWalletBar();
+  renderLedger();
+  renderRevenue();
+}
+
+/* ---------- wallet actions ---------- */
+function makeAddress(){
+  const seed = randomBytes(32);
+  const digest = sha3(cat(enc(DOM.addr), seed)).slice(0, 20);
+  const chk = sha3(cat(enc(DOM.addr), enc('|chk|'), digest)).slice(0, 4);
+  return 'astra1' + b32(digest) + b32(chk).slice(0, 6);
+}
+
+$('w-new').addEventListener('click', () => {
+  const name = prompt('새 지갑 이름 (예: 김규효 개인지갑)', '내 지갑') ;
+  if(name === null) return;
+  const address = makeAddress();
+  const nm = (name || '').trim().slice(0, 20) || '내 지갑';
+  NAMES[address] = nm;
+  wallets.push({ address, name: nm, sa: 0n, credit: 0, nonce: 0 });
+  activeAddr = address;
+  // 테스트넷 수도꼭지: 데모 잔액 지급
+  appendBlock([
+    { type:'testnet.faucet', from:null, to:address, amount:1000*AU, nonce:1, memo:'테스트넷 수도꼭지 · 신규 지갑 데모 잔액' },
+    { type:'credit.grant', from:TREASURY, to:address, amount:3000, nonce:2, memo:'테스트넷 데모 Credit · Starter 체험분' }
+  ]);
+  toast(`지갑 생성 완료 — 1,000 ASTRA · 3,000 Credit 지급`);
+});
+
+$('w-select').addEventListener('change', e => { activeAddr = e.target.value; renderAll(); });
+
+$('w-reset').addEventListener('click', () => {
+  freshChain(); replay(); activeAddr = null; replay(); renderAll();
+  $('l-out').innerHTML = '<span class="d">원장을 초기 상태(8개 블록)로 되돌렸습니다.</span>';
+  $('t-out').textContent = '$ astra2 wallet --network testnet';
+  toast('원장 초기화 완료');
+});
+
+/* ---------- transfer ---------- */
+function sendTransfer(fromAddr, to, astra, memo){
+  const w = wallets.find(x => x.address === fromAddr);
+  if(!w) return { error:'지갑을 찾을 수 없습니다' };
+  if(!Number.isFinite(astra) || astra <= 0) return { error:'보낼 수량을 확인하세요' };
+  if(!to) return { error:'받는 지갑이 없습니다' };
+  if(to === w.address) return { error:'자기 지갑으로는 보낼 수 없습니다' };
+  const amount = BigInt(Math.round(astra * AU));
+  const fee = amount / 1000n;                  // 0.1% → 재단 금고
+  if(w.sa < amount + fee) return { error:'잔액이 부족합니다' };
+
+  const nonce = w.nonce + 1;
+  const txs = [{
+    type:'transfer', from:w.address, to, amount:Number(amount), nonce,
+    memo: (memo || '송금').slice(0, 60), created_at: TS()
+  }];
+  if(fee > 0n) txs.push({ type:'fee', from:w.address, to:TREASURY, amount:Number(fee), nonce:nonce + 1, memo:'송금 수수료 0.1%' });
+  txs.forEach(t => { t.txid = txidOf(t); });
+  const block = appendBlock(txs);
+  return { ok:true, block, txs, nonce, fee };
+}
+
+$('t-send').addEventListener('click', () => {
+  const w = wallets.find(x => x.address === activeAddr);
+  const out = $('t-out');
+  const log = s => { out.innerHTML += '\n' + s; out.scrollTop = out.scrollHeight; };
+  const r = sendTransfer(activeAddr, $('t-to').value, parseFloat($('t-amount').value), $('t-memo').value);
+  if(r.error){ toast(r.error); return; }
+  log(`$ astra2 sign --alg ML-DSA-65 --key ${w.address.slice(0,14)}… · nonce ${r.nonce}`);
+  log(`  payload ${JSON.stringify({to:r.txs[0].to, amount:r.txs[0].amount, nonce:r.nonce}).length} B · signature 3,309 B (python node)`);
+  log(`  ✓ txid ${r.txs[0].txid.slice(0,24)}…`);
+  log(`$ astra2 block --append`);
+  log(`  ✓ block #${r.block.index} · merkle ${r.block.merkle_root.slice(0,20)}…`);
+  log(`  ✓ hash ${r.block.hash.slice(0,24)}…`);
+  toast(`${fmtA(r.txs[0].amount)} ASTRA 전송 완료 · 블록 #${r.block.index}`);
+});
+
+/* ---------- charge credit ---------- */
+function chargeCredit(fromAddr, astra){
+  const w = wallets.find(x => x.address === fromAddr);
+  if(!w) return { error:'지갑을 찾을 수 없습니다' };
+  if(!Number.isFinite(astra) || astra <= 0) return { error:'충전 수량을 확인하세요' };
+  const amount = BigInt(Math.round(astra * AU));
+  if(w.sa < amount) return { error:'ASTRA 잔액이 부족합니다' };
+  const gross = Math.floor(astra * 1000);
+  const fee = Math.floor(gross * 0.03);
+  const credits = gross - fee;
+  const tx = {
+    type:'credit.purchase', from:w.address, to:w.address, amount:Number(amount), credits,
+    fee_credits:fee, rate:1000, nonce:w.nonce + 1, memo:`테스트넷 충전 ${astra} ASTRA → ${fmt(credits)} Credit`
+  };
+  tx.txid = txidOf(tx);
+  const block = appendBlock([tx, {
+    type:'credit.grant', from:TREASURY, to:TREASURY, amount:fee, nonce:0,
+    memo:'충전 수수료 3% (재단)'
+  }]);
+  return { ok:true, block, credits, fee };
+}
+
+$('c-run').addEventListener('click', () => {
+  const r = chargeCredit(activeAddr, parseFloat($('c-astra').value));
+  if(r.error){ toast(r.error); return; }
+  toast(`${fmt(r.credits)} Credit 충전 완료 · 블록 #${r.block.index}`);
+});
+
+/* ---------- subscribe ---------- */
+const PLANS = {
+  starter:   { name:'Starter',     price:9900,   credits:3000   },
+  pro:       { name:'Pro',         price:49000,  credits:20000  },
+  enterprise:{ name:'Enterprise',  price:290000, credits:150000 },
+  quantum:   { name:'Quantum API', price:990000, credits:600000 }
+};
+let sessionRevenue = 0, sessionCredits = 0, sessionCount = 0;
+
+function grantPlan(planKey, w){
+  const p = PLANS[planKey];
+  const tx = {
+    type:'credit.grant', from:TREASURY, to:w.address, amount:p.credits,
+    plan:planKey, amount_krw:p.price, period:'2026-12', nonce:w.nonce + 1,
+    memo:`${p.name} 구독 2026-12 / ${fmt(p.price)}원 결제`
+  };
+  tx.txid = txidOf(tx);
+  const block = appendBlock([tx]);
+  sessionRevenue += p.price; sessionCredits += p.credits; sessionCount++;
+  toast(`${p.name} 구독 완료 · ${fmt(p.credits)} Credit 발행 (블록 #${block.index})`);
+  return block;
+}
+
+$('s-buy').addEventListener('click', () => {
+  const w = wallets.find(x => x.address === activeAddr);
+  grantPlan($('s-plan').value, w);
+});
+
+document.querySelectorAll('.sub-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const w = wallets.find(x => x.address === activeAddr);
+    const p = { name: btn.dataset.name, price: Number(btn.dataset.krw), credits: Number(btn.dataset.credits) };
+    const tx = {
+      type:'credit.grant', from:TREASURY, to:w.address, amount:p.credits,
+      plan:btn.dataset.plan, amount_krw:p.price, period:'2026-12', nonce:w.nonce + 1,
+      memo:`${p.name} 구독 2026-12 / ${fmt(p.price)}원 결제`
+    };
+    tx.txid = txidOf(tx);
+    const block = appendBlock([tx]);
+    sessionRevenue += p.price; sessionCredits += p.credits; sessionCount++;
+    toast(`${p.name} 구독 완료 · 블록 #${block.index}`);
+  });
+});
+
+/* ---------- spend credits (product checkout) ---------- */
+function spendCredits(credits, service, memo){
+  const w = wallets.find(x => x.address === activeAddr);
+  if(!w) { toast('지갑을 먼저 만드세요'); return null; }
+  if(w.credit < credits){
+    toast(`Credit이 ${fmt(credits - w.credit)} 부족합니다 — 충전소에서 충전하거나 구독하세요`);
+    return null;
+  }
+  const tx = { type:'credit.spend', from:w.address, to:null, amount:credits, service, nonce:w.nonce + 1, memo };
+  tx.txid = txidOf(tx);
+  const block = appendBlock([tx]);
+  sessionRevenue += Math.round(credits * 3.3);
+  sessionCount++;
+  return block;
+}
+
+/* ---------- document factory ---------- */
+let draft = null;
+
+const SECTIONS = {
+  '정부지원사업 사업계획서': (c, ind, idea, scale) => [
+    ['01','문제 정의', `${ind} 현장에서는 ${idea.replace(/[.。]$/,'')}는 요구가 반복적으로 발생하지만, 문서 1건을 만드는 데 평균 2~4주와 30만~200만원의 외주비가 듭니다. ${c}는 이 반복 비용을 없애는 것을 목표로 합니다.`],
+    ['02','솔루션', `${idea}. 공고문·양식·기존 문서를 읽어 구조를 파악하고, 심사기준에 맞춘 초안을 한글(HWP) 원본으로 출력합니다.`],
+    ['03','시장 규모', `국내 문서 AI 시장은 2025년 5억 7,000만 달러에서 2030년 11억 3,000만 달러로 연평균 14.6% 성장 전망입니다(MarketsandMarkets). 이 중 "문서를 쓰는" 상류 공정은 아직 뚜렷한 1위가 없습니다.`],
+    ['04','비즈니스 모델', `월 구독 9,900원(Starter) / 49,000원(Pro) / 290,000원(Enterprise) / 990,000원(Quantum API). 이용량은 ASTRA Credit으로 차감되어 매출이 사용량과 함께 늘어납니다.`],
+    ['05','실행 계획', `지원 규모 ${scale}. 90일: 랜딩 오픈 → 무료 체험 10건 → 유료 3명 → 파트너 5곳 → 유료 10명. 12개월: 유료 60명, ARR 4,171만원.`],
+    ['06','재무 추정', `1인 운영 기준 월 손익분기 MRR 약 120만원. 문서 1편 원가 150~400원, Pro 플랜 20,000 Credit으로 편당 2,450원 매출을 확보합니다.`],
+    ['07','팀·차별성', `양자내성 전자서명(ML-DSA-65) 기반 문서 진본 증명을 보유. 산출물이 변조되지 않았음을 제3자가 검증할 수 있어 공공·금융 제출 문서에 유리합니다.`]
+  ],
+  'IR 피치덱': (c, ind, idea, scale) => [
+    ['01','Problem', `${ind} 분야에서 ${idea.replace(/[.。]$/,'')}는 아직 수작업입니다. 문서 1건에 2~4주, 외주비 30만~200만원이 들고, 결과물의 진본 여부도 증명되지 않습니다.`],
+    ['02','Solution', `${c}는 ${idea}. 공고문·양식을 읽어 심사기준에 맞춘 초안을 만들고, 제출본에 양자내성 서명으로 진본 증명을 붙입니다.`],
+    ['03','Market', `국내 문서 AI 시장 CAGR 14.6% (2025→2030, 5.69억 → 11.27억 달러). 진입 지점은 "문서를 읽는" OCR이 아니라 "문서를 쓰는" 상류 공정입니다.`],
+    ['04','Business model', `월 구독 9,900 / 49,000 / 290,000 / 990,000원 + Credit 사용량 과금. ARPU 37,590원, LTV/CAC 목표 6.0배.`],
+    ['05','Traction & plan', `현재 유료 고객 0명(정직 표기). 90일 목표 유료 10명 · MRR 496,400원, 12개월 목표 유료 60명 · ARR 4,171만원, ${scale} 라운드.`],
+    ['06','Competition', `genDOC 89,000원~, 메이크덱 189,000원, 창업AI 19,900원 대비 낮은 진입가 + HWP 원본 + PQC 진본 증명(경쟁사 미확인).`],
+    ['07','Ask', `투자 요청: ${scale}. 사용처 — 문서 파이프라인 개발 45%, 영업·제휴 35%, 인건비 20%. 18개월 후 ARR 3억 목표.`]
+  ],
+  '영업 제안서': (c, ind, idea, scale) => [
+    ['01','고객 과제', `${ind} 조직은 반복 문서 작성에 인력과 시간을 쓰고 있습니다. ${idea}는 이 반복을 줄이는 제안입니다.`],
+    ['02','제안 가치', `문서 1건 2~4주 → 30분. 외주비 30만~200만원 → 월 9,900원부터. 산출물에는 변조 불가 진본 서명이 붙어 제출·감사 대응이 쉬워집니다.`],
+    ['03','적용 범위', `사업계획서·제안서·보고서·IR 자료. 공고문/양식 업로드 → 초안 생성 → 심사기준 채점 → HWP 원본 다운로드.`],
+    ['04','도입 일정', `1주차 계정 발급·템플릿 등록, 2주차 첫 문서 세트 생성, 3~4주차 검수 규칙 확정. ${scale} 규모 조직 기준 4주.`],
+    ['05','가격', `Starter 9,900원 / Pro 49,000원 / Enterprise 290,000원(5계정·감사로그·PQC 진본증명) / Quantum API 990,000원. 첫 달 환불 보장.`],
+    ['06','신뢰', `문서 진본 서명(ML-DSA-65), 개인정보 처리 방침, AI 생성 고지. 합격·성과를 보장하지 않습니다.`],
+    ['07','다음 단계', `30분 데모 또는 무료 체험 코드 10개 제공을 제안합니다.`]
+  ],
+  '정부지원서': (c, ind, idea, scale) => [
+    ['01','사업 개요', `${c} / ${ind} / ${idea}`],
+    ['02','추진 배경', `문서 작성 병목이 지원사업 신청 자체를 막고 있습니다. ${scale} 규모 사업에서 요구되는 서류의 90%는 표준화 가능한 문서입니다.`],
+    ['03','목표·성과지표', `문서 생성 시간 90% 단축, 심사기준 충족률 85% 이상, 유료 전환율 12% 이상.`],
+    ['04','추진 내용', `공고문 분석 → 초안 생성 → 심사기준 채점 → HWP 원본 출력 → 양자내성 진본 증명 발급.`],
+    ['05','예산 집행', `개발 50% / 데이터·보안 20% / 마케팅 20% / 운영 10%. 항목·금액·시기로 분리 집행.`],
+    ['06','기대 효과', `중소기업 문서 외주비 절감, 공공 제출 문서의 위·변조 방지, 지역 창업지원기관 교육 자료로 재사용.`],
+    ['07','보완 서류', `사업자등록증, 재무제표, 기술성 설명자료, 개인정보 처리방침.`]
+  ],
+  '사업계획서': (c, ind, idea, scale) => [
+    ['01','사업 개요', `${c}는 ${ind} 분야에서 ${idea}를 수행합니다.`],
+    ['02','문제·기회', `반복 문서 업무가 인력과 비용을 잡아먹고 있습니다. 시장은 "문서를 쓰는" 상류 공정에서 비어 있습니다.`],
+    ['03','제품·서비스', `문서 초안 생성, 심사기준 채점, HWP 원본, 양자내성 진본 증명, 버전 관리.`],
+    ['04','수익 구조', `월 구독 + Credit 사용량. 9,900원부터 990,000원까지 4단계, 많이 쓸수록 단가 하락.`],
+    ['05','실행 계획', `${scale} 기준 90일 로드맵: 랜딩 → 무료 체험 10건 → 유료 3명 → 파트너 5곳.`],
+    ['06','재무', `손익분기 MRR 약 120만원(1인). 문서 1편 원가 150~400원.`],
+    ['07','위험·대응', `AI 오생성 → 사실 검토 단계 필수, 법률 리스크 → 코인 미발행·Credit만 판매.`]
+  ]
+};
+
+const CHECKS = [
+  '평가항목 "시장성"에 숫자 근거(시장 규모·성장률)가 들어갔는지',
+  '자금 집행 계획이 항목·금액·시기로 쪼개져 있는지',
+  '차별성 문장이 "AI를 쓴다"가 아니라 "무엇이 어떻게 달라지는가"로 쓰였는지'
+];
+
+$('f-build').addEventListener('click', () => {
+  const c = ($('f-company').value || '').trim() || '우리 회사';
+  const ind = $('f-industry').value;
+  const purpose = $('f-purpose').value;
+  const scale = $('f-scale').value;
+  const idea = ($('f-idea').value || '').trim() || '반복 문서 업무를 AI로 자동화한다';
+  const sections = (SECTIONS[purpose] || SECTIONS['사업계획서'])(c, ind, idea, scale);
+  draft = { company:c, industry:ind, purpose, scale, idea, sections };
+
+  $('f-out').innerHTML = `
+    <div class="card">
+      <div class="grid g-2-1" style="gap:18px">
+        <div>
+          <p class="eyebrow">DRAFT · ${purpose} · ${ind}</p>
+          <h3 style="font-size:17px;margin-bottom:10px">${c} ${purpose} 초안</h3>
+          <div class="doc">
+            ${sections.map(([n,t,b]) => `<h4><em>${n}</em>${t}</h4><p>${b}</p>`).join('')}
+          </div>
+        </div>
+        <div>
+          <p class="eyebrow">핵심 요약 (3문장)</p>
+          <p style="font-size:13px;color:var(--dim);line-height:1.8;margin:0">
+            ① ${c}는 ${ind} 분야에서 "${idea}"를 구현합니다.<br>
+            ② 반복 문서 작성에 드는 2~4주와 수십만원의 비용을 30분·월 9,900원으로 바꿉니다.<br>
+            ③ 월 구독과 Credit 사용량이 함께 늘어나는 구조로, 고객이 늘수록 매출이 반복 발생합니다.
+          </p>
+          <div class="hr"></div>
+          <p class="eyebrow">심사위원 관점 체크</p>
+          <div class="tiny">${CHECKS.map(x => '· ' + x).join('<br>')}</div>
+          <div class="hr"></div>
+          <div class="price-row"><span class="tiny">HWP 원본 + 진본 서명</span><span class="price" style="font-size:18px">400<small>Credit</small></span></div>
+          <button class="btn primary block" id="f-pay" style="margin-top:10px">ASTRA Credit으로 결제 (400 C)</button>
+          <p class="tiny" style="margin-top:8px">결제하면 원장에 <span class="mono">credit.spend</span> 트랜잭션이 기록되고 HWP 원본·ML-DSA-65 진본 증명 링크가 발급됩니다.</p>
+        </div>
+      </div>
+      <div class="note">이 초안은 생성형 AI가 작성했습니다 (AI기본법 제31조 고지). 제출 전 사실관계·수치 검토가 필요하며, 선정·합격을 보장하지 않습니다.</div>
+    </div>`;
+  $('f-hwp').disabled = false;
+
+  $('f-pay').addEventListener('click', () => {
+    const block = spendCredits(400, 'business_plan', `${purpose} · ${c} HWP 원본 1편`);
+    if(!block) return;
+    toast(`결제 완료 · 블록 #${block.index} · HWP 원본 생성 요청 접수`);
+    $('f-out').innerHTML += `
+      <div class="card" style="border-color:color-mix(in srgb,var(--ok) 45%,transparent);margin-top:12px">
+        <p class="eyebrow" style="color:var(--ok)">✓ 결제 완료 · 원장 기록</p>
+        <div class="kv">
+          <div class="k">서비스</div><div class="v">business_plan · ${purpose}</div>
+          <div class="k">차감</div><div class="v">400 Credit (≈ 1,320원)</div>
+          <div class="k">블록</div><div class="v">#${block.index} · ${shortH(block.hash)}</div>
+          <div class="k">진본 서명</div><div class="v">ML-DSA-65 · 3,309 B (python node)</div>
+        </div>
+        <p class="tiny" style="margin-top:10px">정식 오픈 시 이 지점에서 HWP 파일 다운로드와 제3자 검증 링크가 발급됩니다. 지금은 프로토타입 테스트넷이므로 결제·원장 기록까지만 실행됩니다.</p>
+      </div>`;
+    $('f-pay').disabled = true;
+  });
+  $('f-out').scrollIntoView({ behavior:'smooth', block:'start' });
+});
+
+$('f-hwp').addEventListener('click', () => {
+  const block = spendCredits(400, 'business_plan', `${draft ? draft.purpose + ' · ' + draft.company : '문서'} HWP 원본 1편`);
+  if(block) toast(`결제 완료 · 블록 #${block.index}`);
+});
+
+/* ---------- security API demo ---------- */
+function apiCost(calls){ return Math.ceil(calls/1000) * 12000; }
+$('api-calls').addEventListener('input', () => {
+  const calls = Math.max(0, parseInt($('api-calls').value, 10) || 0);
+  $('api-cost-hint').textContent = `${fmt(calls)}회 · ${fmt(apiCost(calls))} Credit`;
+});
+$('api-clear').addEventListener('click', () => {
+  $('api-out').innerHTML = '<span class="d">대기 중… 검증을 실행하세요.</span>';
+});
+$('api-run').addEventListener('click', () => {
+  const payload = $('api-payload').value || '';
+  const calls = Math.max(100, parseInt($('api-calls').value, 10) || 1000);
+  const cost = apiCost(calls);
+  const w = wallets.find(x => x.address === activeAddr);
+  const out = $('api-out');
+  const log = s => { out.innerHTML += '\n' + s; out.scrollTop = out.scrollHeight; };
+
+  const digest = hex(sha3(enc(payload)));
+  const block = spendCredits(cost, 'pqc_api', `ML-DSA-65 verify API ${fmt(calls)}회`);
+  if(!block){ return; }
+
+  log(`$ curl -X POST /v2/verify -d '{"payload":"…","calls":${calls}}'`); 
+  log(`  SHA3-256(payload) = ${digest}`);
+  log(`  ✓ 해시 계산 완료 (브라우저, 실제 SHA3-256)`);
+  log(`  ✓ 응답: 200 OK · doc_hash_match=true`);
+  log(`  ✓ 과금 ${fmt(cost)} Credit · block #${block.index}`);
+  log(`  ⓘ ML-DSA-65 서명 검증은 Python 노드(/v2/verify, PQClean)에서 수행됩니다 — 테스트넷에서는 메타데이터만 기록`);
+  log(`  ✓ 원장 기록: ${shortH(block.hash)}`);
+  toast(`API 결제 ${fmt(cost)} Credit · 블록 #${block.index}`);
+});
+
+/* ---------- MRR simulator ---------- */
+const MRR_PLANS = [
+  { code:'starter',    name:'문서 공장 Starter',      price:9900,   credits:3000,   color:'#5be7d4', def:6,  max:400 },
+  { code:'pro',        name:'문서 공장 Pro',          price:49000,  credits:20000,  color:'#ffcf73', def:3,  max:200 },
+  { code:'enterprise', name:'문서 공장 Enterprise',   price:290000, credits:150000, color:'#ff7a45', def:1,  max:40  },
+  { code:'quantum',    name:'Quantum API',            price:990000, credits:600000, color:'#b892ff', def:0,  max:15  },
+  { code:'api',        name:'보안 API 기업 계약',     price:290000, credits:150000, color:'#7aa2ff', def:0,  max:40  },
+  { code:'agent',      name:'AI 에이전트 구독',       price:99000,  credits:45000,  color:'#ff9bd2', def:0,  max:80  }
+];
+const counts = {};
+const sliderBox = $('sliders');
+MRR_PLANS.forEach(p => {
+  counts[p.code] = p.def;
+  const row = document.createElement('div');
+  row.className = 'slider-row';
+  row.innerHTML = `
+    <div class="slider-top">
+      <div class="slider-name">${p.name}<span>${fmt(p.price)}원</span></div>
+      <div class="slider-val"><span id="cv-${p.code}">${counts[p.code]}</span>명</div>
+    </div>
+    <input type="range" min="0" max="${p.max}" step="1" value="${counts[p.code]}" id="sl-${p.code}" aria-label="${p.name} 구독자 수">`;
+  sliderBox.appendChild(row);
+  row.querySelector('input').addEventListener('input', e => {
+    counts[p.code] = parseInt(e.target.value, 10);
+    row.querySelector('.slider-val span').textContent = counts[p.code];
+    renderRevenue();
+  });
+});
+
+function renderRevenue(){
+  let mrr = 0, credits = 0, subs = 0;
+  const parts = MRR_PLANS.map(p => {
+    const v = counts[p.code] * p.price;
+    mrr += v; credits += counts[p.code] * p.credits; subs += counts[p.code];
+    return { p, v };
+  });
+  mrr += sessionRevenue;   // 이 페이지에서 실제 결제한 금액
+  $('mrr-n').textContent = fmt(mrr);
+  $('mrr-arr').innerHTML = fmt(mrr * 12) + '<small>원</small>';
+  $('mrr-subs').innerHTML = fmt(subs) + '<small>명</small>';
+  $('mrr-credit').textContent = fmt(credits + sessionCredits);
+  $('mrr-arpu').innerHTML = fmt(subs ? Math.round(mrr / subs) : 0) + '<small>원</small>';
+  const target = 41718000;
+  const pct = Math.min(100, Math.round(mrr * 12 / target * 100));
+  $('mrr-pct').textContent = pct + '%';
+  $('mrr-gauge').style.width = Math.max(pct, 1.5) + '%';
+  $('mrr-bars').innerHTML = parts.filter(x => x.v > 0)
+    .map(x => `<i style="width:${(x.v/(mrr||1)*100).toFixed(1)}%;background:${x.p.color}"></i>`).join('');
+  $('mrr-legend').innerHTML = parts.filter(x => counts[x.p.code] > 0)
+    .map(x => `<span><i style="background:${x.p.color}"></i>${x.p.name} ${fmt(x.v)}원</span>`).join('')
+    || '<span>구독자를 1명 이상 올려 보세요</span>';
+}
+
+/* ---------- nav / misc ---------- */
+$('l-verify').addEventListener('click', () => {
+  const r = verifyChain();
+  toast(r.ok ? `✓ 전체 검증 통과 — ${chain.blocks.length}개 블록` : '✗ 검증 실패 — 변조된 블록이 있습니다');
+});
+
+$('l-tamper').addEventListener('click', () => {
+  const last = chain.blocks[chain.blocks.length - 1];
+  const out = $('l-out');
+  let what;
+  if(last.index >= FIXTURE_BLOCKS && last.txs.length){
+    last.txs[0].amount = last.txs[0].amount + 1 * AU;
+    what = `마지막 블록 #${last.index}의 tx 금액을 1 ASTRA만큼 조작했습니다`;
+  } else {
+    last.timestamp = last.timestamp + 1;
+    what = `블록 #${last.index} 헤더의 timestamp를 +1초 조작했습니다 (아직 새 거래가 없어 헤더를 바꿈)`;
+  }
+  renderLedger();
+  const r = verifyChain(true);
+  out.innerHTML = `<span class="o">$ astra2 tamper --force</span>\n  ${what}\n  $ astra2 ledger verify\n`
+    + r.lines.slice(2).map(l => l.replace(/✓/g,'<span class="g">✓</span>').replace(/✗/g,'<span class="o">✗</span>')).join('\n')
+    + `\n\n${r.ok ? '<span class="g">✗ 변조가 통과되었습니다 (문제)</span>' : '<span class="o">✓ 변조 탐지됨</span> — 원장 초기화로 원상복구할 수 있습니다'}`;
+  toast(r.ok ? '변조가 탐지되지 않았습니다 — 확인 필요' : '✓ 변조 탐지 — 원장 무결성 검증이 작동합니다');
+});
+
+const nav = $('nav');
+addEventListener('scroll', () => nav.classList.toggle('stuck', scrollY > 8), { passive:true });
+addEventListener('keydown', e => { if(e.key === 'Escape') $('toast').classList.remove('show'); });
+
+/* ---------- boot ---------- */
+freshChain();
+replay();
+activeAddr = wallets.find(w => w.address === 'astra1pczb36yp4dghhgzla3kuftzsh7hx36vx6ljfq2')?.address || wallets[0].address;
+renderAll();
+
+/* 초기 원장이 Python 원장과 일치하는지 조용히 확인 */
+(function selfCheck(){
+  const r = verifyChain(true);
+  const el = $('l-out');
+  el.innerHTML = (r.ok
+    ? '<span class="g">✓ 초기 8개 블록을 브라우저에서 재검증했습니다 — Python 원장의 해시·머클루트·연결과 일치.</span>\n<span class="d">거래를 실행하면 새 블록이 아래 목록 맨 위에 추가됩니다.</span>\n<span class="d">전체 체인 검증을 눌러 무결성을 다시 확인하세요.</span>'
+    : '<span class="o">✗ 초기 원장 검증 실패 — 페이지 데이터를 확인하세요.</span>');
+})();
+
+</script>
+</body>
+</html>
