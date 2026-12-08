@@ -1130,12 +1130,12 @@ function renderLedger(){
 
 function renderWalletBar(){
   const sel = $('w-select');
-  sel.innerHTML = wallets.map(w => `<option value="${w.address}"${w.address===activeAddr?' selected':''}>${w.name} · ${w.address.slice(0,14)}…</option>`).join('');
+  sel.innerHTML = wallets.map(w => `<option value="${w.address}"${w.address===activeAddr?' selected':''}>${w.name} · …${w.address.slice(-6)}</option>`).join('');
   const w = wallets.find(x => x.address === activeAddr);
   $('w-astra').textContent = w ? fmtA(w.sa) + ' ASTRA' : '—';
-  $('w-credit').textContent = w ? fmt(w.credit) + ' Credit' : '—';
+  $('w-credit').textContent = w ? fmt(w.credit) : '—';
   const to = $('t-to');
-  to.innerHTML = wallets.filter(x => x.address !== activeAddr).map(x => `<option value="${x.address}">${x.name} · ${x.address.slice(0,14)}…</option>`).join('');
+  to.innerHTML = wallets.filter(x => x.address !== activeAddr).map(x => `<option value="${x.address}">${x.name} · …${x.address.slice(-6)}</option>`).join('');
   if(!to.options.length) to.innerHTML = '<option value="">(다른 지갑 없음)</option>';
 }
 
