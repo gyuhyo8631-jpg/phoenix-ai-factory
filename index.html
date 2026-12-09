@@ -1477,7 +1477,7 @@ function tplPolicyFund(ctx){
   const execSum = exec.reduce((s, r) => s + r[1], 0);
 
   return {
-    title: c + ' — ' + idea + ' 사업화 사업계획서',
+    title: c + ' — ' + ctx.ideaTitle + ' 사업화 사업계획서',
     subtitle: '정부 정책자금·지원사업 신청용 사업계획서 (PSST 구조)',
     infoTable: T(['항목', '내용'], [
       ['문서 구분', '정부 정책자금·지원사업 신청용 사업계획서'],
@@ -1846,7 +1846,7 @@ function tplGovProgram(ctx){
   const c = ctx.c, ind = ctx.ind, idea = ctx.ideaShort;
   const support = ctx.amount;
   return {
-    title: c + ' — ' + idea + ' 사업계획서',
+    title: c + ' — ' + ctx.ideaTitle + ' 사업계획서',
     subtitle: '정부지원사업 신청용 사업계획서',
     infoTable: T(['항목', '내용'], [
       ['신청 사업', idea + ' 사업화'],
@@ -1947,7 +1947,7 @@ function tplIRDeck(ctx){
   const c = ctx.c, ind = ctx.ind, idea = ctx.ideaShort;
   return {
     title: c + ' — IR 피치덱 (투자 유치용)',
-    subtitle: ind + ' · ' + idea,
+    subtitle: ind + ' · ' + ctx.ideaTitle,
     infoTable: T(['항목', '내용'], [
       ['문서 구분', 'IR 피치덱 (10장 구성)'],
       ['회사', c + ' (' + ind + ')'],
@@ -2162,7 +2162,7 @@ function tplGovForm(ctx){
   const support = ctx.amount;
   return {
     title: c + ' 정부지원사업 신청서',
-    subtitle: idea + ' — 신청 양식 기준 작성',
+    subtitle: ctx.ideaTitle + ' — 신청 양식 기준 작성',
     infoTable: T(['항목', '내용'], [
       ['신청 사업명', idea],
       ['신청 기업', c + ' (' + ind + ')'],
@@ -2257,7 +2257,7 @@ function tplBizPlan(ctx){
   const c = ctx.c, ind = ctx.ind, idea = ctx.ideaShort;
   return {
     title: c + ' 사업계획서',
-    subtitle: ind + ' · ' + idea,
+    subtitle: ind + ' · ' + ctx.ideaTitle,
     infoTable: T(['항목', '내용'], [
       ['기업', c + ' (' + ind + ')'],
       ['사업', idea],
@@ -2360,6 +2360,7 @@ function buildDocument(purpose, company, industry, idea, scale){
     amount: SCALE_AMOUNT[scale] || 100000000
   };
   ctx.ideaShort = ctx.idea.replace(/[.。\s]+$/, '');
+  ctx.ideaTitle = ctx.ideaShort.length > 26 ? ctx.ideaShort.slice(0, 26).replace(/[\s,·]+$/, '') + '…' : ctx.ideaShort;
   const build = TPL[purpose] || TPL['사업계획서'];
   const doc = build(ctx);
   doc.purpose = purpose;
