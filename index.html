@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07080d">
 <title>PHOENIX AI GROUP — AI 비즈니스 문서 공장 · ASTRA 2.0 양자내성</title>
-<meta name="description" content="PHOENIX AI GROUP 공식 홈페이지. 공고문을 넣으면 정부정책자금(PSST)·기업보고서·IR 피치덱 사업계획서 초안이 나오고, 한글/워드(.doc)·PDF·마크다운으로 바로 저장되며, 제출본에는 양자내성 전자서명(ML-DSA-65) 진본 증명이 붙습니다. ASTRA 2.0 테스트넷에서 지갑·송금·Credit 결제를 직접 실행해 볼 수 있습니다.">
+<meta name="description" content="PHOENIX AI GROUP 공식 홈페이지. 공고문을 넣으면 정부정책자금(PSST)·기업보고서·IR 피치덱 사업계획서 초안이 나오고, 한글/워드(.doc)·PDF·마크다운으로 바로 저장되며, 제출본에는 양자내성 전자서명(ML-DSA-65) 진본 증명이 붙습니다. ASTRA 2.0 테스트넷에서 지갑·송금·Credit 결제를 직접 실행해 볼 수 있습니다. 장기 R&D 비전으로 전파 하베스팅 무데이터센터 분산 노드와 MRI 응급 수술 AI를 공개합니다.">
 <meta property="og:title" content="PHOENIX AI GROUP — AI 비즈니스 문서 공장 · ASTRA 2.0">
 <meta property="og:description" content="AI가 문서를 쓰고, 양자내성 암호가 그 문서의 진본을 증명한다. 문서 공장 · ASTRA 보안 API · AI 에이전트 · ASTRA 거래소.">
 <meta property="og:type" content="website">
@@ -198,6 +198,10 @@ td.num,th.num{text-align:right;font-family:var(--mono);letter-spacing:-.02em}
 .field textarea{min-height:78px;resize:vertical;line-height:1.55}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--ember);box-shadow:0 0 0 3px rgba(255,122,69,.14)}
 .field .hint{font-size:11.5px;color:var(--dim2);margin-top:5px}
+.checkline{display:flex;align-items:flex-start;gap:9px;font-size:13px;color:var(--dim);cursor:pointer;margin:2px 0 12px;line-height:1.5}
+.checkline input{width:16px;height:16px;margin:2px 0 0;flex:none;accent-color:var(--ember);cursor:pointer}
+.checkline b{color:var(--ink);font-weight:750}
+.checkline .tiny{display:block}
 select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--dim) 50%),linear-gradient(135deg,var(--dim) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
 .btns{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 @media (max-width:480px){ .btns{grid-template-columns:1fr} }
@@ -355,6 +359,7 @@ footer .mono-line{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;t
       <a href="#agents">AI 에이전트</a>
       <a href="#contact">도입 문의</a>
       <a href="#exchange">ASTRA 거래소</a>
+      <a href="#vision">7차 산업 비전</a>
       <a href="#roadmap">로드맵</a>
     </nav>
     <a class="nav-cta" href="#exchange">지갑 열기</a>
@@ -592,6 +597,10 @@ footer .mono-line{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;t
             <label for="f-idea">한 줄 설명</label>
             <textarea id="f-idea" placeholder="예: 공고문을 넣으면 심사기준에 맞춘 사업계획서 초안이 한글 파일로 나온다"></textarea>
           </div>
+          <label class="checkline" for="f-vision">
+            <input type="checkbox" id="f-vision">
+            <span><b>7차 산업 R&D 확장 비전</b> 부록 포함 <span class="tiny">— 전파 하베스팅 분산 노드 · 글로벌 명의 집도 학습 · MRI 응급 수술 AI (IR 피치덱·정책자금 사업계획서에 부록 A로 붙습니다)</span></span>
+          </label>
           <div class="btns">
             <button class="btn primary" id="f-build">문서 만들기 (무료)</button>
             <button class="btn" id="f-hwp" disabled>정식 발급 · 400 Credit</button>
@@ -901,6 +910,79 @@ footer .mono-line{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;t
     </div>
   </section>
 
+  <!-- ================= 7TH INDUSTRY R&D VISION ================= -->
+  <section class="sec" id="vision">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">R&D · 7차 산업 비전</span>
+        <h2>데이터센터를 전파로, 수술을 학습으로</h2>
+        <p class="lead">
+          PHOENIX AI GROUP이 5~10년에 걸쳐 여는 두 개의 축입니다. <b>전파로 스스로 충전되는 초저전력 노드</b>가 중앙 데이터센터 없이
+          ASTRA 양자내성 패킷을 나눠 들고 있는 구조, 그리고 <b>전 세계 명의의 집도를 학습한 수술 AI</b>가 MRI 안에서 응급 골든타임을 지키는 구조입니다.
+          둘 다 아직 R&D 단계이며, 지금 매출이 나는 1단계 위에 순서대로 쌓습니다.
+        </p>
+        <div class="hero-chips" style="margin-top:18px">
+          <span class="chip"><span class="dot"></span>RF 하베스팅 · 렉테나</span>
+          <span class="chip"><span class="dot"></span>연합학습 · ASTRA 양자보안</span>
+          <span class="chip"><span class="dot"></span>MRI 내 비자성 수술 로봇</span>
+        </div>
+      </div>
+
+      <div class="grid g2">
+        <div class="card">
+          <p class="eyebrow">축 ① · 에너지 · 통신</p>
+          <h3>전파 에너지 하베스팅 · 무(無)데이터센터 분산 노드</h3>
+          <p>와이파이·기지국 전파를 <b>렉테나(Rectenna)</b>로 전기로 바꿔 스스로 충전되는 초저전력 엣지 노드가, 중앙 데이터센터 없이 ASTRA 양자내성 암호 패킷(1KB급)을 P2P로 중계하고 나눠 보관합니다. 한 곳에 모인 데이터가 없으니 한 곳을 잃어도 전체가 무너지지 않고, 중계되는 패킷은 ML-DSA-65 서명으로 검증됩니다.</p>
+          <ul class="tiny" style="margin:10px 0 0;padding-left:18px;line-height:1.8">
+            <li><b>충전</b> — 주변 전파를 모아 전력으로 변환(µW급, 배터리·커패시터에 저장)</li>
+            <li><b>역할</b> — 초경량 ASTRA 릴레이·엣지 노드(1KB급 패킷 중계·보관·서명 검증)</li>
+            <li><b>구조</b> — 중앙 데이터센터 없이 P2P 메시로 분산 보관</li>
+          </ul>
+          <p class="note">정직한 한계 — 주변 전파로 모으는 전력은 µW 수준이라 GPU 연산·대용량 저장은 불가능합니다. 그래서 “AI 서버 대체”가 아니라 “초경량 릴레이·엣지 노드”로 범위를 좁혀 시작합니다. (자체 Friis 계산·2.4GHz 기준: 실내 와이파이 5m 0.3µW, 1W 전용 송신기 2m 98µW — 실장비 실측 전)</p>
+        </div>
+        <div class="card">
+          <p class="eyebrow">축 ② · 의료 AI · 로봇</p>
+          <h3>글로벌 명의 집도 학습 + MRI 실시간 스캔 응급 수술 AI</h3>
+          <p>전 세계 명의들의 실제 집도 영상·MRI/CT·수술 기구 궤적을 <b>연합학습(Federated Learning)</b>으로 모읍니다. 원본 데이터는 병원 밖으로 나가지 않고, 학습된 파라미터만 ASTRA 양자내성 암호로 보호해 교환합니다. 데이터 반출 부담 없이 “어떤 수술 부위든” 대응하는 범용 수술 AI 파운데이션 모델을 키우는 방식입니다.</p>
+          <ul class="tiny" style="margin:10px 0 0;padding-left:18px;line-height:1.8">
+            <li><b>학습 데이터</b> — 집도 영상 · MRI/CT · 로봇 기구 궤적(병원 안에 보관)</li>
+            <li><b>목표</b> — 응급 골든타임에 대응하는 범용 수술 AI · 실시간 MRI 판독</li>
+            <li><b>실행</b> — MRI 자기장 안에서 움직이는 비자성(non-magnetic)·공압 수술 로봇</li>
+          </ul>
+          <p class="note">정직한 단계 — AI 판독 보조 → 원격 보조 → 응급 부분 자율화로 5~10년에 걸쳐 갑니다. 식약처·FDA 인허가와 임상 근거 없이는 자율 집도를 주장하지 않으며, 현재 로봇·임상 결과는 없습니다.</p>
+        </div>
+      </div>
+
+      <div class="hr"></div>
+
+      <div class="sec-head" style="margin-bottom:14px">
+        <h2 style="font-size:clamp(19px,2.6vw,25px)">현실적인 3단계 — 1단계의 현금이 3단계 R&amp;D를 심는다</h2>
+        <p class="lead">비전은 이미 매출이 나는 사업 위에 올립니다. 1단계가 현금을 만들고, 그 현금으로 2단계에서 기술을 권리로 고정하고, 3단계 R&amp;D로 넘어갑니다.</p>
+      </div>
+      <div class="grid g3">
+        <div class="card pad-s">
+          <span class="badge free">1단계 · 지금</span>
+          <h3 style="margin-top:8px">현금창출</h3>
+          <p>AI 문서 공장과 정부정책자금 사업계획서 구독. 이 단계만으로 월 반복 매출이 발생합니다.</p>
+          <p class="tiny" style="margin-top:8px">문서 7종 · Credit 결제 · 진본 증명</p>
+        </div>
+        <div class="card pad-s">
+          <span class="badge">2단계 · 특허</span>
+          <h3 style="margin-top:8px">양자보안 · 분산 기술</h3>
+          <p>ASTRA 양자보안 API와 연합학습·분산 릴레이 특허 출원으로 기술을 권리로 고정합니다.</p>
+          <p class="tiny" style="margin-top:8px">ML-DSA-65 · ML-KEM-768 · 연합학습</p>
+        </div>
+        <div class="card pad-s">
+          <span class="badge">3단계 · R&amp;D</span>
+          <h3 style="margin-top:8px">의료 AI · 수술 로봇</h3>
+          <p>수술 AI 파운데이션 모델과 MRI 내 비자성 로봇을 국가 R&amp;D·병원 컨소시엄으로 진행합니다.</p>
+          <p class="tiny" style="margin-top:8px">판독 보조 → 원격 보조 → 응급 부분 자율화</p>
+        </div>
+      </div>
+      <p class="note">IR·정부 R&amp;D 과제에서는 이 비전을 “매출이 나는 1단계 + 특허로 고정한 2단계 + 규제를 통과해야 하는 3단계”로 제시합니다. 3단계의 성과·인허가·매출은 아직 없습니다. 문서 공장에서 <b>문서 종류를 고르고 [7차 산업 R&amp;D 확장 비전]을 체크</b>하면 같은 내용이 IR 피치덱·정부정책자금 사업계획서에 부록 A로 붙습니다.</p>
+    </div>
+  </section>
+
   <!-- ================= ROADMAP / COMPLIANCE ================= -->
   <section class="sec" id="roadmap">
     <div class="wrap">
@@ -944,7 +1026,7 @@ footer .mono-line{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;t
     </div>
     <div>
       <div class="mono-line">그룹</div>
-      <p style="margin:0"><a href="#manual">그룹 설명서</a> · <a href="#roadmap">로드맵</a><br><a href="#factory">문서 공장</a> · <a href="#security">보안 API</a></p>
+      <p style="margin:0"><a href="#manual">그룹 설명서</a> · <a href="#vision">7차 산업 비전</a> · <a href="#roadmap">로드맵</a><br><a href="#factory">문서 공장</a> · <a href="#security">보안 API</a></p>
     </div>
     <div>
       <div class="mono-line">ASTRA</div>
@@ -2351,8 +2433,25 @@ const TPL = {
 };
 const PURPOSE_LIST = Object.keys(TPL);
 
+/* ---------- 7차 산업 R&D 확장 비전 (선택 부록) ---------- */
+const VISION_ROWS = [
+  ['1단계 · 현금창출', 'AI 문서 공장 · 정부정책자금 사업계획서 구독 — 지금 매출이 나는 단계', '구독 MRR · 유료 계정수'],
+  ['2단계 · 기술 권리화', 'ASTRA 양자보안 API · 연합학습·분산 릴레이 특허 출원', '특허 출원·등록 건수 · API 계약'],
+  ['3단계 · R&D', '수술 AI 파운데이션 모델 · 전파 하베스팅 무데이터센터 노드 · MRI 내 비자성 수술 로봇', '임상·인허가 마일스톤 · R&D 과제 수주']
+];
+function visionSection(no){
+  return S(no || '부록 A', '7차 산업 R&D 확장 비전 (전파 분산 노드 · 응급 수술 AI)', [
+    '장기 R&D 축은 두 가지다. ① 전파를 전기로 바꾸는 초저전력 엣지 노드(RF 하베스팅·렉테나)가 중앙 데이터센터 없이 ASTRA 양자내성 암호 패킷(1KB급)을 P2P로 중계·보관하는 무(無)데이터센터 분산 구조, ② 전 세계 명의의 집도 영상·MRI/CT·수술 기구 궤적을 연합학습(Federated Learning)과 ASTRA 양자내성 보안으로 학습해 응급 골든타임에 대응하는 범용 수술 AI와 MRI 내 비자성 수술 로봇이다.',
+    '두 축 모두 5~10년 과제로, 1단계 현금창출 → 2단계 양자보안·특허 → 3단계 의료 AI·로봇 R&D 순서로 진행한다. 이번 사업기간의 매출은 1단계에서 발생하며, 3단계는 규제 승인과 임상 근거가 확보되기 전에는 자율 집도를 주장하지 않는다.'
+  ], {
+    table: T(['단계', '핵심 내용', '확인 지표'], VISION_ROWS,
+      'R&D 단계의 성과·인허가·매출은 아직 없다. 전파 수확 전력은 µW 수준으로 AI 서버 대체가 아니라 초경량 릴레이·엣지 노드 범위에서 시작한다.'),
+    note: 'IR·정부 R&D 과제 제출 시 이 절은 “기술 비전”으로 표기하고, 실적·허가와 분리해 서술할 것.'
+  });
+}
+
 /* ---------- 문서 빌드 ---------- */
-function buildDocument(purpose, company, industry, idea, scale){
+function buildDocument(purpose, company, industry, idea, scale, includeVision){
   const ctx = {
     c: String(company || '').trim() || '우리 회사',
     ind: String(industry || '').trim() || 'AI · 소프트웨어',
@@ -2376,6 +2475,11 @@ function buildDocument(purpose, company, industry, idea, scale){
   doc.summary = doc.summary || [];
   doc.blocks = doc.blocks || [];
   doc.checks = doc.checks || [];
+  if (includeVision) {
+    doc.blocks.push(visionSection('부록 A'));
+    doc.summary.push('장기 R&D 확장 비전(전파 하베스팅 분산 노드 · 전 세계 명의 집도 학습 · MRI 응급 수술 AI)은 부록 A에 3단계로 정리했다.');
+    doc.checks.push('7차 산업 R&D 비전의 단계와 전제(전력 한계 µW급 · 식약처/FDA 인허가)가 과장 없이 표기되었는가');
+  }
   doc.checklist = doc.checklist || { title: '확인 체크리스트', items: [] };
   doc.disclosure = '이 문서 초안은 생성형 AI(PHOENIX AI GROUP 문서 공장)가 작성했습니다 (AI기본법 제31조 고지). 제출 전 사실관계·수치·법령을 반드시 검토하세요. 선정·합격·성과를 보장하지 않습니다.';
   doc.paid = false;
@@ -2806,17 +2910,19 @@ function renderDraft(){
 
 /* ---------- 생성 버튼 ---------- */
 $('f-build').addEventListener('click', () => {
+  const withVision = !!($('f-vision') && $('f-vision').checked);
   draft = buildDocument(
     $('f-purpose').value,
     $('f-company').value,
     $('f-industry').value,
     $('f-idea').value,
-    $('f-scale').value
+    $('f-scale').value,
+    withVision
   );
   renderDraft();
   $('f-hwp').disabled = false;
   $('f-out').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  toast(`${draft.purpose} 초안 생성 · 섹션 ${draft.blocks.length}개 · 표 ${countTables(draft)}개`);
+  toast(`${draft.purpose} 초안 생성 · 섹션 ${draft.blocks.length}개 · 표 ${countTables(draft)}개` + (withVision ? ' · 7차 산업 비전 부록 포함' : ''));
 });
 
 /* ---------- 저장 버튼 (위임) ---------- */
