@@ -642,6 +642,7 @@ footer .mono-line{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;t
               </table>
             </div>
             <p class="tiny" style="margin-top:10px">계약·결제는 사람이 직접 진행합니다. 이 사이트에는 결제·문의 백엔드가 없고, 입력한 내용은 브라우저를 벗어나지 않습니다.</p>
+            <p class="tiny" style="margin-top:8px">도입 문의 메일 — <a href="mailto:gyuhyo8631@gmail.com" style="color:var(--flame);text-decoration:none;font-weight:700">gyuhyo8631@gmail.com</a></p>
           </div>
           <div>
             <p class="eyebrow">문의 요청서</p>
@@ -663,9 +664,9 @@ footer .mono-line{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;t
 ※ 요청서를 보내주시면 2영업일 안에 회신드립니다.</div>
             <div class="btns" style="margin-top:10px">
               <button class="btn small" id="cta-copy">요청서 복사</button>
-              <a class="btn small primary" id="cta-mail" href="#contact">메일로 열기</a>
+              <a class="btn small primary" id="cta-mail" href="mailto:gyuhyo8631@gmail.com">메일로 열기</a>
             </div>
-            <p class="tiny" style="margin-top:8px">"메일로 열기"는 고객님의 메일 앱에 위 요청서를 본문으로 넣어 엽니다. 받는 사람은 직접 지정하시면 됩니다.</p>
+            <p class="tiny" style="margin-top:8px">"메일로 열기"는 위 요청서를 본문으로, 받는 사람을 gyuhyo8631@gmail.com 으로 채운 메일 앱을 엽니다. 요청서를 복사해 직접 보내셔도 됩니다.</p>
           </div>
         </div>
       </div>
@@ -2875,8 +2876,10 @@ const INQUIRY_TEMPLATE = [
   '※ 요청서를 보내주시면 2영업일 안에 회신드립니다. 계약·결제는 별도 절차로 진행합니다.'
 ].join('\n');
 
+const INQUIRY_EMAIL = 'gyuhyo8631@gmail.com';
+
 function inquiryMailto(){
-  return 'mailto:?subject=' + encodeURIComponent('[PHOENIX AI GROUP] 도입·맞춤 HWPX 문의')
+  return 'mailto:' + INQUIRY_EMAIL + '?subject=' + encodeURIComponent('[PHOENIX AI GROUP] 도입·맞춤 HWPX 문의')
     + '&body=' + encodeURIComponent(INQUIRY_TEMPLATE);
 }
 
