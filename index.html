@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07080d">
 <title>PHOENIX AI GROUP — AI 비즈니스 문서 공장 · ASTRA 2.0 양자내성</title>
-<meta name="description" content="PHOENIX AI GROUP 공식 홈페이지. 공고문을 넣으면 심사기준에 맞춘 사업계획서 초안이 한글(HWP)로 나오고, 제출본에는 양자내성 전자서명(ML-DSA-65)으로 진본 증명이 붙습니다. ASTRA 2.0 테스트넷에서 지갑·송금·Credit 결제를 직접 실행해 볼 수 있습니다.">
+<meta name="description" content="PHOENIX AI GROUP 공식 홈페이지. 공고문을 넣으면 정부정책자금(PSST)·기업보고서·IR 피치덱 사업계획서 초안이 나오고, 한글/워드(.doc)·PDF·마크다운으로 바로 저장되며, 제출본에는 양자내성 전자서명(ML-DSA-65) 진본 증명이 붙습니다. ASTRA 2.0 테스트넷에서 지갑·송금·Credit 결제를 직접 실행해 볼 수 있습니다.">
 <meta property="og:title" content="PHOENIX AI GROUP — AI 비즈니스 문서 공장 · ASTRA 2.0">
 <meta property="og:description" content="AI가 문서를 쓰고, 양자내성 암호가 그 문서의 진본을 증명한다. 문서 공장 · ASTRA 보안 API · AI 에이전트 · ASTRA 거래소.">
 <meta property="og:type" content="website">
@@ -276,6 +276,46 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border:2px solid var(
 .doc h4 em{font-family:var(--mono);font-style:normal;font-size:10px;color:var(--ember)}
 .doc p{margin:0 0 11px;font-size:13px;color:var(--dim);line-height:1.65}
 .doc p:last-child{margin-bottom:0}
+.doc .doc-kicker{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ember);margin-bottom:5px}
+.doc .doc-title{display:block;font-size:16px;font-weight:800;letter-spacing:-.02em;margin:0 0 4px;color:var(--ink)}
+.doc .doc-sub{font-size:12.5px;margin:0 0 6px;color:var(--dim)}
+.doc .doc-meta{font-family:var(--mono);font-size:10.5px;color:var(--dim2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:5px 0;margin:0 0 12px;letter-spacing:-.02em;word-break:break-all}
+.doc .doc-sum{border:1px solid var(--line);border-radius:10px;background:var(--panel2);padding:10px 12px;margin:0 0 14px}
+.doc .doc-sum b{font-size:12px}
+.doc .doc-sum ol{margin:5px 0 0;padding-left:17px;font-size:12.5px;color:var(--dim);line-height:1.7}
+.doc .dsec{margin:0 0 6px}
+.doc .dsec-h{font-size:13.5px;font-weight:800;letter-spacing:-.02em;margin:16px 0 7px;padding-bottom:5px;border-bottom:1.5px solid var(--line2);display:flex;gap:8px;align-items:baseline}
+.doc .dsec-h span{font-family:var(--mono);font-size:10.5px;color:var(--ember);font-weight:600;letter-spacing:.04em;flex:none}
+.doc table.dt{width:100%;border-collapse:collapse;font-size:11.5px;min-width:0;margin:6px 0 10px;table-layout:auto}
+.doc table.dt th,.doc table.dt td{border:1px solid var(--line2);padding:6px 8px;text-align:left;vertical-align:top;line-height:1.5;color:var(--ink);font-family:var(--sans);text-transform:none;letter-spacing:-.01em;font-weight:400;background:none}
+.doc table.dt th{background:var(--panel2);font-weight:750;font-size:11px;color:var(--ink)}
+.doc ul{margin:4px 0 10px;padding-left:17px;font-size:12.5px;color:var(--dim);line-height:1.7}
+.doc ul li{margin:0 0 3px}
+.doc .dcheck{list-style:none;padding-left:0}
+.doc .dcheck li{font-size:12.5px;color:var(--dim)}
+.doc .dcap{font-size:11px;color:var(--dim2);margin:-5px 0 10px;line-height:1.5}
+.doc .dnote{font-size:11.5px;color:var(--dim2);background:var(--panel2);border-left:2px solid var(--line2);border-radius:0 8px 8px 0;padding:7px 10px;margin:8px 0;line-height:1.6}
+.doc .dnote.free{background:color-mix(in srgb,var(--gold) 9%, transparent);border-left-color:var(--gold);color:var(--gold)}
+.doctools{display:flex;flex-wrap:wrap;gap:7px}
+.doctools .btn{white-space:nowrap}
+.doc-top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between}
+.sumlist{margin:4px 0 0;padding-left:17px;font-size:12.5px;color:var(--dim);line-height:1.7}
+.sumlist li{margin:0 0 5px}
+.hashbox{font-family:var(--mono);font-size:11px;letter-spacing:-.01em;word-break:break-all;border:1px solid var(--line);border-radius:9px;background:var(--bg2);padding:8px 10px;color:var(--cyan)}
+.attest-box{border:1px solid color-mix(in srgb,var(--ok) 40%,transparent);border-radius:12px;padding:12px;margin-top:12px;background:color-mix(in srgb,var(--ok) 5%, transparent)}
+.cta-card{border:1px solid var(--line2);border-radius:var(--radius);padding:20px;background:linear-gradient(168deg,var(--panel2),var(--panel))}
+.reqbox{font-family:var(--mono);font-size:11.5px;line-height:1.75;background:var(--bg2);border:1px dashed var(--line2);border-radius:11px;padding:12px;white-space:pre-wrap;color:var(--dim);word-break:keep-all}
+#print-area{display:none}
+@media print{
+  @page{size:A4;margin:20mm 18mm}
+  html,body{background:#fff!important;color:#000!important}
+  body::before,body::after{display:none!important}
+  body > *{display:none!important}
+  #print-area{display:block!important;padding:0;margin:0}
+  #print-area *{color:#000!important;background:none!important}
+  #print-area table.dt th{background:#f0f0f0!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #print-area .dnote{background:#f7f7f7!important}
+}
 .note{font-size:11.5px;color:var(--dim2);border-left:2px solid var(--line2);padding-left:11px;margin-top:12px;line-height:1.6}
 .price-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .price{font-family:var(--mono);font-size:22px;font-weight:700;letter-spacing:-.03em}
@@ -313,6 +353,7 @@ footer .mono-line{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;t
       <a href="#factory">문서 공장</a>
       <a href="#security">보안 API</a>
       <a href="#agents">AI 에이전트</a>
+      <a href="#contact">도입 문의</a>
       <a href="#exchange">ASTRA 거래소</a>
       <a href="#roadmap">로드맵</a>
     </nav>
@@ -500,7 +541,7 @@ footer .mono-line{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;t
       <div class="sec-head">
         <span class="kicker">수익원 ① · 제1호 상품 PHX-2026-001</span>
         <h2>AI 비즈니스 문서 공장</h2>
-        <p class="lead">공고문을 넣으면 심사기준에 맞춘 사업계획서 초안이 한글(HWP) 원본으로 나오고, 제출본에 변조 불가능한 진본 서명이 붙습니다. 아래에서 회사 정보만 넣어 초안을 만들고, ASTRA Credit으로 결제까지 해볼 수 있습니다.</p>
+        <p class="lead">공고문을 넣으면 심사기준에 맞춘 사업계획서 초안이 나오고, <b>정부정책자금(PSST)·기업보고서·IR 피치덱</b>까지 7종 템플릿으로 바로 만듭니다. 만든 문서는 <b>한글/워드(.doc)·PDF·마크다운</b>으로 즉시 저장되고, 제출본에는 변조 불가능한 진본 서명이 붙습니다. 아래에서 회사 정보만 넣어 초안을 만들고 바로 내려받아 보세요.</p>
       </div>
 
       <div class="grid g-2-1">
@@ -528,6 +569,8 @@ footer .mono-line{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;t
             <div class="field">
               <label for="f-purpose">문서 종류</label>
               <select id="f-purpose">
+                <option value="정부정책자금 사업계획서">정부정책자금 사업계획서 (PSST)</option>
+                <option value="기업보고서">기업보고서 (이사회·투자자)</option>
                 <option value="정부지원사업 사업계획서">정부지원사업 사업계획서</option>
                 <option value="IR 피치덱">IR 피치덱 (투자 유치)</option>
                 <option value="영업 제안서">영업 제안서 (B2B)</option>
@@ -550,24 +593,26 @@ footer .mono-line{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;t
             <textarea id="f-idea" placeholder="예: 공고문을 넣으면 심사기준에 맞춘 사업계획서 초안이 한글 파일로 나온다"></textarea>
           </div>
           <div class="btns">
-            <button class="btn primary" id="f-build">초안 생성 (무료)</button>
-            <button class="btn" id="f-hwp" disabled>HWP 원본 받기 · 400 Credit</button>
+            <button class="btn primary" id="f-build">문서 만들기 (무료)</button>
+            <button class="btn" id="f-hwp" disabled>정식 발급 · 400 Credit</button>
           </div>
-          <p class="tiny" style="margin-top:10px">무료 결과물은 목차·핵심 요약 1장까지이며 워터마크가 들어갑니다. HWP 원본과 진본 서명은 유료(400 Credit ≈ 1,320원)입니다.</p>
+          <p class="tiny" style="margin-top:10px">초안 생성은 무료이고, 만든 문서는 <b>.doc · PDF · .md · 텍스트 · 진본 증명</b>으로 바로 저장됩니다. 400 Credit 정식 발급은 무료 체험 문구를 없애고 검증 링크를 붙입니다.</p>
         </div>
 
         <div class="card flat">
           <p class="eyebrow">상품 정의</p>
           <h3>고객이 돈을 내는 이유</h3>
-          <p style="color:var(--dim);font-size:13.5px;margin-top:6px">“정부지원사업 공고문을 넣으면, 심사기준에 맞춘 사업계획서 초안이 한글(HWP) 원본으로 나오고, 제출본에 변조 불가능한 진본 서명이 붙는다.”</p>
+          <p style="color:var(--dim);font-size:13.5px;margin-top:6px">“정부지원사업·정책자금 공고문을 넣으면, 심사기준에 맞춘 사업계획서·기업보고서 초안이 나오고, 한글/워드로 바로 저장되며, 제출본에 변조 불가능한 진본 서명이 붙는다.”</p>
           <div class="hr"></div>
-          <p class="eyebrow">기능 6종 (v1.0)</p>
+          <p class="eyebrow">기능 8종 (v2.0)</p>
           <ol class="tiny" style="margin:0;padding-left:18px;line-height:1.85">
             <li>공고문 분석 — 평가항목·배점·필수요건 추출</li>
-            <li>전략 수립 — 7개 섹션 초안 생성</li>
+            <li>템플릿 7종 — 정책자금(PSST)·기업보고서·지원사업·IR·제안서·신청서·사업계획서</li>
             <li>심사자 관점 채점 — 점수·감점 사유·보완 문장</li>
-            <li>HWP/HWPX 원본 출력 — 서식·표 유지</li>
-            <li>양자내성 진본 증명 — SHA3-256 + ML-DSA-65</li>
+            <li>즉시 저장 5종 — .doc · PDF·인쇄 · .md · 텍스트 · 진본 증명 .json</li>
+            <li>양자내성 진본 증명 — SHA3-256 지문 + ML-DSA-65 서명</li>
+            <li>지문 재계산 검증 — 내려받은 원문으로 원본 여부 확인</li>
+            <li>표·체크리스트 자동 구성 — 자금집행표·KPI·리스크표</li>
             <li>버전·이력 관리 — 공고별 문서 세트</li>
           </ol>
           <div class="hr"></div>
@@ -577,6 +622,53 @@ footer .mono-line{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;t
       </div>
 
       <div id="f-out" style="margin-top:12px"></div>
+
+      <!-- 상업화 · 도입 문의 -->
+      <div class="cta-card" id="contact" style="margin-top:22px">
+        <div class="grid g-2-1" style="gap:20px">
+          <div>
+            <p class="eyebrow">Commercialization · 도입 문의</p>
+            <h3 style="font-size:18px">사내 서식에 맞춘 HWPX · 기업 도입</h3>
+            <p class="tiny" style="margin:6px 0 12px;font-size:13px">문서 공장은 7종 템플릿으로 초안을 만들고 5가지 형식으로 바로 저장합니다. 사내 표준 서식 변환과 다계정 도입은 별도 작업이 필요해 아래 네 가지로 받습니다.</p>
+            <div class="table-wrap">
+              <table style="min-width:0">
+                <thead><tr><th>구분</th><th>제공 내용</th><th>기간</th><th>비용</th></tr></thead>
+                <tbody>
+                  <tr><td><b>사내 서식(HWPX) 변환</b></td><td>사내 표준 서식 5종을 템플릿으로 변환·검수</td><td>2~3주</td><td>견적 협의</td></tr>
+                  <tr><td><b>Enterprise 도입</b></td><td>5계정 · 권한관리 · 감사로그 · 진본 증명</td><td>즉시</td><td>월 290,000원</td></tr>
+                  <tr><td><b>Quantum API 연동</b></td><td>ML-DSA-65 서명·검증 API를 자체 서비스에 탑재</td><td>4~6주</td><td>월 990,000원</td></tr>
+                  <tr><td><b>진본 증명 파일럿</b></td><td>문서 100건 해시·서명·검증 리포트 제공</td><td>1주</td><td>무료 (3개사)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="tiny" style="margin-top:10px">계약·결제는 사람이 직접 진행합니다. 이 사이트에는 결제·문의 백엔드가 없고, 입력한 내용은 브라우저를 벗어나지 않습니다.</p>
+          </div>
+          <div>
+            <p class="eyebrow">문의 요청서</p>
+            <div class="reqbox" id="req-text">[PHOENIX AI GROUP — 도입 문의]
+
+· 회사명 / 기관명:
+· 담당자 · 연락처:
+· 업종:
+· 관심 기능 (해당 항목 표시):
+  ( ) 사내 서식(HWPX) 변환 — 서식 5종 기준
+  ( ) Enterprise 도입 — 5계정 · 감사로그 · 진본 증명
+  ( ) Quantum API 연동 — ML-DSA-65 서명·검증
+  ( ) 진본 증명 파일럿 — 문서 100건 무료
+· 문서 종류 · 월 건수:
+· 희망 시작일:
+· 예산 범위:
+· 회신 받을 이메일:
+
+※ 요청서를 보내주시면 2영업일 안에 회신드립니다.</div>
+            <div class="btns" style="margin-top:10px">
+              <button class="btn small" id="cta-copy">요청서 복사</button>
+              <a class="btn small primary" id="cta-mail" href="#contact">메일로 열기</a>
+            </div>
+            <p class="tiny" style="margin-top:8px">"메일로 열기"는 고객님의 메일 앱에 위 요청서를 본문으로 넣어 엽니다. 받는 사람은 직접 지정하시면 됩니다.</p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -861,6 +953,7 @@ footer .mono-line{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;t
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="print-area" aria-hidden="true"></div>
 
 <script>
 /* ---------- SHA3-256 (Keccak-f[1600]) ---------- */
@@ -1303,126 +1396,1493 @@ function spendCredits(credits, service, memo){
   return block;
 }
 
-/* ---------- document factory ---------- */
-let draft = null;
+/* ============================================================
+   AI 비즈니스 문서 공장 v2
+   · 7종 템플릿 — 정부정책자금(PSST) · 기업보고서 · 정부지원사업 ·
+     IR 피치덱 · 영업 제안서 · 정부지원서 · 사업계획서
+   · 즉시 저장 5종 — .doc(한글·워드) / PDF·인쇄 / .md / 텍스트 / 진본 증명 .json
+   · 문서 지문은 브라우저에서 실제 SHA3-256으로 계산한다.
+   ============================================================ */
+let draft = null;          // 마지막으로 만든 문서 객체
 
-const SECTIONS = {
-  '정부지원사업 사업계획서': (c, ind, idea, scale) => [
-    ['01','문제 정의', `${ind} 현장에서는 ${idea.replace(/[.。]$/,'')}는 요구가 반복적으로 발생하지만, 문서 1건을 만드는 데 평균 2~4주와 30만~200만원의 외주비가 듭니다. ${c}는 이 반복 비용을 없애는 것을 목표로 합니다.`],
-    ['02','솔루션', `${idea}. 공고문·양식·기존 문서를 읽어 구조를 파악하고, 심사기준에 맞춘 초안을 한글(HWP) 원본으로 출력합니다.`],
-    ['03','시장 규모', `국내 문서 AI 시장은 2025년 5억 7,000만 달러에서 2030년 11억 3,000만 달러로 연평균 14.6% 성장 전망입니다(MarketsandMarkets). 이 중 "문서를 쓰는" 상류 공정은 아직 뚜렷한 1위가 없습니다.`],
-    ['04','비즈니스 모델', `월 구독 9,900원(Starter) / 49,000원(Pro) / 290,000원(Enterprise) / 990,000원(Quantum API). 이용량은 ASTRA Credit으로 차감되어 매출이 사용량과 함께 늘어납니다.`],
-    ['05','실행 계획', `지원 규모 ${scale}. 90일: 랜딩 오픈 → 무료 체험 10건 → 유료 3명 → 파트너 5곳 → 유료 10명. 12개월: 유료 60명, ARR 4,171만원.`],
-    ['06','재무 추정', `1인 운영 기준 월 손익분기 MRR 약 120만원. 문서 1편 원가 150~400원, Pro 플랜 20,000 Credit으로 편당 2,450원 매출을 확보합니다.`],
-    ['07','팀·차별성', `양자내성 전자서명(ML-DSA-65) 기반 문서 진본 증명을 보유. 산출물이 변조되지 않았음을 제3자가 검증할 수 있어 공공·금융 제출 문서에 유리합니다.`]
-  ],
-  'IR 피치덱': (c, ind, idea, scale) => [
-    ['01','Problem', `${ind} 분야에서 ${idea.replace(/[.。]$/,'')}는 아직 수작업입니다. 문서 1건에 2~4주, 외주비 30만~200만원이 들고, 결과물의 진본 여부도 증명되지 않습니다.`],
-    ['02','Solution', `${c}는 ${idea}. 공고문·양식을 읽어 심사기준에 맞춘 초안을 만들고, 제출본에 양자내성 서명으로 진본 증명을 붙입니다.`],
-    ['03','Market', `국내 문서 AI 시장 CAGR 14.6% (2025→2030, 5.69억 → 11.27억 달러). 진입 지점은 "문서를 읽는" OCR이 아니라 "문서를 쓰는" 상류 공정입니다.`],
-    ['04','Business model', `월 구독 9,900 / 49,000 / 290,000 / 990,000원 + Credit 사용량 과금. ARPU 37,590원, LTV/CAC 목표 6.0배.`],
-    ['05','Traction & plan', `현재 유료 고객 0명(정직 표기). 90일 목표 유료 10명 · MRR 496,400원, 12개월 목표 유료 60명 · ARR 4,171만원, ${scale} 라운드.`],
-    ['06','Competition', `genDOC 89,000원~, 메이크덱 189,000원, 창업AI 19,900원 대비 낮은 진입가 + HWP 원본 + PQC 진본 증명(경쟁사 미확인).`],
-    ['07','Ask', `투자 요청: ${scale}. 사용처 — 문서 파이프라인 개발 45%, 영업·제휴 35%, 인건비 20%. 18개월 후 ARR 3억 목표.`]
-  ],
-  '영업 제안서': (c, ind, idea, scale) => [
-    ['01','고객 과제', `${ind} 조직은 반복 문서 작성에 인력과 시간을 쓰고 있습니다. ${idea}는 이 반복을 줄이는 제안입니다.`],
-    ['02','제안 가치', `문서 1건 2~4주 → 30분. 외주비 30만~200만원 → 월 9,900원부터. 산출물에는 변조 불가 진본 서명이 붙어 제출·감사 대응이 쉬워집니다.`],
-    ['03','적용 범위', `사업계획서·제안서·보고서·IR 자료. 공고문/양식 업로드 → 초안 생성 → 심사기준 채점 → HWP 원본 다운로드.`],
-    ['04','도입 일정', `1주차 계정 발급·템플릿 등록, 2주차 첫 문서 세트 생성, 3~4주차 검수 규칙 확정. ${scale} 규모 조직 기준 4주.`],
-    ['05','가격', `Starter 9,900원 / Pro 49,000원 / Enterprise 290,000원(5계정·감사로그·PQC 진본증명) / Quantum API 990,000원. 첫 달 환불 보장.`],
-    ['06','신뢰', `문서 진본 서명(ML-DSA-65), 개인정보 처리 방침, AI 생성 고지. 합격·성과를 보장하지 않습니다.`],
-    ['07','다음 단계', `30분 데모 또는 무료 체험 코드 10개 제공을 제안합니다.`]
-  ],
-  '정부지원서': (c, ind, idea, scale) => [
-    ['01','사업 개요', `${c} / ${ind} / ${idea}`],
-    ['02','추진 배경', `문서 작성 병목이 지원사업 신청 자체를 막고 있습니다. ${scale} 규모 사업에서 요구되는 서류의 90%는 표준화 가능한 문서입니다.`],
-    ['03','목표·성과지표', `문서 생성 시간 90% 단축, 심사기준 충족률 85% 이상, 유료 전환율 12% 이상.`],
-    ['04','추진 내용', `공고문 분석 → 초안 생성 → 심사기준 채점 → HWP 원본 출력 → 양자내성 진본 증명 발급.`],
-    ['05','예산 집행', `개발 50% / 데이터·보안 20% / 마케팅 20% / 운영 10%. 항목·금액·시기로 분리 집행.`],
-    ['06','기대 효과', `중소기업 문서 외주비 절감, 공공 제출 문서의 위·변조 방지, 지역 창업지원기관 교육 자료로 재사용.`],
-    ['07','보완 서류', `사업자등록증, 재무제표, 기술성 설명자료, 개인정보 처리방침.`]
-  ],
-  '사업계획서': (c, ind, idea, scale) => [
-    ['01','사업 개요', `${c}는 ${ind} 분야에서 ${idea}를 수행합니다.`],
-    ['02','문제·기회', `반복 문서 업무가 인력과 비용을 잡아먹고 있습니다. 시장은 "문서를 쓰는" 상류 공정에서 비어 있습니다.`],
-    ['03','제품·서비스', `문서 초안 생성, 심사기준 채점, HWP 원본, 양자내성 진본 증명, 버전 관리.`],
-    ['04','수익 구조', `월 구독 + Credit 사용량. 9,900원부터 990,000원까지 4단계, 많이 쓸수록 단가 하락.`],
-    ['05','실행 계획', `${scale} 기준 90일 로드맵: 랜딩 → 무료 체험 10건 → 유료 3명 → 파트너 5곳.`],
-    ['06','재무', `손익분기 MRR 약 120만원(1인). 문서 1편 원가 150~400원.`],
-    ['07','위험·대응', `AI 오생성 → 사실 검토 단계 필수, 법률 리스크 → 코인 미발행·Credit만 판매.`]
-  ]
+const esc = s => String(s == null ? '' : s)
+  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+const wonKorean = n => {
+  n = Math.round(Number(n) || 0);
+  if (n === 0) return '0원';
+  const eok = Math.floor(n / 100000000);
+  const man = Math.round((n % 100000000) / 10000);
+  let out = '';
+  if (eok) out += fmt(eok) + '억';
+  if (man) out += (out ? ' ' : '') + fmt(man) + '만';
+  return (out || fmt(n)) + '원';
+};
+const pctOf = (a, b) => (b ? Math.round(a / b * 100) : 0);
+const twoDigit = n => String(n).padStart(2, '0');
+const todayStr = () => {
+  const d = new Date();
+  return d.getFullYear() + '.' + twoDigit(d.getMonth() + 1) + '.' + twoDigit(d.getDate());
+};
+function newDocNo(){
+  const d = new Date();
+  return 'PHX-' + d.getFullYear() + twoDigit(d.getMonth() + 1) + twoDigit(d.getDate()) + '-' + hex(randomBytes(2)).toUpperCase();
+}
+
+const SCALE_AMOUNT = {
+  '1억원 이하': 100000000,
+  '1억 ~ 5억원': 300000000,
+  '5억 ~ 30억원': 1000000000,
+  '투자 유치 (지분)': 300000000
 };
 
-const CHECKS = [
-  '평가항목 "시장성"에 숫자 근거(시장 규모·성장률)가 들어갔는지',
-  '자금 집행 계획이 항목·금액·시기로 쪼개져 있는지',
-  '차별성 문장이 "AI를 쓴다"가 아니라 "무엇이 어떻게 달라지는가"로 쓰였는지'
+/* ---------- 문서 모델 도우미 ---------- */
+const T = (head, rows, caption) => ({ head, rows, caption });
+const S = (no, title, paras, extra) => Object.assign({ no, title, paras: paras || [], bullets: [], table: null, note: '' }, extra || {});
+
+/* ---------- 공통 표 ---------- */
+const PRICE_ROWS = [
+  ['Starter', '월 구독', '9,900원', '3,000 C', '개인·초기 창업자', '문서 초안 · 한글/워드 저장'],
+  ['Pro', '월 구독', '49,000원', '20,000 C', '정부지원사업 신청 기업', '공고문 분석 · 심사기준 채점 · 서식 출력'],
+  ['Enterprise', '월 구독', '290,000원', '150,000 C', '중소·중견기업 (5계정)', '감사로그 · 권한관리 · 진본 증명'],
+  ['Quantum API', '월 구독', '990,000원', '600,000 C', '자체 서비스 탑재 기업', 'ML-DSA-65 서명·검증 API']
+];
+const PRICE_CAPTION = '부가세 별도. 건별 발급은 400 Credit(약 1,320원). Credit 단가는 3.30~1.65원으로 사용량이 많을수록 낮아진다.';
+const priceTable = () => T(['플랜', '과금 방식', '월 요금', '포함 Credit', '대상', '포함 기능'], PRICE_ROWS, PRICE_CAPTION);
+
+const MARKET_ROWS = [
+  ['TAM', '국내 문서 AI·자동화 소프트웨어 시장', '5억 6,900만 달러(2025) → 11억 2,700만 달러(2030)', 'MarketsandMarkets, CAGR 14.6%'],
+  ['SAM', '정부지원사업·정책자금 신청 문서를 만드는 국내 중소기업', '연간 신청 건수 × 건당 지불의향 (추정)', '공고 기반 추정 — 실측 전'],
+  ['SOM', '3년 내 확보 목표 구간', '유료 300계정 · ARR 1.5억원', '본 계획 성장 로드맵 기준']
 ];
 
-$('f-build').addEventListener('click', () => {
-  const c = ($('f-company').value || '').trim() || '우리 회사';
-  const ind = $('f-industry').value;
-  const purpose = $('f-purpose').value;
-  const scale = $('f-scale').value;
-  const idea = ($('f-idea').value || '').trim() || '반복 문서 업무를 AI로 자동화한다';
-  const sections = (SECTIONS[purpose] || SECTIONS['사업계획서'])(c, ind, idea, scale);
-  draft = { company:c, industry:ind, purpose, scale, idea, sections };
+/* ---------- 1. 정부정책자금 사업계획서 (PSST) ---------- */
+function tplPolicyFund(ctx){
+  const c = ctx.c, ind = ctx.ind, idea = ctx.ideaShort;
+  const support = ctx.amount;
+  const own = Math.round(support * 0.25);
+  const total = support + own;
+  const qAmt = n => Math.round(n / 4);
+  const exec = [
+    ['인건비 (개발·영업 3명)', Math.round(support * 0.60)],
+    ['개발·데이터 (서식 엔진, 모델 호출)', Math.round(support * 0.20)],
+    ['마케팅·판로 (기관 제휴, 캠페인)', Math.round(support * 0.12)],
+    ['보안·인증 (진본 증명, ISO 대응)', Math.round(support * 0.08)]
+  ];
+  const execSum = exec.reduce((s, r) => s + r[1], 0);
 
+  return {
+    title: c + ' — ' + idea + ' 사업화 사업계획서',
+    subtitle: '정부 정책자금·지원사업 신청용 사업계획서 (PSST 구조)',
+    infoTable: T(['항목', '내용'], [
+      ['문서 구분', '정부 정책자금·지원사업 신청용 사업계획서'],
+      ['사업명', idea + ' 고도화 및 사업화'],
+      ['신청 기업', c + ' (' + ind + ')'],
+      ['신청 규모', wonKorean(support) + ' — 자부담 ' + wonKorean(own) + ' 포함 총사업비 ' + wonKorean(total)],
+      ['사업 기간', '2027.01 ~ 2028.12 (24개월)'],
+      ['평가 구조 대응', '문제 인식(Problem) → 실현 가능성(Solution) → 성장전략(Scale-up) → 팀 구성(Team)'],
+      ['작성일', todayStr()]
+    ], '지원 규모·자부담 비율·사업기간은 반드시 해당 공고문 기준으로 확정해야 한다.'),
+    summary: [
+      c + '는 ' + ind + ' 분야에서 "' + idea + '"를 구현해, 정부지원사업 신청에 드는 문서 작성 시간을 2~4주에서 30분으로 줄인다.',
+      '신청 규모 ' + wonKorean(support) + ', 자부담 ' + wonKorean(own) + '으로 24개월간 서식 엔진·진본 증명 고도화와 판로 확보를 동시에 수행한다.',
+      '1차년 유료 60계정·ARR 4,171만원, 2차년 ARR 3억원을 목표로 하며 고용 3명을 창출한다.',
+      '문서 산출물에 SHA3-256 해시와 ML-DSA-65 서명을 붙여 제출본의 위·변조를 막는 것이 기술적 차별점이다.'
+    ],
+    blocks: [
+      S('Ⅰ-1', '사업 배경 및 필요성', [
+        ind + ' 분야 중소·중견기업은 정부 정책자금과 지원사업을 신청할 때마다 같은 문서 작업을 반복한다. 사업계획서 1편을 만드는 데 통상 2~4주와 30만~200만원의 외주비가 들고, 공고문이 바뀌면 목차와 배점에 맞춰 다시 써야 한다.',
+        '신청 자체를 포기하는 가장 큰 이유도 서류다. 사업성은 있으나 문서를 만들 인력과 시간이 없어 공고를 넘기는 기업이 많다. ' + c + '는 이 병목을 제거해, 기업이 자금 확보와 사업 수행에 시간을 쓰도록 만드는 것을 목표로 한다.'
+      ]),
+      S('Ⅰ-2', '목표 시장 및 고객 문제', [
+        '진입 지점은 넓은 "문서 자동화" 시장 전체가 아니라, 심사기준이 명시된 공고문이 존재하고 결과물 형식(HWP)이 정해져 있는 신청 문서 segment다. 이 구간은 요구사항이 문서로 확정되어 있어 생성 품질을 측정하기 쉽다.'
+      ], {
+        table: T(['구분', '정의', '규모 (추정)', '산출 근거'], MARKET_ROWS, '시장 규모는 외부 리서치와 공개 공고를 근거로 한 추정이며, SAM·SOM은 자체 가정이다.'),
+        note: '제출 시 최신 고시·공고 수치와 실제 상담 건수로 갱신할 것.'
+      }),
+      S('Ⅰ-3', '기존 대안의 한계', [
+        '현재 고객이 쓰는 대안은 세 가지이며, 각각 비용·형식·신뢰에서 빈틈이 있다.'
+      ], {
+        table: T(['대안', '비용·기간', '한계'], [
+          ['외주 컨설팅', '편당 30만~200만원 / 2~4주', '공고가 바뀔 때마다 재작업, 결과물의 진본 여부 미증명'],
+          ['범용 생성형 AI 채팅', '월 2만원 내외', '공고문의 평가항목·배점 구조를 반영하지 못하고 HWP 서식이 깨짐'],
+          ['문서 자동화 SaaS', '월 5만~30만원', '사업계획서 도메인에 특화되지 않고, 제출본 진본 증명 기능이 없음']
+        ])
+      }),
+
+      S('Ⅱ-1', '솔루션 개요 및 작동 방식', [
+        c + '의 솔루션은 공고문을 "읽는" 단계가 아니라 "쓰는" 단계를 자동화한다. 공고문을 넣으면 평가항목·배점·필수요건을 추출하고, 그 구조에 맞춰 사업계획서 섹션을 생성한 뒤, 제출 가능한 서식 파일과 진본 증명을 함께 발급한다.'
+      ], {
+        bullets: [
+          '입력 — 공고문(PDF·HWP), 기업 기본정보, 사업 아이디어 1~3문장',
+          '분석 — 평가항목·배점·필수 제출서류·감점 요인 추출',
+          '생성 — PSST 4개 축(문제 인식·실현 가능성·성장전략·팀 구성)으로 섹션·표 구성',
+          '검수 — 심사자 관점 채점과 보완 문장 제시 (사람이 최종 확인)',
+          '출력 — 한글/워드 저장, PDF, 마크다운 + SHA3-256/ML-DSA-65 진본 증명'
+        ]
+      }),
+      S('Ⅱ-2', '핵심 기술 및 차별성', [
+        '차별성은 "AI를 쓴다"가 아니라 "무엇이 어떻게 달라지는가"로 정리된다.'
+      ], {
+        table: T(['구분', c, '일반 대안', '검증 방법'], [
+          ['심사기준 정합', '공고문에서 항목·배점·필수요건을 추출해 섹션에 매핑', '사람이 목차를 직접 구성', '공고 1건당 항목 추출 일치율 측정'],
+          ['출력 서식', '표·서식이 유지되는 문서 파일 즉시 저장', 'PDF·텍스트로 변환되어 서식 손실', '한글/워드에서 열어 표 구조 확인'],
+          ['진본 증명', 'SHA3-256 해시 + ML-DSA-65 서명 메타데이터', '없음', '제3자가 해시 재계산으로 대조'],
+          ['비용', '월 9,900원~ / 건별 400 Credit', '편당 30만원~', '요금표 대비 산출']
+        ])
+      }),
+      S('Ⅱ-3', '개발·사업화 추진 일정', [
+        '24개월을 3단계로 나눠, 각 단계 끝에 외부에서 확인 가능한 산출물을 남긴다.'
+      ], {
+        table: T(['단계', '기간', '주요 내용', '산출물'], [
+          ['1단계 고도화', '2027.01~03', '공고문 파서·심사기준 매핑 정교화, 사내 서식 변환 엔진', 'v1.0 빌드, 파일럿 10건'],
+          ['2단계 판로 확립', '2027.04~12', '창업지원기관 제휴, 기업 고객 온보딩, 진본 증명 API 공개', '유료 60계정, 제휴 3곳'],
+          ['3단계 확장', '2028.01~12', 'Enterprise 기능(권한·감사로그), 해외 서식 대응 검토', 'ARR 3억, 고용 8명']
+        ])
+      }),
+      S('Ⅱ-4', '지식재산권 및 인증 확보 계획', [
+        '기술 자산을 권리로 고정해 두어야 정책자금 심사와 후속 투자에서 방어력이 생긴다.'
+      ], {
+        bullets: [
+          '2027 Q2 — 문서 생성 파이프라인 특허 출원 1건, 프로그램 등록 1건',
+          '2027 Q3 — 벤처기업 확인(연구개발형) 신청',
+          '2027 Q4 — ISMS 또는 ISO 27001 사전 진단, 개인정보 영향평가',
+          '2028 — 공공 SaaS 이용에 필요한 보안 인증 요건 검토'
+        ]
+      }),
+
+      S('Ⅲ-1', '비즈니스 모델 및 수익구조', [
+        '수익은 구독(반복)과 건별 발급(사용량)의 이중 구조다. 구독이 기본 매출을 만들고, 문서가 많이 필요한 달에 건별 결제가 더해진다.'
+      ], { table: priceTable() }),
+      S('Ⅲ-2', '시장 진입 및 판로 확보 전략', [
+        '초기에는 광고가 아니라 기관 제휴로 물량을 확보한다. 창업지원기관과 컨설팅사는 매년 반복해서 사업계획서를 봐야 하는 고객이 이미 모여 있는 채널이다.'
+      ], {
+        table: T(['채널', '내용', '1차년 목표', '비용'], [
+          ['창업지원기관 제휴', '기관 담당자용 계정 제공, 교육 자료로 활용', '3곳', '영업 인건비'],
+          ['컨설팅사 B2B2C', '외주 편수를 줄이는 도구로 제공, 건당 수수료', '10곳', '매출 연동'],
+          ['공고 시즌 캠페인', '주요 공고 일정에 맞춘 무료 진단 이벤트', '리드 500건', '월 50만원'],
+          ['검색·콘텐츠', '"정책자금 사업계획서" 롱테일 문서', '월 방문 3,000', '제작 인건비']
+        ])
+      }),
+      S('Ⅲ-3', '규모 확장 로드맵', [
+        '상장은 기술평가보다 매출의 반복성이 먼저다. 구독 MRR을 월 단위로 증명하는 순서로 확장한다.'
+      ], {
+        table: T(['연도', '유료 계정', 'ARR', '핵심 과제'], [
+          ['2027', '60', '4,171만원', '법인 설립, 제휴 3곳, 서식 엔진 안정화'],
+          ['2028', '200', '3억원', 'Enterprise 기능, 팀 5인, 시드 또는 매출 자체 조달'],
+          ['2029', '500', '10억원', '영업이익 흑자, 코스닥 벤처 트랙 사정권']
+        ])
+      }),
+
+      S('Ⅳ-1', '대표자 및 핵심 인력', [
+        '1인 창업에서 출발하되, 개발·영업·보안의 역할을 문서로 분리해 두고 채용 계획으로 채운다.'
+      ], {
+        table: T(['구분', '역할', '주요 경력·역량', '담당 업무'], [
+          ['대표', '총괄·사업개발', '(경력 기재 필요)', '전략·영업·투자·정책자금 총괄'],
+          ['기술 총괄 (채용 예정)', '개발 리드', '문서 AI·서식 엔진 경험', '파이프라인·API 개발'],
+          ['보안 자문', '양자내성·보안', 'ML-DSA-65·ML-KEM-768 적용 경험', '진본 증명·인증 대응'],
+          ['영업 (채용 예정)', '기관 제휴', 'B2B SaaS 영업', '창업지원기관·컨설팅사 제휴']
+        ], '핵심 인력의 경력은 확정 후 실제 이력으로 기재해야 하며, 미확정 인력은 채용 계획으로 명시했다.'),
+        note: '심사 시 "팀의 실행 이력"을 가장 많이 본다. 확정된 인력의 이력·포트폴리오를 1장으로 붙일 것.'
+      }),
+      S('Ⅳ-2', '인력 채용(고용) 계획', [
+        '지원금 인건비는 신규 채용과 직접 연결되므로, 직무·시기·인원을 분리해 제시한다.'
+      ], {
+        table: T(['직무', '인원', '시기', '고용형태', '역할'], [
+          ['백엔드 개발', '1명', '2027 Q1', '정규직', '문서 파이프라인·API'],
+          ['프론트엔드·서식', '1명', '2027 Q2', '정규직', '문서 편집기·서식 변환'],
+          ['B2B 영업', '1명', '2027 Q3', '정규직', '기관·컨설팅사 제휴'],
+          ['합계', '3명', '2027년', '—', '1차년 고용 목표']
+        ])
+      }),
+      S('Ⅳ-3', '협력 기관 및 자문', [
+        '자체 인력만으로 커버하기 어려운 인증·법무·회계 영역은 외부 협력으로 보완한다.'
+      ], {
+        bullets: [
+          '창업지원기관 — 파일럿 고객 모집과 교육 과정 공동 운영',
+          '보안 인증 자문 — 양자내성 암호 적용 검토와 인증 요건 해석',
+          '법무 — AI기본법 고지 의무, 개인정보 처리방침, 약관 검토',
+          '회계 — 정책자금 집행 증빙과 정산 서류 관리'
+        ]
+      }),
+
+      S('Ⅴ-1', '자금조달 및 집행계획 — 지원금 신청 내역', [
+        '신청 규모 ' + wonKorean(support) + '은 총사업비 ' + wonKorean(total) + ' 중 정부지원분이다. 항목별 산출근거를 함께 제시해 집행의 타당성을 보인다.'
+      ], {
+        table: T(['지원 항목', '금액', '비중', '산출 근거'], exec.map(r => [
+          r[0], wonKorean(r[1]), pctOf(r[1], execSum) + '%',
+          r[0].indexOf('인건비') === 0 ? '3명 평균 인건비 × 12개월' :
+          r[0].indexOf('개발') === 0 ? '서식 엔진·모델 호출·데이터 구축' :
+          r[0].indexOf('마케팅') === 0 ? '제휴 3곳·캠페인·콘텐츠 제작' : '진본 증명 고도화·인증 진단'
+        ]).concat([['합계', wonKorean(execSum), '100%', '지원금 총액']]))
+      }),
+      S('Ⅴ-2', '자부담(매칭) 조달 계획', [
+        '정책자금은 사업별로 지원금 대비 10~30%의 자부담을 요구한다. 본 계획은 20% 기준으로 작성했으며, 공고문 기준에 따라 조정한다.'
+      ], {
+        table: T(['구분', '금액', '비율', '조달 방법'], [
+          ['정부 지원금', wonKorean(support), '80%', '신청'],
+          ['자기부담금', wonKorean(own), '20%', '대표 출자 · 영업이익 · 제휴 수수료'],
+          ['총사업비', wonKorean(total), '100%', '—']
+        ], '자부담 비율은 사업별 10~30% 범위이며, 현금·현물 인정 범위는 공고문에서 확인해야 한다.'),
+        note: '자부담 조달처를 "대표 출자"만으로 적으면 심사에서 감점될 수 있다. 매출·투자 등 복수 출처를 함께 기재할 것.'
+      }),
+      S('Ⅴ-3', '분기별 집행 일정', [
+        '집행은 분기 단위로 나누고, 각 분기 말에 증빙과 산출물을 함께 남긴다.'
+      ], {
+        table: T(['분기', '집행 항목', '금액', '산출물'], [
+          ['2027 Q1', '인건비·개발', wonKorean(qAmt(execSum)), '파서·서식 엔진 v0.9'],
+          ['2027 Q2', '인건비·마케팅', wonKorean(qAmt(execSum)), '기관 제휴 2곳'],
+          ['2027 Q3', '인건비·보안', wonKorean(qAmt(execSum)), '진본 증명 API 공개'],
+          ['2027 Q4', '인건비·판로', wonKorean(execSum - qAmt(execSum) * 3), '유료 60계정']
+        ])
+      }),
+      S('Ⅴ-4', '사업 성과지표(KPI)', [
+        '지원 종료 시점에 검증 가능한 지표만 남긴다. 매출·고객·고용·품질의 네 축으로 관리한다.'
+      ], {
+        table: T(['지표', '기준(2026)', '1차년 목표', '2차년 목표', '측정 방법'], [
+          ['유료 계정 수', '0', '60', '200', '결제 데이터'],
+          ['ARR (연 환산 매출)', '0', '4,171만원', '3억원', '구독 결제 합계 × 12'],
+          ['생성 문서 수', '0', '1,200건', '12,000건', '서비스 로그'],
+          ['신규 고용', '0', '3명', '8명', '4대보험 취득 신고'],
+          ['고객 유지율', '—', '85%', '88%', '월말 잔존 계정 비율']
+        ])
+      }),
+
+      S('Ⅵ', '기대효과 및 사회적 가치', [], {
+        bullets: [
+          '중소기업 1곳당 연 문서 외주비 300만~2,000만원 절감 (편당 30만~200만원 기준)',
+          '제출 문서의 위·변조 방지 — 공공·금융 제출물의 신뢰도 향상',
+          '창업지원기관의 상담 품질 향상 — 초안이 있는 상태에서 상담 시작',
+          '청년·경력단절 인력 3명 신규 고용 (1차년)',
+          '문서 작성에 쓰이던 시간을 사업 수행과 매출 창출로 전환'
+        ]
+      }),
+      S('Ⅶ', '위험요인 및 대응방안', [], {
+        table: T(['위험 요인', '영향', '발생 가능성', '대응 방안'], [
+          ['생성형 AI 오생성(수치·사실 오류)', '신뢰 훼손·계약 해지', '높음', '사실 검토 단계 필수화, 출처 표시, 버전 관리'],
+          ['공고문 서식·평가기준 변경', '재작업·품질 저하', '높음', '파서 버전 관리, 템플릿 월 1회 갱신'],
+          ['범용 AI의 기능 확장', '가격 경쟁 심화', '중간', 'HWP·심사기준·진본 증명 3중 차별화 유지'],
+          ['법·규제 (AI기본법, 개인정보)', '과태료·서비스 제한', '중간', '고지 의무 준수, 수집 최소화, 처리방침 공개'],
+          ['매출 지연', '현금 소진', '중간', '기관 제휴 B2B2C로 초기 물량 확보, 월 손익분기 관리']
+        ])
+      })
+    ],
+    checklist: {
+      title: '제출 서류 체크리스트',
+      items: [
+        '사업자등록증명 (법인은 법인등기부등본 포함)',
+        '최근 3개년 재무제표 (창업 초기에는 추정 재무제표)',
+        '국세·지방세 납세증명서',
+        '4대보험 가입자 명부 (고용 계획 증빙)',
+        '지식재산권·인증 증빙 (특허, 프로그램 등록증)',
+        '외주·장비 견적서 (집행 예정 항목)',
+        '개인정보 수집·이용 동의서',
+        '사업계획서 본문 + 요약 1장 (지정 양식)'
+      ]
+    },
+    checks: [
+      '평가항목 "시장성"에 숫자 근거(시장 규모·성장률)와 출처가 있는가',
+      '자금 집행이 항목·금액·시기로 쪼개져 있고 자부담 조달처가 구체적인가',
+      '차별성이 "AI를 쓴다"가 아니라 "무엇이 어떻게 달라지는가"로 쓰였는가',
+      '고용 계획의 직무·인원·시기가 지원금 인건비 항목과 일치하는가'
+    ]
+  };
+}
+
+/* ---------- 2. 기업보고서 ---------- */
+function mrrStats(){
+  let mrr = 0, credits = 0, subs = 0;
+  MRR_PLANS.forEach(p => {
+    const n = counts[p.code] || 0;
+    mrr += n * p.price; credits += n * p.credits; subs += n;
+  });
+  mrr += sessionRevenue; credits += sessionCredits;
+  return { mrr, arr: mrr * 12, credits, subs, simMrr: mrr - sessionRevenue, sessionRevenue, sessionCredits };
+}
+
+function tplCompanyReport(ctx){
+  const c = ctx.c, ind = ctx.ind, idea = ctx.ideaShort;
+  const m = mrrStats();
+  const varCost = Math.round(m.mrr * 0.12);
+  const opProfit = m.mrr - varCost;
+  const targetArr = 41718000;
+  const targetMrr = Math.round(targetArr / 12);
+
+  return {
+    title: c + ' 경영·이사회 보고서',
+    subtitle: '2026년 12월 정기 보고 (이사회·투자자 겸용)',
+    infoTable: T(['항목', '내용'], [
+      ['보고 구분', '정기 경영 보고 (이사회·투자자)'],
+      ['보고 기간', '2026.12.01 ~ 2026.12.31'],
+      ['작성 주체', c + ' (' + ind + ')'],
+      ['작성일', todayStr()],
+      ['보안 등급', '대외비 — 수신자 외 배포 금지'],
+      ['데이터 기준', 'ASTRA 2.0 테스트넷 원장 · MRR 시뮬레이터 (결산 수치 아님)']
+    ], '본 보고서의 수치는 회계 결산이 아니라 서비스 화면의 시뮬레이터·테스트넷 원장에서 계산된 값이다. 대외 보고 시 회계 시스템 수치로 교체해야 한다.'),
+    summary: [
+      '당월 MRR ' + wonKorean(m.mrr) + ', ARR 환산 ' + wonKorean(m.arr) + ' — 연간 목표(' + wonKorean(targetArr) + ')의 ' + pctOf(m.arr, targetArr) + '% 수준이다.',
+      '유료 계정 ' + fmt(m.subs) + '개, ARPU ' + wonKorean(m.subs ? Math.round(m.mrr / m.subs) : 0) + ', 누적 Credit 판매 ' + fmt(m.credits) + ' C.',
+      '문서 공장 템플릿 7종과 즉시 저장 5종을 갖춰 "문서를 만들어 바로 건네는" 판매 사이클이 성립한다.',
+      '다음 분기 최우선 과제는 정책자금 템플릿의 실제 공고 적용 검증과 기관 제휴 3곳 확보다.'
+    ],
+    blocks: [
+      S('01', 'Executive Summary', [
+        '이번 달의 결론은 세 문장이다. (1) 제품은 문서 1건을 30분 안에 만들어 5가지 형식으로 즉시 내보낼 수 있는 상태에 도달했다. (2) 매출은 아직 시뮬레이터·테스트넷 기준이며 유료 고객 수는 별도로 집계한다. (3) 다음 분기의 성패는 정책자금 공고 3건에 실제로 적용해 심사기준 충족률을 숫자로 남기는 데 달려 있다.'
+      ], {
+        bullets: [
+          '제품 — 문서 템플릿 7종(정책자금 PSST·기업보고서 포함), 저장 형식 5종(.doc·PDF·.md·텍스트·진본 JSON)',
+          '기술 — 문서 지문 SHA3-256, 진본 증명 ML-DSA-65(테스트넷 메타데이터)',
+          '수익 — 구독 4단계(9,900~990,000원) + 건별 400 Credit',
+          '리스크 — 매출 실적 미확보, 공고 의존도, 생성형 AI 오생성'
+        ]
+      }),
+      S('02', '핵심 KPI', [
+        'KPI는 매출·고객·사용량·품질 네 축으로 본다. 전월 값은 이번 달부터 집계를 시작해 아직 비어 있다.'
+      ], {
+        table: T(['지표', '전월', '당월', '목표(12개월)', '달성률'], [
+          ['MRR (월 반복 매출)', '—', wonKorean(m.mrr), wonKorean(targetMrr), pctOf(m.mrr, targetMrr) + '%'],
+          ['ARR (연 환산)', '—', wonKorean(m.arr), wonKorean(targetArr), pctOf(m.arr, targetArr) + '%'],
+          ['유료 계정 수', '—', fmt(m.subs) + '개', '60개', pctOf(m.subs, 60) + '%'],
+          ['ARPU', '—', wonKorean(m.subs ? Math.round(m.mrr / m.subs) : 0), '49,640원', '—'],
+          ['Credit 판매량', '—', fmt(m.credits) + ' C', '228,000 C', pctOf(m.credits, 228000) + '%'],
+          ['월 이탈률(가정)', '—', '5%', '5% 이하', '—']
+        ], '목표치는 실행계획서의 12개월 목표(유료 60명, ARR 4,171만원)를 월 단위로 환산한 값이다.')
+      }),
+      S('03', '재무 현황 (간이 손익)', [
+        '구독 매출과 건별 매출을 분리해 본다. 구독은 반복되고, 건별은 사용량에 따라 변동한다.'
+      ], {
+        table: T(['항목', '당월', '비고'], [
+          ['구독 매출', wonKorean(m.simMrr), 'MRR 시뮬레이터 설정 기준'],
+          ['건별 매출 (Credit 결제)', wonKorean(m.sessionRevenue), '이 세션의 테스트넷 결제 합계'],
+          ['매출 합계', wonKorean(m.mrr), ''],
+          ['변동비 (모델·인프라)', wonKorean(varCost), '매출의 12% 가정'],
+          ['영업이익 (변동비 차감)', wonKorean(opProfit), '인건비·고정비 미반영'],
+          ['현금성 자산', '—', '회계 시스템에서 기재'],
+          ['자본금·누적 투자', '—', '법인 설립 시 확정']
+        ], '실제 결산 수치가 아니다. 이사회 제출 시 손익계산서·현금흐름표로 대체할 것.'),
+        note: '손익분기 기준: 1인 운영 시 월 MRR 약 120만원. 현재 가정 매출 기준으로는 ' + (m.mrr >= 1200000 ? '이미 상회' : '약 ' + wonKorean(1200000 - m.mrr) + ' 부족') + '.'
+      }),
+      S('04', '주요 성과', [
+        '이번 기간에 외부에서 확인 가능한 형태로 남은 성과만 적는다.'
+      ], {
+        table: T(['성과', '근거·지표', '다음 단계'], [
+          ['문서 템플릿 7종 확보', '정책자금(PSST)·기업보고서·정부지원사업·IR·영업제안·신청서·사업계획서', '사내 서식(HWPX) 5종 변환 지원'],
+          ['문서 즉시 저장 5종', '.doc / PDF·인쇄 / .md / 텍스트 / 진본 증명 .json', '서식 검수 자동화, 다국어 서식'],
+          ['양자내성 진본 증명 파이프라인', 'SHA3-256 해시 + ML-DSA-65 서명 메타데이터', '검증 API 공개, 제3자 검증 링크'],
+          ['ASTRA 2.0 테스트넷 원장', '블록 해시·머클루트 재검증 통과, 변조 탐지 확인', '결제 PG 연동, 감사로그'],
+          ['정직 표기 원칙', '유료 고객·매출 실적을 부풀리지 않고 화면에 명시', '실적 발생 시 지표로 전환']
+        ])
+      }),
+      S('05', '리스크 및 대응', [
+        '리스크는 담당과 기한을 지정해야 관리된다. 아래 표의 담당은 역할 기준이다.'
+      ], {
+        table: T(['구분', '리스크', '영향', '대응 방안', '담당', '기한'], [
+          ['시장', '정부지원사업 공고 축소', '주력 매출 라인 감소', '민간 제안서·IR·기업보고서로 포트폴리오 확장', '대표', '2027 Q1'],
+          ['기술', '생성형 AI 오생성', '신뢰 훼손', '사실 검토 단계·출처 표시·버전 관리', '기술 총괄', '상시'],
+          ['법무', 'AI기본법 고지 의무 미준수', '과태료·서비스 제한', '화면·산출물 고지 문구 유지, 결과물 표시', '대표', '상시'],
+          ['재무', '현금 소진', '운영 중단', '월 손익분기 MRR 120만원 관리, 비용 상한 설정', '대표', '월간'],
+          ['보안', '문서 데이터 유출', '계약 해지·신뢰 상실', '서버 미전송 원칙, 암호화 저장, 30일 파기', '기술 총괄', '2027 Q2'],
+          ['평판', '과장 광고로 인한 분쟁', '환불·소송', '합격·성과 보장 표현 금지, 7일 환불 정책', '대표', '상시']
+        ])
+      }),
+      S('06', '다음 분기 실행계획', [
+        '과제마다 정량 목표와 기한, 담당, 측정 지표를 붙인다.'
+      ], {
+        table: T(['과제', '목표 (정량)', '기한', '담당', '성과지표'], [
+          ['정책자금 템플릿 실사용 검증', '실제 공고 3건 적용, 심사기준 충족률 85%', '2027 Q1', '대표', '첨삭 건수·충족률'],
+          ['사내 서식 변환 엔진', 'HWPX 서식 5종 자동 변환', '2027 Q1', '기술 총괄', '변환 성공률 98%'],
+          ['기관 제휴', '창업지원기관 3곳 파일럿', '2027 Q1', '영업', '파일럿 계약 수'],
+          ['유료 전환', '유료 10명, MRR 49만원', '2027 Q2', '대표', '결제 데이터'],
+          ['진본 증명 고도화', '서명 검증 API 공개', '2027 Q2', '기술 총괄', 'API 호출 수']
+        ])
+      }),
+      S('07', '의사결정 요청 사항', [
+        '이번 보고에서 이사회·투자자 판단이 필요한 항목은 네 가지다.'
+      ], {
+        bullets: [
+          '법인 설립 시점과 자본금 — 권고: 2027년 1분기, 자본금 1억원',
+          'HWPX 서식 엔진 자체 개발 vs 외주 — 외주 추정 3천만~5천만원, 일정 4~6주',
+          'Pro 요금 49,000원 유지 여부와 연간 할인(2개월 무료) 도입',
+          '공식 문의 채널(도메인 메일) 개설 및 대표 연락처 공개 범위'
+        ]
+      }),
+      S('08', '첨부 및 근거자료', [], {
+        bullets: [
+          'ASTRA 2.0 원장 검증 로그 (블록 해시·머클루트 재계산)',
+          '프로토타입 테스트 결과 (Python 노드 25/25 통과)',
+          '요금표 및 상품 정의서',
+          '정부정책자금 사업계획서 견본 (템플릿 v2)',
+          '개인정보 처리방침·AI 생성 고지 초안'
+        ]
+      })
+    ],
+    checklist: {
+      title: '보고서 발송 전 확인',
+      items: [
+        '수치 기준일과 데이터 출처(회계/시뮬레이터)를 명시했는가',
+        '전월 대비 증감 사유를 지표마다 한 줄 이상 적었는가',
+        '리스크마다 담당과 기한이 지정되어 있는가',
+        '대외비 표기와 배포 범위를 확인했는가',
+        '의사결정 요청 사항이 안건 번호로 정리되었는가',
+        'AI 생성 초안을 사실관계 검토 없이 발송하지 않았는가'
+      ]
+    },
+    checks: [
+      'Executive Summary만 읽어도 이번 달 결론이 보이는가',
+      'KPI 표의 목표치와 달성률 계산 근거가 같은 숫자인가',
+      '재무 수치가 결산인지 추정인지 명확히 구분했는가',
+      '의사결정 요청이 "검토"가 아니라 "승인/선택"으로 끝나는가'
+    ]
+  };
+}
+
+/* ---------- 3. 정부지원사업 사업계획서 ---------- */
+function tplGovProgram(ctx){
+  const c = ctx.c, ind = ctx.ind, idea = ctx.ideaShort;
+  const support = ctx.amount;
+  return {
+    title: c + ' — ' + idea + ' 사업계획서',
+    subtitle: '정부지원사업 신청용 사업계획서',
+    infoTable: T(['항목', '내용'], [
+      ['신청 사업', idea + ' 사업화'],
+      ['신청 기업', c + ' (' + ind + ')'],
+      ['신청 규모', wonKorean(support)],
+      ['사업 기간', '2027.01 ~ 2027.12 (12개월)'],
+      ['작성일', todayStr()]
+    ], '지원 규모와 기간은 공고문 기준으로 확정한다.'),
+    summary: [
+      c + '는 ' + ind + ' 분야에서 "' + idea + '"를 구현해 반복 문서 작업을 자동화한다.',
+      '문서 1건 작성 시간을 2~4주에서 30분으로, 외주비를 편당 30만~200만원에서 월 9,900원으로 낮춘다.',
+      '1차년 유료 60계정·ARR 4,171만원을 목표로 하며, 신청 규모는 ' + wonKorean(support) + '이다.'
+    ],
+    blocks: [
+      S('01', '문제 인식 (Problem)', [
+        ind + ' 분야 기업은 지원사업 신청 때마다 사업계획서를 새로 써야 한다. 공고마다 평가항목과 배점이 다르고, 제출 서식도 달라 같은 내용을 반복해서 재구성한다.',
+        '그 결과 사업성은 있으나 서류를 만들지 못해 신청을 포기하는 기업이 생긴다. ' + c + '는 이 지점을 해결한다.'
+      ], { table: T(['구분', '정의', '규모 (추정)', '산출 근거'], MARKET_ROWS) }),
+      S('02', '실현 가능성 (Solution)', [
+        '공고문에서 평가항목·배점·필수요건을 추출하고, 그 구조에 맞춰 사업계획서 섹션과 표를 생성한다. 결과물은 바로 저장해 제출할 수 있는 문서 파일로 나온다.',
+        '핵심 차별점은 제출본의 진본 증명이다. 문서 지문(SHA3-256)과 양자내성 서명(ML-DSA-65) 메타데이터를 함께 발급해, 제3자가 변조 여부를 확인할 수 있다.'
+      ], {
+        table: T(['항목', c, '일반 대안'], [
+          ['심사기준 정합', '공고문 기반 항목·배점 매핑', '사람이 목차 구성'],
+          ['출력', '표·서식 유지 문서 즉시 저장', 'PDF 변환으로 서식 손실'],
+          ['진본 증명', 'SHA3-256 + ML-DSA-65', '없음'],
+          ['가격', '월 9,900원~ / 건별 400 Credit', '편당 30만원~']
+        ])
+      }),
+      S('03', '성장전략 (Scale-up)', [
+        '구독이 기본 매출을 만들고, 건별 발급과 기관 제휴가 사용량을 늘린다. 판로는 광고보다 기관 제휴를 먼저 확보한다.'
+      ], {
+        table: T(['연도', '유료 계정', 'ARR', '핵심 과제'], [
+          ['2027', '60', '4,171만원', '법인 설립, 기관 제휴 3곳'],
+          ['2028', '200', '3억원', 'Enterprise 기능, 팀 5인'],
+          ['2029', '500', '10억원', '영업이익 흑자']
+        ])
+      }),
+      S('04', '팀 구성 (Team)', [
+        '1인 창업에서 출발해 개발·영업·보안 역할을 분리하고 채용으로 채운다.'
+      ], {
+        table: T(['구분', '역할', '담당 업무'], [
+          ['대표', '총괄·사업개발', '전략·영업·투자'],
+          ['기술 총괄 (채용 예정)', '개발 리드', '파이프라인·API'],
+          ['보안 자문', '양자내성·보안', '진본 증명·인증'],
+          ['영업 (채용 예정)', '기관 제휴', 'B2B 영업']
+        ])
+      }),
+      S('05', '자금 집행 계획', [
+        '신청 규모 ' + wonKorean(support) + '을 인건비·개발·마케팅·보안으로 나눠 집행한다.'
+      ], {
+        table: T(['항목', '금액', '비중', '산출 근거'], [
+          ['인건비', wonKorean(support * 0.6), '60%', '3명 × 12개월'],
+          ['개발·데이터', wonKorean(support * 0.2), '20%', '서식 엔진·모델 호출'],
+          ['마케팅·판로', wonKorean(support * 0.12), '12%', '제휴·캠페인'],
+          ['보안·인증', wonKorean(support * 0.08), '8%', '진본 증명·인증 진단'],
+          ['합계', wonKorean(support), '100%', '—']
+        ])
+      }),
+      S('06', '성과지표 및 위험 대응', [
+        '지원 종료 시 검증 가능한 지표로 관리한다.'
+      ], {
+        table: T(['지표', '기준', '목표', '측정'], [
+          ['유료 계정', '0', '60', '결제 데이터'],
+          ['ARR', '0', '4,171만원', '결제 합계 × 12'],
+          ['신규 고용', '0', '3명', '4대보험'],
+          ['고객 유지율', '—', '85%', '월말 잔존율']
+        ]),
+        bullets: [
+          'AI 오생성 — 사실 검토 단계 필수화, 출처 표시',
+          '공고 형식 변경 — 파서 버전 관리, 템플릿 월 1회 갱신',
+          '매출 지연 — 기관 제휴로 초기 물량 확보'
+        ]
+      })
+    ],
+    checklist: {
+      title: '제출 서류 체크리스트',
+      items: [
+        '사업자등록증명·법인등기부등본',
+        '최근 3개년 재무제표',
+        '국세·지방세 납세증명서',
+        '4대보험 가입자 명부',
+        '지식재산권·인증 증빙',
+        '개인정보 수집·이용 동의서'
+      ]
+    },
+    checks: [
+      '평가항목별로 문단이 하나씩 대응되는가',
+      '시장 규모에 출처와 연도가 표기되었는가',
+      '자금 집행표의 합계가 신청 금액과 일치하는가',
+      '차별성이 기능 나열이 아니라 고객 관점 변화로 쓰였는가'
+    ]
+  };
+}
+
+/* ---------- 4. IR 피치덱 ---------- */
+function tplIRDeck(ctx){
+  const c = ctx.c, ind = ctx.ind, idea = ctx.ideaShort;
+  return {
+    title: c + ' — IR 피치덱 (투자 유치용)',
+    subtitle: ind + ' · ' + idea,
+    infoTable: T(['항목', '내용'], [
+      ['문서 구분', 'IR 피치덱 (10장 구성)'],
+      ['회사', c + ' (' + ind + ')'],
+      ['라운드', ctx.scale],
+      ['사용처', '제품 개발 45% · 영업·제휴 35% · 인건비 20%'],
+      ['작성일', todayStr()]
+    ], '현재 유료 고객·매출은 정직하게 표기한다. 투자 판단은 실사에서 확인된다.'),
+    summary: [
+      ind + ' 문서 작성은 아직 수작업이며, 편당 2~4주와 30만~200만원이 든다.',
+      c + '는 "' + idea + '"로 이 과정을 30분으로 줄이고, 결과물에 양자내성 진본 증명을 붙인다.',
+      '구독 4단계(9,900~990,000원)와 사용량 과금으로 반복 매출을 만든다.',
+      '요청 라운드: ' + ctx.scale + '. 18개월 후 ARR 3억원이 목표다.'
+    ],
+    blocks: [
+      S('01', 'Problem', [
+        ind + ' 분야에서 사업계획서·제안서·보고서는 여전히 사람이 처음부터 쓴다. 문서 1건에 2~4주, 외주비 30만~200만원이 들고, 공고가 바뀌면 같은 작업을 다시 한다.',
+        '더 큰 문제는 결과물의 진본 여부다. 제출한 문서가 이후에 변조되었는지 확인할 방법이 없다.'
+      ]),
+      S('02', 'Solution', [
+        c + '는 공고문을 읽어 심사기준에 맞춘 초안을 만들고, 표·서식이 유지되는 문서 파일로 즉시 저장하게 한다. 제출본에는 문서 지문과 양자내성 서명 메타데이터가 함께 발급된다.'
+      ], {
+        bullets: [
+          '입력: 공고문 + 기업 정보 + 아이디어 1문장',
+          '출력: 정책자금(PSST)·기업보고서·IR·제안서 등 7종 템플릿',
+          '저장: .doc · PDF · .md · 텍스트 · 진본 증명 JSON',
+          '증명: SHA3-256 해시 + ML-DSA-65 서명'
+        ]
+      }),
+      S('03', 'Market', [
+        '국내 문서 AI 시장은 2025년 5억 6,900만 달러에서 2030년 11억 2,700만 달러로 성장이 전망된다(CAGR 14.6%). 진입 지점은 문서를 "읽는" OCR이 아니라 "쓰는" 상류 공정이다.'
+      ], { table: T(['구분', '정의', '규모 (추정)', '근거'], MARKET_ROWS) }),
+      S('04', 'Business Model', [
+        '구독이 기본 매출, Credit 사용량이 증분 매출이다. 단가는 많이 살수록 낮아진다.'
+      ], { table: priceTable() }),
+      S('05', 'Traction & Roadmap', [
+        '현재 유료 고객은 0명이며 매출은 0원이다(정직 표기). 대신 제품은 문서 7종 템플릿과 저장 5종, 진본 증명 파이프라인까지 동작하는 상태다.'
+      ], {
+        table: T(['시점', '목표', '지표'], [
+          ['90일', '유료 10명 · MRR 49만원', '결제 데이터'],
+          ['12개월', '유료 60명 · ARR 4,171만원', '구독 MRR'],
+          ['24개월', '유료 200명 · ARR 3억원', '구독 + 건별']
+        ])
+      }),
+      S('06', 'Competition', [
+        '기존 도구는 문서 생성 또는 컨설팅 중 한쪽만 제공한다. 셋을 동시에 제공하는 곳은 확인되지 않았다.'
+      ], {
+        table: T(['경쟁 유형', '가격', '강점', '한계'], [
+          ['외주 컨설팅', '편당 30만~200만원', '완성도', '비용·기간, 확장 불가'],
+          ['문서 자동화 SaaS', '월 5만~30만원', '서식 편의', '사업계획서 특화 아님, 진본 증명 없음'],
+          ['범용 생성형 AI', '월 2만원 내외', '범용성', '심사기준·HWP 서식 미지원'],
+          [c, '월 9,900원~', '심사기준 + HWP + 진본 증명', '초기 브랜드 인지도']
+        ])
+      }),
+      S('07', 'Go-to-Market', [
+        '초기 물량은 기관 제휴로 확보하고, 이후 검색·콘텐츠로 유입을 만든다.'
+      ], {
+        bullets: [
+          '창업지원기관 3곳 파일럿 → 연간 계약',
+          '컨설팅사 B2B2C — 외주 편수를 줄이는 도구로 제공',
+          '공고 시즌 캠페인 — 무료 진단으로 리드 확보',
+          '검색 콘텐츠 — "정책자금 사업계획서" 롱테일'
+        ]
+      }),
+      S('08', 'Team', [
+        '1인 창업으로 시작해 개발·영업·보안 역할을 채용과 자문으로 채운다.'
+      ], {
+        table: T(['구분', '역할', '역량'], [
+          ['대표', '총괄', '사업개발·영업·투자'],
+          ['기술 총괄 (채용 예정)', '개발', '문서 AI·서식 엔진'],
+          ['보안 자문', '보안', '양자내성 암호 적용'],
+          ['영업 (채용 예정)', '영업', 'B2B SaaS']
+        ])
+      }),
+      S('09', 'Financials', [
+        '1인 운영 기준 월 손익분기 MRR은 약 120만원이다. 문서 1편 원가는 150~400원 수준으로, Pro 플랜 20,000 Credit으로 편당 2,450원의 매출을 확보한다.'
+      ], {
+        table: T(['항목', '2027', '2028', '2029'], [
+          ['유료 계정', '60', '200', '500'],
+          ['ARR', '4,171만원', '3억원', '10억원'],
+          ['영업이익', '손익분기', '흑자 전환', '10% 이상'],
+          ['인원', '3명', '5명', '8명']
+        ])
+      }),
+      S('10', 'Ask', [
+        '요청 라운드는 ' + ctx.scale + '이다. 사용처는 제품 개발 45%, 영업·제휴 35%, 인건비 20%로, 18개월 후 ARR 3억원을 목표로 한다.'
+      ], {
+        bullets: [
+          '18개월 마일스톤 — 유료 200계정, ARR 3억원, 기관 제휴 10곳',
+          '자금 사용 — 서식 엔진·진본 증명 API·영업 인력',
+          '투자자 확인 자료 — 테스트 결과, 원장 검증 로그, 고객 인터뷰'
+        ]
+      })
+    ],
+    checklist: {
+      title: '투자자 질문 대비 체크리스트',
+      items: [
+        '왜 지금인가 — 정책자금 신청 건수와 AI 문서 품질 향상 근거',
+        '왜 우리인가 — 진본 증명·서식·심사기준 3중 차별화',
+        '왜 이 가격인가 — 경쟁사 요금표와 원가 구조',
+        '왜 이 팀인가 — 확정 인력의 이력과 실행 기록',
+        '왜 이 규모인가 — 18개월 마일스톤과 자금 사용 계획'
+      ]
+    },
+    checks: [
+      '첫 10초에 "무엇을 하는 회사인지" 한 문장으로 전달되는가',
+      '시장 규모에 출처·연도가 붙어 있는가',
+      '트랙션을 과장하지 않고 현재 상태를 정직하게 표기했는가',
+      '요청 금액과 사용처의 합이 일치하는가'
+    ]
+  };
+}
+
+/* ---------- 5. 영업 제안서 ---------- */
+function tplSalesProposal(ctx){
+  const c = ctx.c, ind = ctx.ind, idea = ctx.ideaShort;
+  return {
+    title: c + ' — ' + ind + ' 고객사 제안서',
+    subtitle: 'AI 문서 공장 도입 제안 (B2B)',
+    infoTable: T(['항목', '내용'], [
+      ['제안 대상', ind + ' 기업·기관'],
+      ['제안 내용', idea],
+      ['제안 규모', ctx.scale],
+      ['제안 유효기간', '제안일로부터 30일'],
+      ['작성일', todayStr()]
+    ], '실 도입 시 계약 조건·SLA는 별도 합의한다.'),
+    summary: [
+      '문서 1건 작성에 2~4주와 30만~200만원이 드는 업무를 30분·월 9,900원부터로 바꾼다.',
+      '제출·감사 대응에 필요한 진본 증명(SHA3-256 + ML-DSA-65)이 산출물에 함께 붙는다.',
+      '4주 안에 도입해 첫 문서 세트를 만들고, 5계정·감사로그가 필요한 조직은 Enterprise로 확장한다.'
+    ],
+    blocks: [
+      S('01', '고객 과제', [
+        ind + ' 조직은 반복 문서 작성에 인력과 시간을 쓰고 있다. 공고·양식이 바뀔 때마다 담당자가 다시 쓰고, 외주를 주면 비용과 일정이 늘어난다.',
+        idea + '는 이 반복을 줄이는 제안이다.'
+      ]),
+      S('02', '제안 가치', [
+        '도입 전후를 같은 지표로 비교한다.'
+      ], {
+        table: T(['항목', '도입 전', '도입 후'], [
+          ['문서 1건 작성', '2~4주', '30분 (검토 포함 1일)'],
+          ['비용', '편당 30만~200만원', '월 9,900원~ / 건별 400 Credit'],
+          ['서식 작업', '한글에서 표·서식 수작업', '표·서식 유지 상태로 즉시 저장'],
+          ['진본 확인', '없음', 'SHA3-256 + ML-DSA-65 메타데이터'],
+          ['감사 대응', '파일 버전 혼선', '문서번호·해시로 이력 관리']
+        ])
+      }),
+      S('03', '적용 범위', [
+        '사업계획서·제안서·보고서·IR 자료를 모두 같은 엔진으로 만든다. 문서 종류는 7종 템플릿에서 선택한다.'
+      ], {
+        bullets: [
+          '정부정책자금 사업계획서 (PSST 구조)',
+          '기업보고서 (이사회·투자자)',
+          '정부지원사업 사업계획서 · 정부지원서',
+          'IR 피치덱 · 영업 제안서 · 일반 사업계획서'
+        ]
+      }),
+      S('04', '도입 일정', [
+        '4주 일정으로 첫 문서 세트를 완성한다.'
+      ], {
+        table: T(['주차', '내용', '산출물'], [
+          ['1주', '계정 발급, 사내 서식 등록', '계정·서식 세트'],
+          ['2주', '첫 문서 세트 생성 (2건)', '초안 2건'],
+          ['3주', '검수 규칙 확정, 담당자 교육', '검수 체크리스트'],
+          ['4주', '정식 운영 전환, 진본 증명 적용', '운영 계정·증명 파일']
+        ])
+      }),
+      S('05', '가격', [
+        '규모에 따라 세 가지로 제안한다.'
+      ], {
+        table: T(['플랜', '월 요금', '포함', '적합한 조직'], [
+          ['Starter', '9,900원', '3,000 Credit · 문서 초안·저장', '1인·초기 창업'],
+          ['Pro', '49,000원', '20,000 Credit · 공고문 분석·채점', '신청 담당자 1~2명'],
+          ['Enterprise', '290,000원', '150,000 Credit · 5계정·감사로그·진본 증명', '중소·중견기업'],
+          ['Quantum API', '990,000원', '600,000 Credit · 서명·검증 API', '자체 서비스 탑재']
+        ], '부가세 별도. 첫 달 환불 보장(7일). 연간 계약 시 2개월 할인 협의 가능.')
+      }),
+      S('06', '보안·신뢰', [
+        '문서에는 기업의 민감한 정보가 담긴다. 처리 원칙을 먼저 밝힌다.'
+      ], {
+        bullets: [
+          '입력 정보는 원칙적으로 서버에 저장하지 않고, 저장 시 암호화·30일 후 파기',
+          '산출물에 AI 생성 고지 표시 (AI기본법)',
+          '문서 지문·서명으로 위·변조 확인 가능',
+          '합격·성과를 보장하지 않으며, 제출 전 사실관계 검토는 고객 책임'
+        ]
+      }),
+      S('07', '다음 단계', [
+        '30분 데모 또는 무료 체험 코드 10개 발급을 제안한다. 첫 문서 1건을 함께 만들어 보는 것이 가장 빠른 검증이다.'
+      ])
+    ],
+    checklist: {
+      title: '제안 전 확인',
+      items: [
+        '고객의 현재 문서 작성 방식과 소요 시간을 확인했는가',
+        '의사결정권자와 실무 담당자를 구분해 전달했는가',
+        '보안·개인정보 관련 사내 규정을 확인했는가',
+        '가격 조건과 유효기간을 명시했는가',
+        '다음 단계 일정을 날짜로 제안했는가'
+      ]
+    },
+    checks: [
+      '첫 장에 고객의 이익이 숫자로 보이는가',
+      '도입 전후 비교가 고객 언어로 쓰였는가',
+      '보장할 수 없는 성과를 약속하지 않았는가'
+    ]
+  };
+}
+
+/* ---------- 6. 정부지원서 (신청 양식) ---------- */
+function tplGovForm(ctx){
+  const c = ctx.c, ind = ctx.ind, idea = ctx.ideaShort;
+  const support = ctx.amount;
+  return {
+    title: c + ' 정부지원사업 신청서',
+    subtitle: idea + ' — 신청 양식 기준 작성',
+    infoTable: T(['항목', '내용'], [
+      ['신청 사업명', idea],
+      ['신청 기업', c + ' (' + ind + ')'],
+      ['신청 금액', wonKorean(support)],
+      ['사업 기간', '2027.01 ~ 2027.12'],
+      ['작성일', todayStr()]
+    ]),
+    summary: [
+      c + '는 ' + ind + ' 분야에서 ' + idea + '를 수행한다.',
+      '신청 금액 ' + wonKorean(support) + '으로 개발·판로·보안을 동시에 추진한다.',
+      '문서 작성 시간 90% 단축, 심사기준 충족률 85% 이상을 목표로 한다.'
+    ],
+    blocks: [
+      S('01', '사업 개요', [
+        '기업명: ' + c + ' / 업종: ' + ind + ' / 대표 사업: ' + idea + '.',
+        '반복 문서 작성 업무를 AI로 자동화하고, 산출물에 양자내성 진본 증명을 붙이는 서비스를 운영한다.'
+      ], {
+        table: T(['항목', '내용'], [
+          ['기업명', c], ['업종', ind], ['주요 제품', 'AI 문서 생성·서식 출력·진본 증명'],
+          ['신청 금액', wonKorean(support)], ['사업 기간', '2027.01 ~ 2027.12']
+        ])
+      }),
+      S('02', '추진 배경', [
+        '지원사업 신청에 필요한 서류의 상당 부분은 표준화가 가능하다. 사업 개요·시장 규모·자금 집행·성과지표는 공고가 달라도 요구되는 구조가 비슷하다. 그런데도 기업은 매번 처음부터 문서를 만든다.',
+        '문서 작성 병목이 신청 자체를 막고 있다. 담당자가 한 명인 기업일수록 서류 준비에 시간을 빼앗기고, 결국 포기한다. ' + c + '는 이 병목을 제거해 신청 가능한 기업의 수를 늘린다.',
+        '더하여 제출 이후 문서의 진본 여부를 확인할 방법이 없다는 점도 문제다. 사업 수행 중 제출본과 다른 내용이 유통되어도 확인할 수 없어, 사후 정산 단계에서 분쟁이 생긴다.'
+      ]),
+      S('03', '목표 및 성과지표', [
+        '정량 목표를 네 개로 제한해 관리한다.'
+      ], {
+        table: T(['목표', '지표', '측정 방법'], [
+          ['문서 작성 시간 90% 단축', '건당 2~4주 → 30분', '사용 로그'],
+          ['심사기준 충족률 85% 이상', '항목별 충족 비율', '내부 채점표'],
+          ['유료 전환율 12% 이상', '체험 → 결제', '결제 데이터'],
+          ['유료 60계정', '연말 기준', '구독 데이터']
+        ])
+      }),
+      S('04', '추진 내용', [
+        '공고문 분석 → 초안 생성 → 심사기준 채점 → 서식 출력 → 진본 증명 발급의 5단계로 구성된다. 각 단계는 독립적으로 실행되므로, 이미 작성한 문서 일부만 다시 만드는 것도 가능하다.',
+        '결과물은 별도 변환 없이 제출 가능한 형식으로 나온다. 신청 양식이 지정되어 있는 경우 그 항목 순서에 본문 순서를 맞춘다.'
+      ], {
+        bullets: [
+          '1단계: 공고문에서 평가항목·배점·필수요건 추출',
+          '2단계: PSST 구조로 섹션·표 생성',
+          '3단계: 심사자 관점 채점과 보완 문장 제시',
+          '4단계: 한글/워드·PDF·마크다운 즉시 저장',
+          '5단계: SHA3-256 해시 + ML-DSA-65 서명 메타데이터 발급'
+        ]
+      }),
+      S('05', '예산 집행 계획', [
+        '신청 금액 ' + wonKorean(support) + '의 집행 계획이다.'
+      ], {
+        table: T(['항목', '금액', '비중'], [
+          ['개발·데이터', wonKorean(support * 0.4), '40%'],
+          ['인건비', wonKorean(support * 0.35), '35%'],
+          ['마케팅·판로', wonKorean(support * 0.15), '15%'],
+          ['보안·인증', wonKorean(support * 0.1), '10%'],
+          ['합계', wonKorean(support), '100%']
+        ])
+      }),
+      S('06', '기대 효과', [], {
+        bullets: [
+          '중소기업 문서 외주비 절감 — 편당 30만~200만원에서 월 9,900원으로',
+          '제출 문서의 위·변조 방지 — 해시·서명으로 사후 확인 가능',
+          '창업지원기관 교육·컨설팅 자료로 재사용',
+          '신규 고용 3명 (개발 2명, 영업 1명)',
+          '문서 작성에 쓰던 시간을 사업 수행과 매출 창출로 전환'
+        ]
+      })
+    ],
+    checklist: {
+      title: '보완 서류 체크리스트',
+      items: [
+        '사업자등록증 사본',
+        '재무제표 (최근 3개년)',
+        '기술성 설명자료 (제품 소개 2장)',
+        '개인정보 처리방침',
+        '견적서 (외주·장비)',
+        '서약서·확인서 (공고 지정 양식)'
+      ]
+    },
+    checks: [
+      '신청 양식의 항목 순서와 본문 순서가 일치하는가',
+      '정량 목표에 측정 방법이 붙어 있는가',
+      '예산 합계가 신청 금액과 같은가'
+    ]
+  };
+}
+
+/* ---------- 7. 사업계획서 (일반) ---------- */
+function tplBizPlan(ctx){
+  const c = ctx.c, ind = ctx.ind, idea = ctx.ideaShort;
+  return {
+    title: c + ' 사업계획서',
+    subtitle: ind + ' · ' + idea,
+    infoTable: T(['항목', '내용'], [
+      ['기업', c + ' (' + ind + ')'],
+      ['사업', idea],
+      ['계획 기간', '2027.01 ~ 2027.12'],
+      ['작성일', todayStr()]
+    ]),
+    summary: [
+      c + '는 ' + ind + ' 분야에서 ' + idea + '를 수행한다.',
+      '반복 문서 업무를 자동화해 시간과 비용을 줄이고, 구독과 사용량 과금으로 매출을 만든다.',
+      '1차년 목표는 유료 60계정, ARR 4,171만원이다.'
+    ],
+    blocks: [
+      S('01', '사업 개요', [
+        c + '는 ' + ind + ' 분야에서 "' + idea + '"를 구현하는 회사다. 문서 생성·서식 출력·진본 증명을 하나의 흐름으로 제공한다.'
+      ], {
+        table: T(['항목', '내용'], [
+          ['회사명', c], ['업종', ind], ['핵심 제품', 'AI 문서 공장'],
+          ['수익 모델', '월 구독 + 사용량 과금'], ['목표 고객', '정부지원사업 신청 기업·기관']
+        ])
+      }),
+      S('02', '문제와 기회', [
+        '문서 작성은 여전히 사람이 한다. 공고마다 형식이 달라 재작업이 반복되고, 외주비와 기간이 부담이다.',
+        '시장은 문서를 "읽는" 단계에 집중되어 있고, "쓰는" 상류 공정에는 뚜렷한 1위가 없다.'
+      ]),
+      S('03', '제품과 서비스', [], {
+        bullets: [
+          '문서 초안 생성 (7종 템플릿)',
+          '심사기준 채점과 보완 문장',
+          '서식 유지 즉시 저장 (.doc · PDF · .md)',
+          '양자내성 진본 증명 (SHA3-256 + ML-DSA-65)',
+          '문서 버전·이력 관리'
+        ]
+      }),
+      S('04', '수익 구조', [
+        '구독 4단계와 건별 과금을 함께 운영한다.'
+      ], { table: priceTable() }),
+      S('05', '실행 계획', [
+        '90일 단위로 목표를 끊어 실행한다.'
+      ], {
+        table: T(['기간', '목표', '지표'], [
+          ['1~30일', '랜딩 오픈, 무료 체험 10건', '체험 건수'],
+          ['31~60일', '유료 3명, 기관 제휴 2곳', '결제·제휴'],
+          ['61~90일', '유료 10명, MRR 49만원', 'MRR']
+        ])
+      }),
+      S('06', '재무 계획', [
+        '1인 운영 기준 월 손익분기 MRR은 약 120만원이다. 문서 1편 원가는 150~400원이다.'
+      ], {
+        table: T(['항목', '2027', '2028'], [
+          ['유료 계정', '60', '200'],
+          ['ARR', '4,171만원', '3억원'],
+          ['인원', '3명', '5명']
+        ])
+      }),
+      S('07', '위험과 대응', [], {
+        table: T(['위험', '대응'], [
+          ['AI 오생성', '사실 검토 단계·출처 표시'],
+          ['공고 형식 변경', '파서 버전 관리·템플릿 갱신'],
+          ['경쟁 심화', '서식·심사기준·진본 증명 차별화'],
+          ['법률 리스크', '코인 미발행, Credit만 판매, 고지 의무 준수']
+        ])
+      })
+    ],
+    checklist: {
+      title: '작성 후 확인',
+      items: [
+        '요약 3문장만 읽어도 사업이 이해되는가',
+        '수익 구조와 가격이 숫자로 제시되었는가',
+        '실행 계획에 기한과 지표가 있는가',
+        '위험과 대응이 함께 적혀 있는가',
+        '저장 형식(.doc · PDF · .md)에서 표·서식이 깨지지 않았는가'
+      ]
+    },
+    checks: [
+      '사업 정의가 한 문장으로 정리되는가',
+      '목표 시장이 구체적인 고객군으로 표현되었는가',
+      '재무 가정의 근거가 표시되었는가'
+    ]
+  };
+}
+
+const TPL = {
+  '정부정책자금 사업계획서': tplPolicyFund,
+  '기업보고서': tplCompanyReport,
+  '정부지원사업 사업계획서': tplGovProgram,
+  'IR 피치덱': tplIRDeck,
+  '영업 제안서': tplSalesProposal,
+  '정부지원서': tplGovForm,
+  '사업계획서': tplBizPlan
+};
+const PURPOSE_LIST = Object.keys(TPL);
+
+/* ---------- 문서 빌드 ---------- */
+function buildDocument(purpose, company, industry, idea, scale){
+  const ctx = {
+    c: String(company || '').trim() || '우리 회사',
+    ind: String(industry || '').trim() || 'AI · 소프트웨어',
+    idea: String(idea || '').trim() || '반복 문서 업무를 AI로 자동화한다',
+    scale: scale || '1억원 이하',
+    amount: SCALE_AMOUNT[scale] || 100000000
+  };
+  ctx.ideaShort = ctx.idea.replace(/[.。\s]+$/, '');
+  const build = TPL[purpose] || TPL['사업계획서'];
+  const doc = build(ctx);
+  doc.purpose = purpose;
+  doc.company = ctx.c;
+  doc.industry = ctx.ind;
+  doc.idea = ctx.idea;
+  doc.scale = ctx.scale;
+  doc.docNo = doc.docNo || newDocNo();
+  doc.createdAt = new Date().toISOString();
+  doc.dateText = doc.dateText || todayStr();
+  doc.version = 'v2.0';
+  doc.summary = doc.summary || [];
+  doc.blocks = doc.blocks || [];
+  doc.checks = doc.checks || [];
+  doc.checklist = doc.checklist || { title: '확인 체크리스트', items: [] };
+  doc.disclosure = '이 문서 초안은 생성형 AI(PHOENIX AI GROUP 문서 공장)가 작성했습니다 (AI기본법 제31조 고지). 제출 전 사실관계·수치·법령을 반드시 검토하세요. 선정·합격·성과를 보장하지 않습니다.';
+  doc.paid = false;
+  doc.attest = null;
+  return doc;
+}
+
+/* ---------- 화면 렌더 ---------- */
+function countTables(doc){
+  let n = doc.infoTable ? 1 : 0;
+  doc.blocks.forEach(b => { if (b.table) n++; });
+  return n;
+}
+function tableHTML(t){
+  if (!t) return '';
+  return '<table class="dt"><thead><tr>' + t.head.map(h => '<th>' + esc(h) + '</th>').join('') + '</tr></thead><tbody>'
+    + t.rows.map(r => '<tr>' + r.map(cell => '<td>' + esc(cell) + '</td>').join('') + '</tr>').join('')
+    + '</tbody></table>' + (t.caption ? '<p class="dcap">' + esc(t.caption) + '</p>' : '');
+}
+function renderDocHTML(doc){
+  const parts = [];
+  parts.push('<div class="doc">');
+  parts.push('<div class="doc-kicker">' + esc(doc.purpose) + ' · ' + esc(doc.version) + '</div>');
+  parts.push('<h4 class="doc-title">' + esc(doc.title) + '</h4>');
+  if (doc.subtitle) parts.push('<p class="doc-sub">' + esc(doc.subtitle) + '</p>');
+  parts.push('<div class="doc-meta">' + esc(doc.company) + ' · ' + esc(doc.industry) + ' · 문서번호 ' + esc(doc.docNo) + ' · ' + esc(doc.dateText) + '</div>');
+  if (doc.infoTable) parts.push(tableHTML(doc.infoTable));
+  if (doc.summary.length) {
+    parts.push('<div class="doc-sum"><b>핵심 요약</b><ol>' + doc.summary.map(s => '<li>' + esc(s) + '</li>').join('') + '</ol></div>');
+  }
+  doc.blocks.forEach(b => {
+    parts.push('<div class="dsec">');
+    parts.push('<div class="dsec-h">' + (b.no ? '<span>' + esc(b.no) + '</span>' : '') + esc(b.title) + '</div>');
+    (b.paras || []).forEach(p => parts.push('<p>' + esc(p) + '</p>'));
+    if ((b.bullets || []).length) parts.push('<ul>' + b.bullets.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>');
+    if (b.table) parts.push(tableHTML(b.table));
+    if (b.note) parts.push('<p class="dnote">' + esc(b.note) + '</p>');
+    parts.push('</div>');
+  });
+  if (doc.checklist) {
+    parts.push('<div class="dsec"><div class="dsec-h"><span>☑</span>' + esc(doc.checklist.title) + '</div>'
+      + '<ul class="dcheck">' + doc.checklist.items.map(x => '<li>☐ ' + esc(x) + '</li>').join('') + '</ul></div>');
+  }
+  parts.push('<p class="dnote" style="margin-top:14px">' + esc(doc.disclosure) + '</p>');
+  parts.push(doc.paid ? '' : '<p class="dnote free">무료 체험본 — PHOENIX AI GROUP 문서 공장. 정식 발급 시 이 문구가 제거됩니다.</p>');
+  parts.push('</div>');
+  return parts.join('\n');
+}
+
+/* ---------- 저장 형식 ---------- */
+function docFileBase(doc){
+  const safe = s => String(s).replace(/[\\/:*?"<>|]+/g, '_').replace(/\s+/g, '').slice(0, 28);
+  return doc.docNo + '_' + safe(doc.company) + '_' + safe(doc.purpose);
+}
+function docToPlain(doc){
+  const L = [];
+  L.push(doc.title);
+  L.push(doc.subtitle || '');
+  L.push(doc.purpose + ' | ' + doc.company + ' | ' + doc.industry);
+  L.push('문서번호 ' + doc.docNo + ' | 작성일 ' + doc.dateText + ' | ' + doc.version);
+  L.push('');
+  if (doc.infoTable) {
+    doc.infoTable.rows.forEach(r => L.push('· ' + r[0] + ': ' + r.slice(1).join(' / ')));
+    L.push('');
+  }
+  if (doc.summary.length) {
+    L.push('[핵심 요약]');
+    doc.summary.forEach((s, i) => L.push(' ' + (i + 1) + ') ' + s));
+    L.push('');
+  }
+  doc.blocks.forEach(b => {
+    L.push((b.no ? b.no + '. ' : '') + b.title);
+    (b.paras || []).forEach(p => L.push('  ' + p));
+    (b.bullets || []).forEach(x => L.push('  - ' + x));
+    if (b.table) {
+      b.table.rows.forEach(r => L.push('  | ' + r.join(' | ') + ' |'));
+      if (b.table.caption) L.push('  * ' + b.table.caption);
+    }
+    if (b.note) L.push('  ※ ' + b.note);
+    L.push('');
+  });
+  if (doc.checklist) {
+    L.push(doc.checklist.title);
+    doc.checklist.items.forEach(x => L.push('  [ ] ' + x));
+    L.push('');
+  }
+  L.push(doc.disclosure);
+  if (!doc.paid) L.push('무료 체험본 — PHOENIX AI GROUP 문서 공장');
+  return L.join('\n');
+}
+function docToMarkdown(doc){
+  const L = [];
+  const cell = s => String(s == null ? '' : s).replace(/\|/g, '\\|');
+  const tbl = t => {
+    L.push('| ' + t.head.map(cell).join(' | ') + ' |');
+    L.push('|' + t.head.map(() => ' --- ').join('|') + '|');
+    t.rows.forEach(r => L.push('| ' + r.map(cell).join(' | ') + ' |'));
+    L.push('');
+    if (t.caption) { L.push('*' + t.caption + '*'); L.push(''); }
+  };
+  L.push('# ' + doc.title);
+  L.push('');
+  if (doc.subtitle) { L.push('**' + doc.subtitle + '**'); L.push(''); }
+  L.push('> ' + doc.purpose + ' · ' + doc.company + ' · ' + doc.industry);
+  L.push('> 문서번호 ' + doc.docNo + ' · 작성일 ' + doc.dateText + ' · ' + doc.version);
+  L.push('');
+  if (doc.infoTable) tbl(doc.infoTable);
+  if (doc.summary.length) {
+    L.push('## 핵심 요약');
+    doc.summary.forEach((s, i) => L.push((i + 1) + '. ' + s));
+    L.push('');
+  }
+  doc.blocks.forEach(b => {
+    L.push('## ' + (b.no ? b.no + '. ' : '') + b.title);
+    L.push('');
+    (b.paras || []).forEach(p => { L.push(p); L.push(''); });
+    (b.bullets || []).forEach(x => L.push('- ' + x));
+    if ((b.bullets || []).length) L.push('');
+    if (b.table) tbl(b.table);
+    if (b.note) { L.push('> ' + b.note); L.push(''); }
+  });
+  if (doc.checklist) {
+    L.push('## ' + doc.checklist.title);
+    L.push('');
+    doc.checklist.items.forEach(x => L.push('- [ ] ' + x));
+    L.push('');
+  }
+  L.push('---');
+  L.push('');
+  L.push('*' + doc.disclosure + '*');
+  L.push('');
+  L.push(doc.paid ? 'PHOENIX AI GROUP 문서 공장 ' + doc.version + ' · ' + doc.docNo
+    : '무료 체험본 — PHOENIX AI GROUP 문서 공장 ' + doc.version + ' · ' + doc.docNo);
+  return L.join('\n');
+}
+
+const WORD_CSS = [
+  '@page{size:A4;margin:20mm 18mm}',
+  'html,body{margin:0;padding:0}',
+  'body{font-family:"맑은 고딕","Malgun Gothic","Apple SD Gothic Neo","NanumGothic",sans-serif;font-size:10.5pt;line-height:1.65;color:#111;background:#fff}',
+  '.dtop{margin:0 0 10pt}',
+  '.doc-kicker{font-size:8.5pt;letter-spacing:1.4pt;color:#a34f1c;text-transform:uppercase;margin:0 0 4pt;font-weight:700}',
+  'h1.doc-title{font-size:19pt;line-height:1.32;margin:0 0 5pt;letter-spacing:-0.4pt}',
+  '.doc-sub{font-size:10.5pt;color:#444;margin:0 0 6pt}',
+  '.doc-meta{font-size:8.5pt;color:#666;border-top:1px solid #bbb;border-bottom:1px solid #bbb;padding:4pt 0;margin:0 0 10pt}',
+  'table.dt{width:100%;border-collapse:collapse;margin:4pt 0 9pt;font-size:9pt;table-layout:fixed}',
+  'table.dt th,table.dt td{border:1px solid #8c8c8c;padding:4pt 5pt;vertical-align:top;text-align:left;word-break:keep-all}',
+  'table.dt th{background:#f0f0f0;font-weight:700}',
+  'h2.dsec-h{font-size:12pt;margin:14pt 0 5pt;padding:0 0 3pt;border-bottom:1.4pt solid #333;page-break-after:avoid}',
+  'h2.dsec-h span{color:#a34f1c;margin-right:6pt}',
+  'p{margin:0 0 6pt;text-align:justify}',
+  'ul{margin:0 0 8pt;padding-left:14pt}',
+  'li{margin:0 0 2pt}',
+  '.doc-sum{border:1px solid #bbb;background:#fafafa;padding:7pt 9pt;margin:6pt 0 10pt;page-break-inside:avoid}',
+  '.doc-sum b{font-size:10pt}',
+  '.doc-sum ol{margin:4pt 0 0;padding-left:15pt;font-size:9.5pt}',
+  '.dnote{font-size:8.5pt;color:#555;background:#f7f7f7;border-left:2.5pt solid #a34f1c;padding:5pt 7pt;margin:6pt 0}',
+  '.dnote.free{background:#fff8ee;border-left-color:#c99a4a}',
+  '.dcheck{list-style:none;padding-left:0}',
+  '.dcheck li{margin:0 0 3pt;font-size:9.5pt}',
+  '.dcap{font-size:8pt;color:#666;margin:-5pt 0 9pt}',
+  '.doc-foot{margin-top:12pt;padding-top:5pt;border-top:1px solid #bbb;font-size:8pt;color:#777}'
+].join('\n');
+
+function docWordBody(doc){
+  const o = [];
+  o.push('<div class="dtop">');
+  o.push('<div class="doc-kicker">' + esc(doc.purpose) + ' · ' + esc(doc.version) + '</div>');
+  o.push('<h1 class="doc-title">' + esc(doc.title) + '</h1>');
+  if (doc.subtitle) o.push('<p class="doc-sub">' + esc(doc.subtitle) + '</p>');
+  o.push('<div class="doc-meta">' + esc(doc.company) + ' · ' + esc(doc.industry) + ' · 문서번호 ' + esc(doc.docNo) + ' · 작성일 ' + esc(doc.dateText) + ' · ' + esc(doc.version) + '</div>');
+  o.push('</div>');
+  if (doc.infoTable) o.push(tableHTML(doc.infoTable));
+  if (doc.summary.length) {
+    o.push('<div class="doc-sum"><b>핵심 요약</b><ol>' + doc.summary.map(s => '<li>' + esc(s) + '</li>').join('') + '</ol></div>');
+  }
+  doc.blocks.forEach(b => {
+    o.push('<h2 class="dsec-h">' + (b.no ? '<span>' + esc(b.no) + '</span>' : '') + esc(b.title) + '</h2>');
+    (b.paras || []).forEach(p => o.push('<p>' + esc(p) + '</p>'));
+    if ((b.bullets || []).length) o.push('<ul>' + b.bullets.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>');
+    if (b.table) o.push(tableHTML(b.table));
+    if (b.note) o.push('<div class="dnote">' + esc(b.note) + '</div>');
+  });
+  if (doc.checklist) {
+    o.push('<h2 class="dsec-h"><span>☑</span>' + esc(doc.checklist.title) + '</h2>');
+    o.push('<ul class="dcheck">' + doc.checklist.items.map(x => '<li>☐ ' + esc(x) + '</li>').join('') + '</ul>');
+  }
+  o.push('<div class="dnote">' + esc(doc.disclosure) + '</div>');
+  if (!doc.paid) o.push('<div class="dnote free">무료 체험본 — PHOENIX AI GROUP 문서 공장. 정식 발급 시 이 문구가 제거됩니다.</div>');
+  o.push('<div class="doc-foot">PHOENIX AI GROUP · 문서 공장 ' + esc(doc.version) + ' · ' + esc(doc.docNo) + ' · SHA3-256 지문 및 진본 증명은 ASTRA 진본 증명서(.json)에서 확인</div>');
+  return o.join('\n');
+}
+
+function docToWord(doc, asFragment){
+  const body = docWordBody(doc);
+  if (asFragment) return '<style>@media print{' + WORD_CSS + '}</style>\n' + body;
+  return '<!DOCTYPE html>\n<html lang="ko" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word">\n'
+    + '<head>\n<meta charset="utf-8">\n<meta name="ProgId" content="Word.Document">\n'
+    + '<meta http-equiv="Content-Type" content="text/html; charset=utf-8">\n'
+    + '<title>' + esc(doc.title) + '</title>\n'
+    + '<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]-->\n'
+    + '<style>\n' + WORD_CSS + '\n</style>\n</head>\n<body>\n' + body + '\n</body>\n</html>';
+}
+
+/* ---------- 문서 지문 · 진본 증명 ---------- */
+function docHash(doc){ return hex(sha3(enc(docToMarkdown(doc)))); }
+
+function attestDocument(doc){
+  const md = docToMarkdown(doc);
+  const hash = hex(sha3(enc(md)));
+  const w = wallets.find(x => x.address === activeAddr);
+  const from = (w && w.address) || TREASURY;
+  const tx = {
+    type: 'document.attest', from: from, to: null, amount: 0,
+    doc_no: doc.docNo, doc_hash: hash, purpose: doc.purpose,
+    nonce: (w ? w.nonce + 1 : 1),
+    memo: (doc.purpose + ' · ' + doc.docNo + ' 진본 등록 (SHA3-256)').slice(0, 60),
+    created_at: TS()
+  };
+  tx.txid = txidOf(tx);
+  const block = appendBlock([tx]);
+  doc.attest = {
+    block_index: block.index,
+    block_hash: block.hash,
+    block_timestamp: block.timestamp,
+    merkle_root: block.merkle_root,
+    prev_hash: block.prev_hash,
+    txid: tx.txid,
+    doc_hash: hash,
+    nonce: tx.nonce,
+    registered_at: new Date().toISOString()
+  };
+  return doc.attest;
+}
+
+function buildCertificate(doc){
+  const md = docToMarkdown(doc);
+  const hash = hex(sha3(enc(md)));
+  const a = doc.attest;
+  return {
+    schema: 'astra.document-attest/v2',
+    issuer: 'PHOENIX AI GROUP (prototype testnet)',
+    issued_at: new Date().toISOString(),
+    document: {
+      doc_no: doc.docNo,
+      title: doc.title,
+      purpose: doc.purpose,
+      company: doc.company,
+      industry: doc.industry,
+      version: doc.version,
+      created_at: doc.createdAt,
+      scale: doc.scale,
+      sections: doc.blocks.length,
+      tables: countTables(doc),
+      characters: docToPlain(doc).length
+    },
+    integrity: {
+      hash_alg: 'SHA3-256',
+      canonical_form: 'text/markdown; charset=utf-8',
+      canonical_file: docFileBase(doc) + '.md',
+      doc_hash: hash,
+      bytes: enc(md).length
+    },
+    attestation: {
+      scheme: 'ML-DSA-65',
+      standard: 'NIST FIPS 204',
+      public_key_bytes: 1952,
+      signature_bytes: 3309,
+      signature_attached: false,
+      status: a ? 'metadata-recorded-on-testnet' : 'pending',
+      note: '테스트넷 데모입니다. 실제 ML-DSA-65 키 생성·서명·검증은 PQClean 기반 Python 노드가 수행하며, 웹 저장본에는 서명 메타데이터(알고리즘·길이)만 포함됩니다.'
+    },
+    astra: a ? {
+      network: chain.network,
+      block_index: a.block_index,
+      block_hash: a.block_hash,
+      block_timestamp: a.block_timestamp,
+      prev_hash: a.prev_hash,
+      merkle_root: a.merkle_root,
+      txid: a.txid,
+      tx_type: 'document.attest',
+      registered_at: a.registered_at
+    } : null,
+    verification: [
+      '1. ' + docFileBase(doc) + '.md 파일을 UTF-8 바이트로 읽어 SHA3-256을 계산합니다.',
+      '2. 결과 값이 integrity.doc_hash와 같으면 문서 본문이 변조되지 않았습니다.',
+      '3. astra.block_hash를 https://ai.phoenix-uos.com/ 의 원장 목록에서 대조합니다.',
+      '4. 문서와 이 증명서를 함께 보관하면 시점 증명(존재 증명)이 됩니다.'
+    ],
+    disclaimer: '이 증명서는 프로토타입 테스트넷 산출물이며, 법적 효력이 있는 공인전자서명이 아닙니다. 문서 내용의 사실관계·법적 타당성은 보증하지 않습니다.'
+  };
+}
+
+/* ---------- 파일 저장 · 복사 · 인쇄 ---------- */
+function saveFile(name, mime, text){
+  try {
+    const blob = new Blob([text], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => {
+      try { document.body.removeChild(a); URL.revokeObjectURL(url); } catch (e) {}
+    }, 4000);
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+function copyText(s){
+  try {
+    if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(s);
+      return true;
+    }
+  } catch (e) {}
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = s;
+    ta.setAttribute('readonly', 'readonly');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  } catch (e) { return false; }
+}
+
+function printDoc(doc){
+  const area = $('print-area');
+  if (area) area.innerHTML = docToWord(doc, true);
+  document.title = doc.title;
+  try { window.print(); } catch (e) { toast('이 브라우저에서는 인쇄를 지원하지 않습니다 — .doc 저장을 사용하세요'); }
+}
+
+/* ---------- 문서 패널 ---------- */
+function renderDraft(){
+  const doc = draft;
+  if (!doc) return;
+  const hash = docHash(doc);
+  const att = doc.attest;
   $('f-out').innerHTML = `
-    <div class="card">
-      <div class="grid g-2-1" style="gap:18px">
+    <div class="card" id="doc-card">
+      <div class="doc-top">
         <div>
-          <p class="eyebrow">DRAFT · ${purpose} · ${ind}</p>
-          <h3 style="font-size:17px;margin-bottom:10px">${c} ${purpose} 초안</h3>
-          <div class="doc">
-            ${sections.map(([n,t,b]) => `<h4><em>${n}</em>${t}</h4><p>${b}</p>`).join('')}
-          </div>
+          <p class="eyebrow">DRAFT · ${esc(doc.purpose)} · ${esc(doc.industry)}</p>
+          <h3 style="font-size:17px;margin-bottom:4px">${esc(doc.title)}</h3>
+          <p class="tiny" style="margin:0">문서번호 ${esc(doc.docNo)} · ${esc(doc.dateText)} · 섹션 ${doc.blocks.length}개 · 표 ${countTables(doc)}개 · AI 생성 초안</p>
         </div>
+        <div class="doctools">
+          <button class="btn small primary" data-export="doc">한글·워드 저장 (.doc)</button>
+          <button class="btn small" data-export="pdf">PDF 저장 · 인쇄</button>
+          <button class="btn small" data-export="md">마크다운 (.md)</button>
+          <button class="btn small" data-export="txt">텍스트 복사</button>
+          <button class="btn small" data-export="attest">ASTRA 진본 증명서 (.json)</button>
+        </div>
+      </div>
+      <div class="grid g-2-1" style="gap:18px;margin-top:14px">
+        <div>${renderDocHTML(doc)}</div>
         <div>
-          <p class="eyebrow">핵심 요약 (3문장)</p>
-          <p style="font-size:13px;color:var(--dim);line-height:1.8;margin:0">
-            ① ${c}는 ${ind} 분야에서 "${idea}"를 구현합니다.<br>
-            ② 반복 문서 작성에 드는 2~4주와 수십만원의 비용을 30분·월 9,900원으로 바꿉니다.<br>
-            ③ 월 구독과 Credit 사용량이 함께 늘어나는 구조로, 고객이 늘수록 매출이 반복 발생합니다.
-          </p>
+          <p class="eyebrow">핵심 요약</p>
+          <ol class="sumlist">${doc.summary.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
           <div class="hr"></div>
-          <p class="eyebrow">심사위원 관점 체크</p>
-          <div class="tiny">${CHECKS.map(x => '· ' + x).join('<br>')}</div>
+          <p class="eyebrow">검토 관점 체크</p>
+          <ul class="tiny" style="margin:0;padding-left:16px;line-height:1.75">${doc.checks.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
           <div class="hr"></div>
-          <div class="price-row"><span class="tiny">HWP 원본 + 진본 서명</span><span class="price" style="font-size:18px">400<small>Credit</small></span></div>
-          <button class="btn primary block" id="f-pay" style="margin-top:10px">ASTRA Credit으로 결제 (400 C)</button>
-          <p class="tiny" style="margin-top:8px">결제하면 원장에 <span class="mono">credit.spend</span> 트랜잭션이 기록되고 HWP 원본·ML-DSA-65 진본 증명 링크가 발급됩니다.</p>
+          <p class="eyebrow">문서 지문 (SHA3-256)</p>
+          <div class="hashbox">${hash}</div>
+          <p class="tiny" style="margin:6px 0 0">내려받은 .md 파일의 SHA3-256입니다. 같은 파일인지 제3자가 계산해 대조할 수 있습니다.</p>
+          <div class="hr"></div>
+          <div class="price-row"><span class="tiny">정식 발급 (워터마크 제거 + 검증 링크)</span><span class="price" style="font-size:18px">400<small>Credit</small></span></div>
+          <button class="btn ${doc.paid ? '' : 'primary'} block" id="f-pay" style="margin-top:10px" ${doc.paid ? 'disabled' : ''}>${doc.paid ? '✓ 정식 발급 완료 · 원장 기록됨' : 'ASTRA Credit으로 정식 발급 (400 C)'}</button>
+          <div id="attest-out">${att ? `
+            <div class="attest-box">
+              <p class="eyebrow" style="color:var(--ok);margin-bottom:6px">✓ 진본 증명 등록됨 · 테스트넷</p>
+              <div class="kv">
+                <div class="k">블록</div><div class="v">#${att.block_index} · ${shortH(att.block_hash)}</div>
+                <div class="k">txid</div><div class="v">${shortH(att.txid)}</div>
+                <div class="k">등록</div><div class="v">${new Date(att.block_timestamp * 1000).toLocaleString('ko-KR')}</div>
+              </div>
+              <div class="field" style="margin-top:10px">
+                <label for="hash-check">진본 확인 — .md 원문 붙여넣기</label>
+                <textarea id="hash-check" placeholder="내려받은 .md 파일 내용을 붙여넣으면 지문을 다시 계산해 대조합니다." style="min-height:56px"></textarea>
+              </div>
+              <button class="btn small block" id="hash-run">지문 대조 실행</button>
+              <div class="tiny" id="hash-result" style="margin-top:8px"></div>
+            </div>` : `
+            <p class="tiny" style="margin-top:10px">진본 증명서를 저장하면 문서 지문이 ASTRA 테스트넷 원장에 <span class="mono">document.attest</span> 트랜잭션으로 등록되고, 블록 번호·해시가 증명서에 포함됩니다.</p>`}
+          </div>
         </div>
       </div>
       <div class="note">이 초안은 생성형 AI가 작성했습니다 (AI기본법 제31조 고지). 제출 전 사실관계·수치 검토가 필요하며, 선정·합격을 보장하지 않습니다.</div>
     </div>`;
-  $('f-hwp').disabled = false;
 
-  $('f-pay').addEventListener('click', () => {
-    const block = spendCredits(400, 'business_plan', `${purpose} · ${c} HWP 원본 1편`);
-    if(!block) return;
-    toast(`결제 완료 · 블록 #${block.index} · HWP 원본 생성 요청 접수`);
-    $('f-out').innerHTML += `
-      <div class="card" style="border-color:color-mix(in srgb,var(--ok) 45%,transparent);margin-top:12px">
-        <p class="eyebrow" style="color:var(--ok)">✓ 결제 완료 · 원장 기록</p>
-        <div class="kv">
-          <div class="k">서비스</div><div class="v">business_plan · ${purpose}</div>
-          <div class="k">차감</div><div class="v">400 Credit (≈ 1,320원)</div>
-          <div class="k">블록</div><div class="v">#${block.index} · ${shortH(block.hash)}</div>
-          <div class="k">진본 서명</div><div class="v">ML-DSA-65 · 3,309 B (python node)</div>
-        </div>
-        <p class="tiny" style="margin-top:10px">정식 오픈 시 이 지점에서 HWP 파일 다운로드와 제3자 검증 링크가 발급됩니다. 지금은 프로토타입 테스트넷이므로 결제·원장 기록까지만 실행됩니다.</p>
-      </div>`;
-    $('f-pay').disabled = true;
+  const pay = $('f-pay');
+  if (pay) pay.addEventListener('click', () => {
+    if (!draft || draft.paid) return;
+    const block = spendCredits(400, 'business_plan', `${draft.purpose} · ${draft.company} 정식 발급`);
+    if (!block) return;
+    draft.paid = true;
+    renderDraft();
+    toast(`정식 발급 완료 · 블록 #${block.index}`);
   });
-  $('f-out').scrollIntoView({ behavior:'smooth', block:'start' });
+
+  const hrun = $('hash-run');
+  if (hrun) hrun.addEventListener('click', () => {
+    const box = $('hash-check');
+    const out = $('hash-result');
+    if (!box || !out) return;
+    const text = box.value || '';
+    if (!text.trim()) { out.innerHTML = '<span style="color:var(--gold)">검증할 문서 원문을 붙여넣으세요.</span>'; return; }
+    const h = hex(sha3(enc(text)));
+    const ok = h === hash;
+    out.innerHTML = ok
+      ? '<span style="color:var(--ok)">✓ 일치 — 붙여넣은 원문이 이 문서와 같습니다.</span><br><span class="mono" style="font-size:10.5px">' + h + '</span>'
+      : '<span style="color:var(--bad)">✗ 불일치 — 원문이 다르거나 편집되었습니다.</span><br><span class="mono" style="font-size:10.5px">' + h + '</span>';
+  });
+}
+
+/* ---------- 생성 버튼 ---------- */
+$('f-build').addEventListener('click', () => {
+  draft = buildDocument(
+    $('f-purpose').value,
+    $('f-company').value,
+    $('f-industry').value,
+    $('f-idea').value,
+    $('f-scale').value
+  );
+  renderDraft();
+  $('f-hwp').disabled = false;
+  $('f-out').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  toast(`${draft.purpose} 초안 생성 · 섹션 ${draft.blocks.length}개 · 표 ${countTables(draft)}개`);
 });
 
-$('f-hwp').addEventListener('click', () => {
-  const block = spendCredits(400, 'business_plan', `${draft ? draft.purpose + ' · ' + draft.company : '문서'} HWP 원본 1편`);
-  if(block) toast(`결제 완료 · 블록 #${block.index}`);
+/* ---------- 저장 버튼 (위임) ---------- */
+$('f-out').addEventListener('click', ev => {
+  const btn = ev.target && ev.target.closest ? ev.target.closest('[data-export]') : null;
+  if (!btn || !draft) return;
+  const kind = btn.getAttribute('data-export');
+  const base = docFileBase(draft);
+  if (kind === 'doc') {
+    const ok = saveFile(base + '.doc', 'application/msword;charset=utf-8', '\ufeff' + docToWord(draft));
+    toast(ok ? '.doc 저장 — 워드에서 바로 열립니다. 한글은 [파일 → MS 워드 문서 열기]로 엽니다.' : '.doc 저장이 차단되었습니다 — 브라우저 다운로드 설정을 확인하세요');
+  } else if (kind === 'pdf') {
+    printDoc(draft);
+    toast('인쇄 창에서 대상을 "PDF로 저장"으로 선택하세요');
+  } else if (kind === 'md') {
+    const ok = saveFile(base + '.md', 'text/markdown;charset=utf-8', docToMarkdown(draft));
+    toast(ok ? '.md 저장 완료 · 진본 증명서의 지문과 함께 보관하세요' : '.md 저장이 차단되었습니다');
+  } else if (kind === 'txt') {
+    const ok = copyText(docToPlain(draft));
+    toast(ok ? '문서 전체를 클립보드에 복사했습니다' : '복사가 차단되었습니다 — [마크다운 (.md)] 저장을 사용하세요');
+  } else if (kind === 'attest') {
+    if (!draft.attest) attestDocument(draft);
+    const cert = buildCertificate(draft);
+    const ok = saveFile(base + '_진본증명.json', 'application/json;charset=utf-8', JSON.stringify(cert, null, 2));
+    if (ok && draft.attest) toast(`진본 증명서 저장 · 블록 #${draft.attest.block_index} · ${shortH(draft.attest.block_hash)}`);
+    setTimeout(renderDraft, 60);
+  }
 });
+
+/* ---------- 정식 발급 (기존 버튼) ---------- */
+$('f-hwp').addEventListener('click', () => {
+  if (!draft) return;
+  const block = spendCredits(400, 'business_plan', `${draft.purpose} · ${draft.company} 정식 발급`);
+  if (!block) return;
+  draft.paid = true;
+  renderDraft();
+  toast(`정식 발급 완료 · 블록 #${block.index}`);
+});
+
+/* ---------- 도입 문의 (CTA) ---------- */
+const INQUIRY_TEMPLATE = [
+  '[PHOENIX AI GROUP — 도입 문의]',
+  '',
+  '· 회사명 / 기관명:',
+  '· 담당자 · 연락처:',
+  '· 업종:',
+  '· 관심 기능 (해당 항목 표시):',
+  '  ( ) 사내 서식(HWPX) 변환 — 서식 5종 기준',
+  '  ( ) Enterprise 도입 — 5계정 · 감사로그 · 진본 증명',
+  '  ( ) Quantum API 연동 — ML-DSA-65 서명·검증',
+  '  ( ) 진본 증명 파일럿 — 문서 100건 무료',
+  '· 문서 종류 · 월 건수:',
+  '· 희망 시작일:',
+  '· 예산 범위:',
+  '· 회신 받을 이메일:',
+  '',
+  '※ 요청서를 보내주시면 2영업일 안에 회신드립니다. 계약·결제는 별도 절차로 진행합니다.'
+].join('\n');
+
+function inquiryMailto(){
+  return 'mailto:?subject=' + encodeURIComponent('[PHOENIX AI GROUP] 도입·맞춤 HWPX 문의')
+    + '&body=' + encodeURIComponent(INQUIRY_TEMPLATE);
+}
+
+const ctaCopy = $('cta-copy');
+if (ctaCopy) ctaCopy.addEventListener('click', () => {
+  const ok = copyText(INQUIRY_TEMPLATE);
+  toast(ok ? '문의 요청서를 복사했습니다 — 메일이나 문서에 붙여넣으세요' : '복사가 차단되었습니다 — 요청서 칸을 직접 선택해 복사하세요');
+});
+const ctaMail = $('cta-mail');
+if (ctaMail) {
+  ctaMail.setAttribute('href', inquiryMailto());
+  ctaMail.addEventListener('click', () => { ctaMail.setAttribute('href', inquiryMailto()); });
+}
 
 /* ---------- security API demo ---------- */
 function apiCost(calls){ return Math.ceil(calls/1000) * 12000; }
