@@ -112,7 +112,7 @@ body{
 }
 .hint.out{opacity:0;transform:translateY(6px)}
 
-/* 웹 배포본 전용 하단 왼쪽 버튼 묶음 (홈 화면 추가 · 파일로 받기) */
+/* 웹 배포본 전용 하단 왼쪽 버튼 묶음 (홈 화면 추가 · 파일로 받기 · 안드로이드 APK) */
 .webtools{
   position:fixed;z-index:19;left:14px;
   bottom:calc(100vh - var(--panelTop, calc(100vh - var(--peek))) + 20px);
@@ -132,6 +132,7 @@ body{
 }
 .install:active{transform:scale(.95)}
 .install[hidden]{display:none}
+a.install{text-decoration:none;cursor:pointer}
 
 .controls{
   position:fixed;z-index:19;right:14px;
@@ -620,6 +621,9 @@ body{
 <div class="webtools" id="webtools" data-web-only="1">
   <button class="install" id="install" hidden>📲 홈 화면에 추가</button>
   <button class="install" id="getfile" hidden>⬇️ 파일로 받기</button>
+  <a class="install" id="getapk" hidden download="koryo-sanyangsam-metaverse.apk"
+     href="https://github.com/gyuhyo8631-jpg/phoenix-ai-factory/releases/latest/download/koryo-sanyangsam-metaverse.apk"
+     rel="noopener">🤖 안드로이드 APK 받기</a>
 </div>
 
 <div class="controls">
@@ -3036,12 +3040,39 @@ function charRename(name){
   if(!char) return;
   var nm = String(name==null? '' : name).replace(/\s+/g,' ').trim().slice(0,12);
   if(!nm) return;
+  var old = char.name;
+  if(nm === old){ toast('이미 '+nm+'(으)로 되어 있습니다'); return; }
+  if(ownerNameTaken(nm)){ toast('이미 다른 재배자가 쓰는 이름입니다 · 다른 이름을 지어 주세요'); return; }
   char.name = nm;
   charSave();
+  var moved = adoptOwner(old, nm);
   updateCharBtn();
   renderCharSheet();
   renderPanel();
-  toast('이름을 '+nm+'(으)로 바꿨습니다');
+  toast('이름을 '+nm+'(으)로 바꿨습니다'+(moved? ' · 내 밭 '+moved+'개도 함께 옮겼습니다':''));
+}
+/* 이름만 바꿈 — 이미 심은 내 밭의 소유자 이름도 따라간다 */
+function adoptOwner(oldName, newName){
+  if(!oldName || !newName || oldName === newName) return 0;
+  var n=0;
+  for(var i=0;i<IDS.length;i++){
+    var st=state[IDS[i]];
+    if(st && st.planted && st.owner === oldName){
+      st.owner = newName;
+      persist(IDS[i]);
+      n++;
+    }
+  }
+  return n;
+}
+/* 새 캐릭터로 바꿈 — 앞서 심은 밭은 그 이름으로 잠긴 체로 남는다(잠금 직접 확인용) */
+function ownerNameTaken(nm){
+  if(!nm || nm === OWNER_DEFAULT) return false;
+  for(var i=0;i<IDS.length;i++){
+    var st=state[IDS[i]];
+    if(st && st.planted && ownerOf(st) === nm && !isMine(st)) return true;
+  }
+  return false;
 }
 function charRestyle(style, color, save){
   if(!char) return;
@@ -4031,6 +4062,33 @@ window.__ssrc = {
         catch(e){ say('다운로드를 시작하지 못했습니다 · 잠시 후 다시 눌러주세요'); }
         done();
       });
+  });
+})();
+</script>
+<script data-web-only="1">
+/* 웹 배포본 전용 — '🤖 안드로이드 APK 받기'.
+   GitHub Release 의 최신 APK(koryo-sanyangsam-metaverse.apk)로 바로 내려준다.
+   아이폰에서는 APK 를 설치할 수 없으므로 받는 대신 안내만 한다. */
+(function(){
+  var a=document.getElementById('getapk');
+  if(!a) return;
+  if(document.documentElement.getAttribute('data-web-install')!=='1') return;
+  var APK='koryo-sanyangsam-metaverse.apk';
+  function say(msg){
+    var t=document.getElementById('toast'); if(!t) return;
+    t.textContent=msg; t.setAttribute('data-open','1');
+    if(say._t) clearTimeout(say._t);
+    say._t=setTimeout(function(){ t.setAttribute('data-open','0'); }, 5600);
+  }
+  a.hidden=false;
+  a.addEventListener('click', function(e){
+    var ua=navigator.userAgent||'';
+    if(/iPhone|iPad|iPod/.test(ua)){
+      e.preventDefault();
+      say('아이폰에는 APK 를 설치할 수 없습니다 · 안드로이드 폰에서 받아주세요');
+      return;
+    }
+    say('🤖 '+APK+' 내려받는 중 · 내려받은 파일을 눌러 설치하세요');
   });
 })();
 </script>
