@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#0d1511">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="고려산삼">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest" data-web-only="1">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" data-web-only="1">
+<meta name="apple-mobile-web-app-capable" content="yes" data-web-only="1">
+<meta name="apple-mobile-web-app-title" content="고려산삼" data-web-only="1">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" data-web-only="1">
+<meta name="mobile-web-app-capable" content="yes" data-web-only="1">
 <title>고려산삼영농조합 · 싸리치 산양삼 메타버스</title>
 <meta name="description" content="고려산삼영농조합 · 강원 원주 신림면 싸리치길 122 산양삼 재배지 3D 메타버스. 12개 두둑의 생육을 직접 관리하고, 두둑별 재배 인증서와 재배 기록을 파일로 저장할 수 있습니다.">
 <meta property="og:title" content="고려산삼영농조합 · 싸리치 산양삼 메타버스">
@@ -112,9 +112,15 @@ body{
 }
 .hint.out{opacity:0;transform:translateX(-50%) translateY(6px)}
 
-.install{
+/* 웹 배포본 전용 하단 왼쪽 버튼 묶음 (홈 화면 추가 · 파일로 받기) */
+.webtools{
   position:fixed;z-index:19;left:14px;
   bottom:calc(100vh - var(--panelTop, calc(100vh - var(--peek))) + 20px);
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px;
+  max-width:calc(100vw - 28px);
+  transition:bottom .46s cubic-bezier(.22,.9,.28,1);
+}
+.install{
   display:flex;align-items:center;gap:6px;
   padding:10px 14px;border-radius:14px;
   border:1px solid rgba(255,255,255,.16);
@@ -358,7 +364,7 @@ body{
   #scene{width:calc(100% - var(--pw))}
   .hint{left:18px;transform:none;bottom:22px}
   .hint.out{transform:translateY(6px)}
-  .install{left:18px;bottom:62px}
+  .webtools{left:18px;bottom:62px}
   .controls{right:calc(var(--pw) + 18px);bottom:26px}
   .panel{
     left:auto;top:0;right:0;bottom:0;width:var(--pw);
@@ -403,7 +409,11 @@ body{
 
 <div class="hint" id="hint">끌어서 회전 · 두 손가락 확대 · 밭을 눌러 고르기</div>
 
-<button class="install" id="install" hidden>📲 홈 화면에 추가</button>
+<!-- 웹 배포본(ai.phoenix-uos.com/farm/)에서만 보이는 버튼. 미니앱·내려받은 파일에는 나타나지 않는다. -->
+<div class="webtools" id="webtools" data-web-only="1">
+  <button class="install" id="install" hidden>📲 홈 화면에 추가</button>
+  <button class="install" id="getfile" hidden>⬇️ 파일로 받기</button>
+</div>
 
 <div class="controls">
   <button id="zin" aria-label="확대">
@@ -2379,7 +2389,7 @@ window.__ssrc = {
 
 })();
 </script>
-<script>
+<script data-web-only="1">
 /* 웹 배포(ai.phoenix-uos.com/farm/)에서만 동작하는 홈 화면 설치 버튼 */
 (function(){
   var btn=document.getElementById('install');
@@ -2405,6 +2415,56 @@ window.__ssrc = {
     if(/iPad|iPhone|iPod/.test(ua)) say('Safari 공유 버튼 → 홈 화면에 추가');
     else if(/Android/.test(ua)) say('Chrome 오른쪽 위 ⋮ → 앱 설치');
     else say('주소창 오른쪽 설치 아이콘 또는 Chrome 메뉴 ⋮ → 앱 설치');
+  });
+})();
+</script>
+<script data-web-only="1">
+/* 웹 배포본 전용 — '⬇️ 파일로 받기'.
+   지금 페이지의 HTML을 받아 웹 전용 요소(매니페스트·설치/다운로드 버튼)를 걷어낸
+   단독 .html 을 내려준다. 내려받은 파일은 인터넷 없이 더블클릭으로 열린다. */
+(function(){
+  var btn=document.getElementById('getfile');
+  if(!btn) return;
+  if(document.documentElement.getAttribute('data-web-install')!=='1') return;
+  var FILE='고려산삼영농조합_산양삼_메타버스.html';
+  function say(msg){
+    var t=document.getElementById('toast'); if(!t) return;
+    t.textContent=msg; t.setAttribute('data-open','1');
+    if(say._t) clearTimeout(say._t);
+    say._t=setTimeout(function(){ t.setAttribute('data-open','0'); }, 5600);
+  }
+  function standalone(src){
+    var doc=new DOMParser().parseFromString(src,'text/html');
+    var els=doc.querySelectorAll('[data-web-only]'), i;
+    for(i=0;i<els.length;i++){ if(els[i].parentNode) els[i].parentNode.removeChild(els[i]); }
+    doc.documentElement.removeAttribute('data-web-install');
+    return '<!doctype html>\n'+doc.documentElement.outerHTML;
+  }
+  function save(src){
+    var blob=new Blob([standalone(src)],{type:'text/html;charset=utf-8'});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement('a');
+    a.href=url; a.download=FILE; a.rel='noopener';
+    a.style.display='none';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ if(a.parentNode) a.parentNode.removeChild(a); URL.revokeObjectURL(url); }, 4000);
+    say('⬇️ '+FILE+' 저장 완료 · 받은 파일을 두 번 눌러 열면 인터넷 없이 실행됩니다');
+  }
+  btn.hidden=false;
+  btn.addEventListener('click', function(){
+    if(btn.disabled) return;
+    btn.disabled=true;
+    btn.textContent='⬇️ 준비 중…';
+    function done(){ btn.disabled=false; btn.textContent='⬇️ 파일로 받기'; }
+    fetch(location.href,{cache:'no-store'})
+      .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.text(); })
+      .then(function(src){ if(src.indexOf('id="scene"')<0) throw new Error('empty page'); save(src); done(); })
+      .catch(function(){
+        try{ save('<!doctype html>\n'+document.documentElement.outerHTML); }
+        catch(e){ say('다운로드를 시작하지 못했습니다 · 잠시 후 다시 눌러주세요'); }
+        done();
+      });
   });
 })();
 </script>
