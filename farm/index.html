@@ -320,13 +320,13 @@ body{
 .cert-rows dd.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:-.01em}
 .cert-rows dd.hash{font-size:8.5px;line-height:1.5;letter-spacing:0;word-break:break-all;color:#5c6a4e}
 .seal{
-  position:absolute;right:18px;top:16px;width:52px;height:52px;border-radius:99px;
+  position:absolute;right:18px;top:16px;width:56px;height:56px;border-radius:99px;
   border:2px solid rgba(168,60,46,.62);display:grid;place-items:center;
   transform:rotate(-9deg);opacity:.82;z-index:2;
 }
 .seal span{
-  font-family:Hahmlet,serif;font-size:11px;line-height:1.05;text-align:center;
-  color:rgba(168,60,46,.85);letter-spacing:.06em;font-weight:600;
+  font-family:Hahmlet,serif;font-size:9.5px;line-height:1.1;text-align:center;
+  color:rgba(168,60,46,.85);letter-spacing:.02em;font-weight:600;
 }
 .cert-acts{display:flex;gap:8px;margin-top:16px}
 .cert-acts button{
@@ -2150,7 +2150,7 @@ function openCert(id){
   if(!canHarvest){
     html += '<p class="cert-foot">수확은 5년근부터 가능합니다. 지금은 '+stageName(st.age)+'입니다.</p>';
   } else {
-    html += '<p class="cert-foot">SHA-256 해시는 재배번호·식재일·연근·좌표로 계산되어 이 밭의 재배 이력과 1:1로 대응합니다.</p>';
+    html += '<p class="cert-foot">SHA-256 해시는 발급기관·재배번호·식재일·연근·좌표로 계산되어 이 밭의 재배 이력과 1:1로 대응합니다.</p>';
   }
   certEl.innerHTML = html;
   modalEl.dataset.open='1';
