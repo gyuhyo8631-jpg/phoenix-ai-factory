@@ -16,7 +16,7 @@ android {
 
     signingConfigs {
         create("release") {
-            storeFile = file(System.getenv("KEYSTORE_PATH") ?: "keystore/release.p12")
+            storeFile = rootProject.file(System.getenv("KEYSTORE_PATH") ?: "keystore/release.p12")
             storeType = "PKCS12"
             storePassword = System.getenv("KEYSTORE_PASSWORD") ?: "sanyangsam2026"
             keyAlias = System.getenv("KEY_ALIAS") ?: "sanyangsam"
