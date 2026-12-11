@@ -2802,16 +2802,17 @@ function drawCharacter(pr){
     t: T, blink: blink
   });
   var topY = fy - H*1.0;
-  charScreen.box = {x1:pr.x-H*0.42, x2:pr.x+H*0.42, y1:fy-H*1.12, y2:pr.y+4};
+  charScreen.box = {x1:pr.x-H*0.42, x2:pr.x+H*0.42, y1:fy-H*1.40, y2:pr.y+4};
   charScreenBox = charScreen.box;
 
-  // speech bubble
+  // 이름표 — 머리 위
+  var tagFs = clamp(H*0.16, 9.5, 13);
+  var tagBottom = topY - H*0.02;
+  drawCharTag(pr.x, tagBottom, tagFs);
+  // 말풍선 — 이름표 위
   if(charSpeech.text && now < charSpeech.until){
-    var bh = drawCharBubble(charSpeech.text, pr.x, topY - H*0.10, clamp(H*0.155, 9, 12.5));
-    topY -= bh;
+    drawCharBubble(charSpeech.text, pr.x, tagBottom - tagFs*1.62 - H*0.04, clamp(H*0.155, 9, 12.5));
   }
-  // name tag
-  drawCharTag(pr.x, topY - H*0.04, clamp(H*0.16, 9.5, 13));
 }
 function drawCharTag(cx, cy, fs){
   var label = 'Lv.'+char.level+' '+char.name;
