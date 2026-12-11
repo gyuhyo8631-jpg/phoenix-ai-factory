@@ -36,6 +36,14 @@ AI 비즈니스 문서 공장 · ASTRA 2.0 양자내성 진본 증명 · AI 에�
 | 텍스트 | 문서 전체 클립보드 복사 | `.md` 저장이 차단될 때 대체 |
 | `.json` | ASTRA 진본 증명서 | SHA3-256·블록·txid·ML-DSA-65 메타데이터 |
 
+## 산양삼 메타버스 — `/farm/` (고려산삼영농조합)
+
+- 라이브: https://ai.phoenix-uos.com/farm/
+- **고려산삼영농조합** · 강원 원주 신림면 싸리치길 122 · 12개 두둑 3D 재배지. 두둑별 물·잡초·차광·연근 관리, 두둑별 **재배 인증서**(SHA-256 검증 해시)와 인증서 파일 저장(`고려산삼영농조합-재배인증서-SSRC-….html`).
+- 원본은 `sanyangsam-metaverse/index.html`(Pickle 미니앱). 웹 배포본 `farm/index.html`은 `python3 sanyangsam-metaverse/build-farm.py` 로 만들며, 차이는 `data-web-install="1"` 과 manifest/아이콘 메타뿐입니다. 손으로 고치지 말고 원본을 고친 뒤 다시 빌드합니다.
+- 크롬 설치: `farm/manifest.webmanifest`(standalone, `/farm/` scope, 아이콘 192·512·maskable) + 페이지 안 **📲 홈 화면에 추가** 버튼. 크롬·엣지·안드로이드는 "앱 설치", 아이폰은 Safari 공유 → 홈 화면에 추가.
+- 외부 CDN·폰트·추적 없이 페이지 하나로 동작합니다.
+
 ## 관련 자산
 
 - 실행계획서: `PHOENIX_EXECUTION_PLAN.md` (비공개 작업 저장소)

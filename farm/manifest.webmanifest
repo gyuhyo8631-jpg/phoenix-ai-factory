@@ -1,0 +1,22 @@
+{
+  "id": "/farm/",
+  "name": "고려산삼영농조합 · 싸리치 산양삼 메타버스",
+  "short_name": "고려산삼",
+  "description": "강원 원주 신림면 싸리치길 122 · 산양삼 재배지 3D 메타버스. 12개 두둑의 생육을 관리하고 재배 인증서를 저장합니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/farm/",
+  "scope": "/farm/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "any",
+  "background_color": "#0b120e",
+  "theme_color": "#0d1511",
+  "categories": ["business", "lifestyle"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

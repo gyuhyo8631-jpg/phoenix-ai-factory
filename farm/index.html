@@ -1,10 +1,21 @@
 <!doctype html>
-<html lang="ko" data-wide>
+<html lang="ko" data-wide data-web-install="1">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#0d1511">
-<title>싸리치 산양삼 메타버스</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="고려산삼">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<title>고려산삼영농조합 · 싸리치 산양삼 메타버스</title>
+<meta name="description" content="고려산삼영농조합 · 강원 원주 신림면 싸리치길 122 산양삼 재배지 3D 메타버스. 12개 두둑의 생육을 직접 관리하고, 두둑별 재배 인증서와 재배 기록을 파일로 저장할 수 있습니다.">
+<meta property="og:title" content="고려산삼영농조합 · 싸리치 산양삼 메타버스">
+<meta property="og:description" content="강원 원주 신림면 싸리치 산양삼 재배지 3D 메타버스 — 두둑별 생육 관리, SHA-256 재배 인증서.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1511'/%3E%3Cpath d='M16 27c0-6 0-10 0-13' stroke='%23cfe3b6' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3Cpath d='M16 17c-4.4-.6-7.4-3.3-7.9-7.3 4.2-.5 7.3 1.9 7.9 7.3Z' fill='%239dc47a'/%3E%3Cpath d='M16 16.4c3.9-.6 6.6-3.2 7.1-6.7-3.9-.5-6.6 1.7-7.1 6.7Z' fill='%23c3dc9a'/%3E%3Cpath d='M16.2 12.4c-3-.5-5.2-2.7-5.6-5.7 3.1-.3 5.3 1.6 5.6 5.7Z' fill='%237fae5c'/%3E%3Ccircle cx='16' cy='6.4' r='1.5' fill='%23d8544a'/%3E%3C/svg%3E">
 <style>
 :root{
   color-scheme: dark;
@@ -60,10 +71,12 @@ body{
 .brand>div{min-width:0}
 .brand .mark{width:30px;height:30px;flex:none;opacity:.95}
 .brand h1{
-  font-family:Hahmlet,serif;font-weight:600;font-size:19px;line-height:1.15;
+  font-family:Hahmlet,serif;font-weight:600;font-size:clamp(15px,4.5vw,19px);line-height:1.15;
   margin:0;letter-spacing:-.015em;color:var(--scene-text);
   text-shadow:0 1px 12px rgba(0,0,0,.45);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
+.brand p.org{font-size:10.5px;letter-spacing:.06em;color:var(--scene-text);opacity:.9;margin:3px 0 0}
 .brand p{
   font-size:10.5px;line-height:1.35;margin:4px 0 0;color:var(--scene-muted);
   letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
@@ -98,6 +111,21 @@ body{
   max-width:92vw;overflow:hidden;text-overflow:ellipsis;
 }
 .hint.out{opacity:0;transform:translateX(-50%) translateY(6px)}
+
+.install{
+  position:fixed;z-index:19;left:14px;
+  bottom:calc(100vh - var(--panelTop, calc(100vh - var(--peek))) + 20px);
+  display:flex;align-items:center;gap:6px;
+  padding:10px 14px;border-radius:14px;
+  border:1px solid rgba(255,255,255,.16);
+  background:rgba(10,17,12,.55);color:#eef5e8;
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  font-family:Pretendard,sans-serif;font-size:12px;font-weight:600;letter-spacing:.01em;
+  box-shadow:0 8px 24px rgba(0,0,0,.28);
+  transition:bottom .46s cubic-bezier(.22,.9,.28,1),transform .14s ease;
+}
+.install:active{transform:scale(.95)}
+.install[hidden]{display:none}
 
 .controls{
   position:fixed;z-index:19;right:14px;
@@ -330,6 +358,7 @@ body{
   #scene{width:calc(100% - var(--pw))}
   .hint{left:18px;transform:none;bottom:22px}
   .hint.out{transform:translateY(6px)}
+  .install{left:18px;bottom:62px}
   .controls{right:calc(var(--pw) + 18px);bottom:26px}
   .panel{
     left:auto;top:0;right:0;bottom:0;width:var(--pw);
@@ -359,8 +388,8 @@ body{
       <circle cx="18.6" cy="7.4" r="1.1" fill="#c4493f"/>
     </svg>
     <div>
-      <h1>싸리치 산양삼</h1>
-      <p>강원 원주 신림면 싸리치길 122</p>
+      <h1>고려산삼영농조합</h1>
+      <p>싸리치 산양삼 · 강원 원주 신림면 싸리치길 122</p>
       <p class="geo">37.2375°N 128.1019°E</p>
     </div>
   </div>
@@ -373,6 +402,8 @@ body{
 </header>
 
 <div class="hint" id="hint">끌어서 회전 · 두 손가락 확대 · 밭을 눌러 고르기</div>
+
+<button class="install" id="install" hidden>📲 홈 화면에 추가</button>
 
 <div class="controls">
   <button id="zin" aria-label="확대">
@@ -1819,6 +1850,7 @@ var hintEl = document.getElementById('hint');
 var seasonEl = document.getElementById('seasons');
 
 var harvestArmed = false;
+var certPlotId = null;
 
 function barClass(v, invert){
   if(invert){ return v>60? 'low' : (v>35? 'mid' : ''); }
@@ -2079,7 +2111,7 @@ function growOneYear(id){
 function certHash(id){
   var st=state[id];
   var raw = [
-    'SSRC-'+id, st.plantedDate, st.age, Math.round(st.health),
+    '고려산삼영농조합', 'SSRC-'+id, st.plantedDate, st.age, Math.round(st.health),
     '37.2375462485963,128.101867219525', '싸리치길 122'
   ].join('|');
   return sha256hex(raw);
@@ -2088,16 +2120,18 @@ function certHash(id){
 function openCert(id){
   if(!certEl) return;
   var st=state[id];
+  certPlotId=id;
   harvestArmed=false;
   var h = certHash(id);
   var canHarvest = st.age>=5 && !st.dead;
   var html='';
-  html += '<div class="seal"><span>싸리치<br>인증</span></div>';
-  html += '<p class="cert-kicker">Ssari-chi Mountain Ginseng · Wonju</p>';
+  html += '<div class="seal"><span>고려산삼<br>인증</span></div>';
+  html += '<p class="cert-kicker">고려산삼영농조합 · Goryeo Sansam · Wonju</p>';
   html += '<h2>산양삼 재배 인증서</h2>';
   html += '<span class="en">CULTIVATION CERTIFICATE</span>';
   html += '<div class="rule"></div>';
   html += '<dl class="cert-rows">';
+  html += '<div><dt>발급기관</dt><dd>고려산삼영농조합</dd></div>';
   html += '<div><dt>재배번호</dt><dd class="mono">SSRC-'+id+'</dd></div>';
   html += '<div><dt>품목</dt><dd>산양삼 (천종) · 자연림 재배</dd></div>';
   html += '<div><dt>연근</dt><dd>'+stageName(st.age)+' · 건강도 '+Math.round(st.health)+'</dd></div>';
@@ -2108,6 +2142,7 @@ function openCert(id){
   html += '</dl>';
   html += '<div class="cert-acts">';
   html += '<button data-cact="close">닫기</button>';
+  html += '<button data-cact="save">인증서 저장</button>';
   if(canHarvest){
     html += '<button class="harvest" data-cact="harvest">🧺 수확하기</button>';
   }
@@ -2141,6 +2176,81 @@ function harvest(id){
   toast(id+' 수확 완료 · '+roots+'주 · 약 '+fmtWon(value));
   selected=id;
   renderPanel();
+}
+
+/* 인증서를 한 장짜리 HTML 파일로 저장 — 크롬은 다운로드, 아이폰은 공유 시트 */
+function escHtml(s){
+  return String(s).replace(/[&<>"]/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];
+  });
+}
+function certDocHTML(id){
+  var st=state[id];
+  if(!st) return '';
+  var h=certHash(id);
+  var css=
+    'body{margin:0;background:#0b120e;color:#23281c;padding:22px;'+
+    'font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}'+
+    '.sheet{max-width:430px;margin:0 auto;background:#f7f0dd;border:1px solid #c9b78c;border-radius:5px;padding:24px 20px 18px;position:relative}'+
+    '.sheet:after{content:"";position:absolute;inset:8px;border:1px solid rgba(120,100,60,.32);border-radius:3px;pointer-events:none}'+
+    '.sheet>*{position:relative;z-index:1}'+
+    '.kicker{font-family:ui-monospace,Menlo,monospace;font-size:8px;letter-spacing:.2em;color:#8d7a52;text-align:center;margin:0 0 10px;text-transform:uppercase}'+
+    'h1{font-family:Hahmlet,"Apple SD Gothic Neo",serif;font-size:22px;font-weight:600;text-align:center;margin:0;letter-spacing:.02em;color:#1d2a19}'+
+    '.en{display:block;font-family:ui-monospace,Menlo,monospace;font-size:8.5px;letter-spacing:.16em;color:#8d7a52;text-align:center;margin:6px 0 0}'+
+    '.rule{height:1px;background:linear-gradient(90deg,transparent,rgba(120,100,60,.45),transparent);margin:15px 0 13px}'+
+    'dl{margin:0;padding:0}'+
+    'dl>div{display:grid;grid-template-columns:78px 1fr;gap:10px;padding:7px 0;border-bottom:1px dotted rgba(120,100,60,.3)}'+
+    'dt{font-size:10.5px;color:#8a7a55;margin:0}'+
+    'dd{margin:0;font-size:12.5px;font-weight:600;line-height:1.45;color:#26301f;word-break:keep-all;overflow-wrap:anywhere}'+
+    'dd.mono{font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:-.01em}'+
+    '.foot{font-size:9px;color:#8a7a55;line-height:1.6;margin:14px 0 0;text-align:center}'+
+    'a{color:#8a7a55}'+
+    '@media print{body{background:#fff;padding:0}.sheet{border:0;box-shadow:none}}';
+  var rows='';
+  rows += '<div><dt>발급기관</dt><dd>고려산삼영농조합</dd></div>';
+  rows += '<div><dt>재배번호</dt><dd class="mono">SSRC-'+escHtml(id)+'</dd></div>';
+  rows += '<div><dt>품목</dt><dd>산양삼 (천종) · 자연림 재배</dd></div>';
+  rows += '<div><dt>연근</dt><dd>'+escHtml(stageName(st.age))+' · 건강도 '+Math.round(st.health)+'</dd></div>';
+  rows += '<div><dt>식재일</dt><dd class="mono">'+escHtml(st.plantedDate)+'</dd></div>';
+  rows += '<div><dt>재배지</dt><dd>강원특별자치도 원주시 신림면 싸리치길 122<br><span style="font-weight:400;font-size:11px;color:#6f7f5e">37.2375°N 128.1019°E · 표고 약 520m</span></dd></div>';
+  rows += '<div><dt>검증 해시</dt><dd class="mono" style="word-break:break-all;font-size:9px;line-height:1.5">'+escHtml(h)+'</dd></div>';
+  rows += '<div><dt>발급</dt><dd class="mono">'+escHtml(nowStamp())+'</dd></div>';
+  var doc='<!doctype html><html lang="ko"><head><meta charset="utf-8">'+
+    '<meta name="viewport" content="width=device-width,initial-scale=1">'+
+    '<title>'+escHtml('고려산삼영농조합 · 산양삼 재배 인증서 · SSRC-'+id)+'</title>'+
+    '<style>'+css+'</style></head><body><div class="sheet">'+
+    '<p class="kicker">고려산삼영농조합 · Goryeo Sansam · Wonju</p>'+
+    '<h1>산양삼 재배 인증서</h1>'+
+    '<span class="en">CULTIVATION CERTIFICATE</span>'+
+    '<div class="rule"></div>'+
+    '<dl>'+rows+'</dl>'+
+    '<p class="foot">SHA-256 해시는 발급기관·재배번호·식재일·연근·좌표로 계산되어 이 밭의 재배 이력과 1:1로 대응합니다.<br>'+
+    '고려산삼영농조합 · 강원특별자치도 원주시 신림면 싸리치길 122</p>'+
+    '</div></body></html>';
+  return doc;
+}
+function saveCert(id){
+  if(!id) id=certPlotId;
+  if(!id || !state[id]){ toast('저장할 재배번호가 없습니다'); return; }
+  var name='고려산삼영농조합-재배인증서-SSRC-'+id+'.html';
+  var html=certDocHTML(id);
+  if(!html){ toast('인증서를 만들 수 없습니다'); return; }
+  try{
+    var blob=new Blob([html], {type:'text/html;charset=utf-8'});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement('a');
+    a.href=url; a.download=name; a.rel='noopener';
+    a.style.display='none';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){
+      try{ URL.revokeObjectURL(url); }catch(e){}
+      try{ a.parentNode.removeChild(a); }catch(e){}
+    }, 6000);
+    toast('인증서 파일 저장 · '+name);
+  }catch(e){
+    toast('이 환경에서는 파일 저장을 지원하지 않습니다');
+  }
 }
 
 /* ============================================================
@@ -2184,6 +2294,7 @@ function bindUI(){
       if(!b) return;
       var a=b.dataset.cact;
       if(a==='close'){ closeCert(); return; }
+      if(a==='save'){ saveCert(certPlotId); return; }
       if(a==='harvest'){
         if(!harvestArmed){
           harvestArmed=true;
@@ -2266,6 +2377,35 @@ window.__ssrc = {
   setSeason: setSeason
 };
 
+})();
+</script>
+<script>
+/* 웹 배포(ai.phoenix-uos.com/farm/)에서만 동작하는 홈 화면 설치 버튼 */
+(function(){
+  var btn=document.getElementById('install');
+  if(!btn) return;
+  if(document.documentElement.getAttribute('data-web-install')!=='1') return;
+  var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone===true;
+  if(standalone) return;
+  var deferred=null;
+  function say(msg){
+    var t=document.getElementById('toast'); if(!t) return;
+    t.textContent=msg; t.setAttribute('data-open','1');
+    if(say._t) clearTimeout(say._t);
+    say._t=setTimeout(function(){ t.setAttribute('data-open','0'); }, 4600);
+  }
+  btn.hidden=false;
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault(); deferred=e; btn.textContent='📲 앱으로 설치'; say('홈 화면에 설치할 수 있습니다 · 아래 버튼을 누르세요');
+  });
+  window.addEventListener('appinstalled', function(){ btn.hidden=true; });
+  btn.addEventListener('click', function(){
+    if(deferred){ try{ deferred.prompt(); }catch(e){} deferred=null; return; }
+    var ua=navigator.userAgent||'';
+    if(/iPad|iPhone|iPod/.test(ua)) say('Safari 공유 버튼 → 홈 화면에 추가');
+    else if(/Android/.test(ua)) say('Chrome 오른쪽 위 ⋮ → 앱 설치');
+    else say('주소창 오른쪽 설치 아이콘 또는 Chrome 메뉴 ⋮ → 앱 설치');
+  });
 })();
 </script>
 </body>
