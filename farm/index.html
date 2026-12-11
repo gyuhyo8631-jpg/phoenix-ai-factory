@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" data-web-only="1">
 <meta name="mobile-web-app-capable" content="yes" data-web-only="1">
 <title>고려산삼영농조합 · 싸리치 산양삼 메타버스</title>
-<meta name="description" content="고려산삼영농조합 · 강원 원주 신림면 싸리치길 122 산양삼 재배지 3D 메타버스. 12개 두둑의 생육을 직접 관리하고, 두둑별 재배 인증서와 재배 기록을 파일로 저장할 수 있습니다.">
+<meta name="description" content="고려산삼영농조합 · 강원 원주 신림면 싸리치길 122 산양삼 재배지 3D 메타버스. 해발 480~646m 다섯 고도에 펼쳐진 40개 두둑의 생육을 직접 관리하고, 한 번 심은 두둑은 심은 사람 이름으로 잠깁니다. 두둑별 재배 인증서와 재배 기록을 파일로 저장할 수 있습니다.">
 <meta property="og:title" content="고려산삼영농조합 · 싸리치 산양삼 메타버스">
 <meta property="og:description" content="강원 원주 신림면 싸리치 산양삼 재배지 3D 메타버스 — 두둑별 생육 관리, SHA-256 재배 인증서.">
 <meta property="og:type" content="website">
@@ -100,7 +100,7 @@ body{
 
 /* ---------- hint + controls ---------- */
 .hint{
-  position:fixed;z-index:18;left:50%;transform:translateX(-50%);
+  position:fixed;z-index:18;left:16px;transform:none;
   bottom:calc(100vh - var(--panelTop, calc(100vh - var(--peek))) + 74px);
   transition:bottom .46s cubic-bezier(.22,.9,.28,1), opacity .8s ease, transform .8s ease;
   font-size:11px;letter-spacing:.01em;color:rgba(240,247,235,.9);
@@ -108,9 +108,9 @@ body{
   padding:7px 13px;border-radius:999px;white-space:nowrap;
   -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
   pointer-events:none;
-  max-width:92vw;overflow:hidden;text-overflow:ellipsis;
+  max-width:calc(100vw - 152px);overflow:hidden;text-overflow:ellipsis;
 }
-.hint.out{opacity:0;transform:translateX(-50%) translateY(6px)}
+.hint.out{opacity:0;transform:translateY(6px)}
 
 /* 웹 배포본 전용 하단 왼쪽 버튼 묶음 (홈 화면 추가 · 파일로 받기) */
 .webtools{
@@ -150,6 +150,19 @@ body{
 .controls button:active{transform:scale(.93)}
 .controls button[data-on="1"]{background:var(--accent);color:#1b1407;border-color:transparent}
 .controls svg{width:18px;height:18px}
+.controls .pad{
+  display:grid;grid-template-columns:repeat(3,32px);grid-template-rows:repeat(3,32px);gap:3px;
+  padding:4px;border-radius:17px;
+  background:rgba(10,17,12,.42);border:1px solid rgba(255,255,255,.12);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+}
+.controls .pad button{
+  width:32px;height:32px;border-radius:9px;border:0;background:transparent;
+  color:#eef5e8;display:grid;place-items:center;font-size:12px;
+}
+.controls .pad button:active{background:rgba(255,255,255,.17);transform:scale(.95)}
+.controls .pad button svg{width:15px;height:15px}
+.controls .pad button.home{opacity:.78;border:1px solid rgba(255,255,255,.14);border-radius:99px;width:28px;height:28px;margin:2px}
 
 /* ---------- panel ---------- */
 .panel{
@@ -169,6 +182,14 @@ body{
   width:38px;height:4px;border-radius:99px;margin:9px auto 2px;
   background:var(--line);
 }
+.panelhead{position:relative}
+.peektab{
+  position:absolute;right:16px;top:6px;
+  font-size:9.5px;letter-spacing:.04em;color:var(--muted);
+  font-family:"JetBrains Mono",ui-monospace,monospace;
+  pointer-events:none;
+}
+.peektab b{color:var(--moss);font-weight:600}
 .panel-scroll{
   max-height:calc(80vh - 20px);
   overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
@@ -272,19 +293,45 @@ body{
 .charpeek>i{font-style:normal;font-size:10px;color:var(--muted);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .charpeek>em{font-style:normal;font-size:15px;color:var(--accent);flex:none}
 .pick-sub{font-size:11.5px;color:var(--muted);line-height:1.6;margin:0 0 11px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .chips button{
   font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11.5px;font-weight:600;
-  padding:8px 11px;border-radius:10px;border:1px solid var(--line);
+  padding:9px 4px;border-radius:10px;border:1px solid var(--line);
   background:var(--btn);color:var(--text);position:relative;
-  transition:transform .12s ease,border-color .2s;
+  display:flex;align-items:center;justify-content:center;gap:3px;
+  transition:transform .12s ease,border-color .2s,background .2s;
 }
 .chips button:active{transform:scale(.94)}
+.chips button em{font-style:normal;font-size:9px;line-height:1;opacity:.9}
 .chips button[data-p="1"]{border-color:rgba(141,180,108,.5);color:var(--moss)}
-.chips button[data-p="1"]::after{
-  content:"";position:absolute;top:5px;right:5px;width:4px;height:4px;border-radius:99px;
-  background:var(--moss);
+.chips button[data-lock="1"]{
+  border-color:rgba(224,180,92,.44);color:var(--accent);background:rgba(224,180,92,.09);
 }
+.chips button.on{border-color:var(--accent);box-shadow:0 0 0 1px rgba(224,180,92,.35) inset}
+
+/* ---------- 고도(A~E) 탭 ---------- */
+.tiers{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:0 0 9px}
+.tiers button{
+  display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;
+  border-radius:11px;border:1px solid var(--line);background:var(--btn);color:var(--text);
+  font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12.5px;font-weight:600;line-height:1;
+  transition:background .2s,border-color .2s,color .2s;
+}
+.tiers button i{font-style:normal;font-size:8.5px;font-weight:400;color:var(--muted);letter-spacing:-.02em}
+.tiers button.on{background:rgba(141,180,108,.16);border-color:rgba(141,180,108,.5);color:var(--moss)}
+.tiers button.on i{color:var(--moss);opacity:.85}
+.tag.lock{background:rgba(224,180,92,.18);color:var(--accent)}
+.tag.mine{background:rgba(141,180,108,.16);color:var(--moss)}
+
+/* ---------- 잠긴(타인) 두둑 안내 ---------- */
+.lockcard{border-color:rgba(224,180,92,.34);background:rgba(224,180,92,.075)}
+.lockhead{display:flex;align-items:center;gap:10px;margin:0 0 11px}
+.lockhead .lockic{
+  width:34px;height:34px;flex:none;border-radius:11px;display:grid;place-items:center;font-size:16px;
+  background:rgba(224,180,92,.16);border:1px solid rgba(224,180,92,.3);
+}
+.lockhead b{display:block;font-size:13.5px;font-weight:700;letter-spacing:-.01em}
+.lockhead i{display:block;font-style:normal;font-size:10.5px;color:var(--muted);margin-top:3px}
 
 /* ---------- character badge ---------- */
 .charbtn{
@@ -561,7 +608,7 @@ body{
   </div>
 </header>
 
-<div class="hint" id="hint">끌어서 회전 · 두 손가락 확대 · 밭을 눌러 고르기</div>
+<div class="hint" id="hint">끌어서 회전 · 두 손가락 확대·이동</div>
 
 <!-- 내 캐릭터 — 이름·종족·키우기 (없으면 만들기로 안내) -->
 <button class="charbtn" id="charBtn" type="button" aria-label="내 캐릭터">
@@ -576,6 +623,23 @@ body{
 </div>
 
 <div class="controls">
+  <div class="pad" role="group" aria-label="시점 이동">
+    <button class="pan" data-pan="up" style="grid-column:2;grid-row:1" aria-label="위쪽(산 위로) 이동">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14.5 12 8.5l6 6"/></svg>
+    </button>
+    <button class="pan" data-pan="left" style="grid-column:1;grid-row:2" aria-label="왼쪽 이동">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6 8.5 12l6 6"/></svg>
+    </button>
+    <button class="pan home" data-pan="home" style="grid-column:2;grid-row:2" aria-label="처음 시점으로">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.2 12 4.4l8 6.8"/><path d="M6.4 10.2v9.4h11.2v-9.4"/></svg>
+    </button>
+    <button class="pan" data-pan="right" style="grid-column:3;grid-row:2" aria-label="오른쪽 이동">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></svg>
+    </button>
+    <button class="pan" data-pan="down" style="grid-column:2;grid-row:3" aria-label="아래쪽(산 아래로) 이동">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 6 6-6"/></svg>
+    </button>
+  </div>
   <button id="zin" aria-label="확대">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
   </button>
@@ -588,7 +652,7 @@ body{
 </div>
 
 <section class="panel" id="panel" data-open="0" aria-label="밭 정보">
-  <div class="grip"></div>
+  <div class="panelhead"><div class="grip"></div><span class="peektab" id="peektab">두둑 목록 <b>▴</b></span></div>
   <div class="panel-scroll">
     <div class="summary" id="summary"></div>
     <div id="detail"></div>
@@ -760,18 +824,24 @@ var PAL = {
    2. geometry / world
    ============================================================ */
 var PLOTS=[], PLOT_MAP={}, IDS=[];
+var OWNER_DEFAULT = '내 농장';
+var TIER_DEF = [
+  {k:'A', y:0.00, zc:3.80,   hd:1.45, name:'아랫두둑'},
+  {k:'B', y:0.90, zc:-0.65,  hd:1.38, name:'가운데두둑'},
+  {k:'C', y:1.80, zc:-5.25,  hd:1.30, name:'윗두둑'},
+  {k:'D', y:2.70, zc:-9.85,  hd:1.22, name:'솔숲두둑'},
+  {k:'E', y:3.60, zc:-14.45, hd:1.14, name:'능선두둑'}
+];
+var TIER_NAMES = {};
+for(var _ti=0;_ti<TIER_DEF.length;_ti++){ TIER_NAMES[TIER_DEF[_ti].k] = TIER_DEF[_ti].name; }
+var COL_X = [-12.60,-9.00,-5.40,-1.80,1.80,5.40,9.00,12.60];
+var WORLD = {x0:-46, x1:46, z0:-66, z1:21};
 (function(){
-  var ter=[
-    {k:'A', y:0.00, zc:3.80, hd:1.45},
-    {k:'B', y:0.90, zc:-0.65, hd:1.35},
-    {k:'C', y:1.80, zc:-5.25, hd:1.25}
-  ];
-  var xs=[-5.55,-1.85,1.85,5.55];
-  for(var i=0;i<ter.length;i++){
-    var t=ter[i];
-    for(var j=0;j<xs.length;j++){
+  for(var i=0;i<TIER_DEF.length;i++){
+    var t=TIER_DEF[i];
+    for(var j=0;j<COL_X.length;j++){
       var id=t.k+(j+1);
-      var p={id:id, x:xs[j], z:t.zc, y:t.y+0.045, hw:1.52, hd:t.hd, tier:t.k, cx:xs[j]};
+      var p={id:id, x:COL_X[j], z:t.zc, y:t.y+0.045, hw:1.45, hd:t.hd, tier:t.k, cx:COL_X[j]};
       PLOTS.push(p); PLOT_MAP[id]=p; IDS.push(id);
     }
   }
@@ -783,6 +853,18 @@ var SEED_STATE = {
   'A3': {planted:true, age:4, health:73, moisture:52, shade:64, weeds:31, plantedDate:'2022-05-19', dead:false}
 };
 
+/* 이웃 농가가 이미 심어 잠근 두둑 — 잠금 상태를 바로 볼 수 있는 예시 */
+var NEIGHBOR_STATE = {
+  'D2': {planted:true, age:7, health:88, moisture:72, shade:76, weeds:11, plantedDate:'2019-05-18', dead:false,
+         owner:'원주산지기', locked:true, plantedAt:'2019-05-18', community:true},
+  'D6': {planted:true, age:5, health:81, moisture:64, shade:74, weeds:19, plantedDate:'2021-05-12', dead:false,
+         owner:'신림면농부', locked:true, plantedAt:'2021-05-12', community:true},
+  'E3': {planted:true, age:9, health:93, moisture:78, shade:79, weeds:7,  plantedDate:'2017-05-08', dead:false,
+         owner:'치악산명인', locked:true, plantedAt:'2017-05-08', community:true},
+  'E7': {planted:true, age:6, health:84, moisture:69, shade:77, weeds:15, plantedDate:'2020-05-21', dead:false,
+         owner:'신림면농부', locked:true, plantedAt:'2020-05-21', community:true}
+};
+
 function smoothstep(a,b,x){
   var t = clamp((x-a)/(b-a), 0, 1);
   return t*t*(3-2*t);
@@ -790,19 +872,27 @@ function smoothstep(a,b,x){
 function naturalH(x,z){
   return 0.90 + 0.38*Math.sin(x*0.11+1.2) + 0.24*Math.sin(x*0.23-0.7);
 }
+/* 5단 두둑 지형 — 앞에서 뒤로 A(0m) → E(3.6m) */
+function terraceH(z){
+  if(z >= 2.0)  return 0;
+  if(z >= 1.1)  return (2.0-z)/0.9*0.90;
+  if(z >= -2.4) return 0.90;
+  if(z >= -3.5) return 0.90 + (-2.4-z)/1.1*0.90;
+  if(z >= -7.0) return 1.80;
+  if(z >= -8.1) return 1.80 + (-7.0-z)/1.1*0.90;
+  if(z >= -11.6) return 2.70;
+  if(z >= -12.7) return 2.70 + (-11.6-z)/1.1*0.90;
+  if(z >= -16.2) return 3.60;
+  return 3.60;
+}
 function backRise(z){
-  return z < -7 ? 5.8*(1 - Math.exp(-(-7-z)/7.0)) : 0;
+  return z < -16.2 ? 7.6*(1 - Math.exp(-(-16.2-z)/9.5)) : 0;
 }
 function groundH(x,z){
-  var w = smoothstep(8.2, 13.8, Math.abs(x));
-  var ht;
-  if(z >= 2.0) ht = 0;
-  else if(z >= 1.1) ht = (2.0-z)/0.9*0.90;
-  else if(z >= -2.4) ht = 0.90;
-  else if(z >= -3.5) ht = 0.90 + (-2.4-z)/1.1*0.90;
-  else ht = 1.80;
-  var h = ht*(1-w) + naturalH(x,z)*w;
-  h += backRise(z);
+  var w = smoothstep(15.0, 25.0, Math.abs(x));
+  var side = terraceH(z)*0.42 + naturalH(x,z)*0.58;
+  var h = terraceH(z)*(1-w) + side*w;
+  h += backRise(z)*(1 - 0.35*w);
   if(z > 5.6) h -= (z-5.6)*0.34;
   return h;
 }
@@ -820,15 +910,22 @@ function writeKey(k,v){
 }
 function normalize(v){
   if(!v || typeof v!=='object') return null;
+  var planted = !!v.planted;
+  var owner = v.owner? String(v.owner).slice(0,12) : '';
   return {
-    planted: !!v.planted,
+    planted: planted,
     age: typeof v.age==='number'? v.age : 3,
     health: typeof v.health==='number'? clamp(v.health,0,100):70,
     moisture: typeof v.moisture==='number'? clamp(v.moisture,0,100):55,
     shade: typeof v.shade==='number'? clamp(v.shade,0,100):78,
     weeds: typeof v.weeds==='number'? clamp(v.weeds,0,100):10,
     plantedDate: v.plantedDate || todayISO(),
-    dead: !!v.dead
+    dead: !!v.dead,
+    /* 소유자 잠금 — 비어 있으면 소유자 없음 */
+    owner: owner || (planted? OWNER_DEFAULT : ''),
+    locked: v.locked!==undefined? !!v.locked : planted,
+    plantedAt: v.plantedAt || (planted? (v.plantedDate||'') : ''),
+    community: !!v.community
   };
 }
 function loadAll(){
@@ -837,6 +934,7 @@ function loadAll(){
     var id=IDS[i];
     var saved=readKey(KEY(id));
     if(saved){ state[id]=normalize(saved); }
+    else if(NEIGHBOR_STATE[id]){ state[id]=normalize(NEIGHBOR_STATE[id]); }
     else if(SEED_STATE[id]){ state[id]=normalize(SEED_STATE[id]); }
     else state[id]=null;
   }
@@ -844,6 +942,24 @@ function loadAll(){
 function persist(id){
   if(!state[id]){ return; }
   writeKey(KEY(id), state[id]);
+}
+
+/* ---- 소유자 잠금 ---- */
+function myOwnerName(){
+  return (char && char.name)? char.name : OWNER_DEFAULT;
+}
+function ownerOf(st){
+  if(!st) return '';
+  if(st.owner) return st.owner;
+  return st.planted? OWNER_DEFAULT : '';
+}
+/* 내 밭인가? 비어 있는 밭과 '내 농장'(캐릭터 이전에 심은 밭)은 내 것으로 본다 */
+function isMine(st){
+  if(!st || !st.planted) return true;
+  var o = ownerOf(st);
+  if(!o) return true;
+  if(o === OWNER_DEFAULT) return true;
+  return o === myOwnerName();
 }
 var harvestTotals = (function(){
   var v=readKey('ssrc_harvest');
@@ -893,10 +1009,14 @@ var ctx = cv ? cv.getContext('2d', {alpha:false}) : null;
 var cw=360, ch=640, dpr=1, F=0;
 var HFOV = 62*Math.PI/180, VFOV = 46*Math.PI/180;
 
-var HOME = {theta:-0.30, phi:0.66, r:14.4, tx:0, tz:-0.4, ty:1.55};
+var HOME = {theta:-0.46, phi:0.60, r:14.4, tx:0, tz:-5.2, ty:2.55};
 var cam = {theta:HOME.theta, phi:HOME.phi, r:HOME.r, tx:HOME.tx, tz:HOME.tz, ty:HOME.ty};
 var goal = {theta:HOME.theta, phi:HOME.phi, r:HOME.r, tx:HOME.tx, tz:HOME.tz, ty:HOME.ty};
 var panY = 0, panGoal = 0;
+var R_MIN = 0.030, R_MAX = 0.165;      // zoom range, relative to F
+var VIEW_K = 40.0;                      // 초기 카메라 거리: 40개 두둑이 화면 폭에 맞게 보이도록
+var CAM_X = 17, CAM_Z0 = -20, CAM_Z1 = 8;
+function homeR(){ return clamp(VIEW_K*F/Math.max(240, cw), R_MIN*F, R_MAX*F); }
 var E={x:0,y:0,z:0}, BX={x:1,y:0,z:0}, BY={x:0,y:1,z:0}, BZ={x:0,y:0,z:1};
 
 var skyGrad=null, vignetteGrad=null, sunGrad=null;
@@ -919,6 +1039,9 @@ function resize(){
   if(oldF > 1){
     var k = F/oldF;
     cam.r *= k; goal.r *= k;
+  } else {
+    var r0 = homeR();
+    cam.r = r0; goal.r = r0;
   }
   buildStatic();
 }
@@ -1024,16 +1147,63 @@ function project(x,y,z){
   };
 }
 
+/* ---- 카메라 이동(팬) ---- */
+function clampCam(){
+  goal.tx = clamp(goal.tx, -CAM_X, CAM_X);
+  goal.tz = clamp(goal.tz, CAM_Z0, CAM_Z1);
+}
+function panScreen(dx, dy){
+  if(!F) return;
+  var k = goal.r / F;
+  var fx = goal.tx - E.x, fz = goal.tz - E.z;
+  var fl = Math.sqrt(fx*fx + fz*fz) || 1;
+  fx /= fl; fz /= fl;
+  goal.tx += -dx*k*BX.x - dy*k*fx;
+  goal.tz += -dx*k*BX.z - dy*k*fz;
+  clampCam();
+}
+function camHome(){
+  goal.theta = HOME.theta; goal.phi = HOME.phi;
+  goal.tx = HOME.tx; goal.tz = HOME.tz; goal.ty = HOME.ty;
+  goal.r = homeR();
+  spin = false; updateSpinBtn();
+}
+
 /* ============================================================
    5. terrain
    ============================================================ */
 var LIGHT = (function(){ var v={x:-0.42,y:0.86,z:-0.28}; var l=Math.sqrt(v.x*v.x+v.y*v.y+v.z*v.z); return {x:v.x/l,y:v.y/l,z:v.z/l}; })();
 
+/* 산길 — 앞 잔듸밭에서 두둑 앞길로 이어지는 흙길 */
+var PATHS=[
+  [[-8.4,10.4],[-10.8,8.6],[-13.2,6.6],[-14.6,5.9]],
+  [[-14.6,5.85],[14.6,5.85]]
+];
+function pathDist(x,z){
+  var best=1e9;
+  for(var p=0;p<PATHS.length;p++){
+    var pl=PATHS[p];
+    for(var i=0;i<pl.length-1;i++){
+      var ax=pl[i][0], az=pl[i][1], bx=pl[i+1][0], bz=pl[i+1][1];
+      var dx=bx-ax, dz=bz-az;
+      var dd=dx*dx+dz*dz;
+      var t = dd>0? clamp(((x-ax)*dx+(z-az)*dz)/dd, 0, 1) : 0;
+      var px=ax+dx*t, pz=az+dz*t;
+      var d=Math.sqrt((x-px)*(x-px)+(z-pz)*(z-pz));
+      if(d<best) best=d;
+    }
+  }
+  return best;
+}
+
 function buildTerrain(){
   var P=PAL[season];
-  var zs=[-62,-54,-46,-40,-34,-29,-24.5,-20.5,-17.5,-15,-12.5,-10.5,-9.0,-6.0,-5.2,-4.4,-3.5,-2.95,-2.4,-1.6,-0.8,0,0.7,1.1,1.55,2.0,2.8,3.6,4.4,5.2,5.6,6.6,8.0,9.5,11.5,14,17,21];
+  var zs=[21,17,14,11.5,9.5,8.0,6.6,5.6,5.2,4.4,3.6,2.8,2.0,1.55,1.1,0.7,0,-0.8,-1.6,-2.4,-2.95,-3.5,-4.4,-5.2,-6.0,-7.0,-7.55,-8.1,-9.0,-9.85,-10.7,-11.6,-12.15,-12.7,-13.6,-14.45,-15.3,-16.2,-17.6,-20,-23.5,-28,-34,-41,-50,-60,-70];
   var xs=[];
-  for(var x=-42.5;x<=42.51;x+=2.5) xs.push(x);
+  for(var x=WORLD.x0;x<=WORLD.x1+0.01;){
+    xs.push(x);
+    x += (x>-19 && x<19)? 2.0 : 3.4;
+  }
   terrain=[];
   for(var i=0;i<xs.length-1;i++){
     for(var j=0;j<zs.length-1;j++){
@@ -1047,20 +1217,28 @@ function buildTerrain(){
       var lit = 0.62 + 0.56*Math.max(0,dot);
       var zc=(z0+z1)/2, xc=(x0+x1)/2;
       var base;
-      var inA = (zc>2.0 && zc<5.6), inB=(zc>-2.4 && zc<1.1), inC=(zc>-7.0 && zc<-3.5);
-      var nearFarm = 1 - smoothstep(8.2, 9.8, Math.abs(xc));
-      if((inA||inB||inC) && nearFarm>0.5){
+      var inBed = (zc>2.0 && zc<5.6) || (zc>-2.4 && zc<1.1) || (zc>-7.0 && zc<-3.5) || (zc>-11.6 && zc<-8.1) || (zc>-16.2 && zc<-12.7);
+      var inWall = (zc>1.1 && zc<=2.0) || (zc>-3.5 && zc<=-2.4) || (zc>-8.1 && zc<=-7.0) || (zc>-12.7 && zc<=-11.6);
+      var nearFarm = 1 - smoothstep(14.4, 17.2, Math.abs(xc));
+      if(inBed && nearFarm>0.5){
         base = mix(P.moss, P.moss2, 0.45 + 0.3*Math.sin(xc*0.5+zc*0.3));
-      } else if(((zc>1.1&&zc<2.0)||(zc>-3.5&&zc<-2.4)) && nearFarm>0.5){
+      } else if(inWall && nearFarm>0.5){
         base = nearFarm>0.95 ? P.wall : mix(P.wall, P.moss, 1-nearFarm);
-      } else if(zc<-7.0){
-        base = mix(P.moss, P.moss2, clamp((-zc-7)/26,0,0.7));
+      } else if(zc<-16.2){
+        base = mix(P.moss, P.moss2, clamp((-zc-16.2)/30,0,0.7));
       } else if(zc>=5.8){
         base = P.moss2;
       } else {
         base = P.moss;
       }
       var jitter = 0.05*Math.sin(xc*0.21+zc*0.17) + 0.03*Math.sin(xc*0.09-zc*0.26);
+      /* 흙길: 두둑을 피해 앞 잔듸밭과 두둑 앞길에만 */
+      if(!inBed){
+        var pd = pathDist(xc,zc);
+        if(pd < 0.72){
+          base = mix('#8d7f5b', base, 0.08 + 0.72*smoothstep(0.12,0.72,pd));
+        }
+      }
       var col = shade(base, clamp(lit+jitter, 0.35, 1.6));
       terrain.push({
         pts:[{x:x0,y:y00,z:z0},{x:x1,y:y10,z:z0},{x:x1,y:y11,z:z1},{x:x0,y:y01,z:z1}],
@@ -1072,11 +1250,11 @@ function buildTerrain(){
 
 function pushTerraceLips(items){
   var P=PAL[season];
-  var lips=[[2.0,0.0],[1.1,0.9],[-2.4,1.8]];
+  var lips=[[2.0,0.0],[1.1,0.90],[-3.5,1.80],[-8.1,2.70],[-12.7,3.60]];
   for(var i=0;i<lips.length;i++){
     var z=lips[i][0], y=lips[i][1];
-    for(var seg=0; seg<12; seg++){
-      var x0=-8.4+seg*(16.8/12), x1=-8.4+(seg+1)*(16.8/12);
+    for(var seg=0; seg<16; seg++){
+      var x0=-15.2+seg*(30.4/16), x1=-15.2+(seg+1)*(30.4/16);
       var a=project(x0,y+0.02,z), b=project(x1,y+0.02,z);
       var c=project(x1,y-0.30,z), d=project(x0,y-0.30,z);
       if(!a||!b||!c||!d) continue;
@@ -1093,6 +1271,79 @@ function pushTerraceLips(items){
       })(a,b,c,d)});
     }
   }
+}
+
+/* 각 단의 돌계단 — 산길처럼 보이게 */
+function pushStairs(items){
+  var P=PAL[season];
+  var walls=[[2.0,1.1,0.0,0.90],[-2.4,-3.5,0.90,1.80],[-7.0,-8.1,1.80,2.70],[-11.6,-12.7,2.70,3.60]];
+  var xs=[-12.65, 12.65];
+  for(var w=0;w<walls.length;w++){
+    var zf=walls[w][0], zb=walls[w][1], yf=walls[w][2], yb=walls[w][3];
+    for(var xi=0;xi<xs.length;xi++){
+      var x0=xs[xi]-0.72, x1=xs[xi]+0.72;
+      for(var s=0;s<3;s++){
+        var t0=s/3, t1=(s+1)/3;
+        var za=lerp(zf,zb,t0)-0.02, zb2=lerp(zf,zb,t1)+0.02;
+        var ya=lerp(yf,yb,t0)+0.04, yb2=lerp(yf,yb,t1)+0.02;
+        var a=project(x0,ya,za), b=project(x1,ya,za);
+        var c=project(x1,yb2,zb2), d=project(x0,yb2,zb2);
+        if(!a||!b||!c||!d) continue;
+        items.push({z:(a.z+b.z+c.z+d.z)*0.25, t:1, fn:(function(a,b,c,d,s){
+          return function(){
+            ctx.beginPath();
+            ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.lineTo(c.x,c.y); ctx.lineTo(d.x,d.y);
+            ctx.closePath();
+            ctx.fillStyle=shade(mix(P.wall,'#c9c6b4',0.25), 1.12 + s*0.06);
+            ctx.fill();
+            ctx.strokeStyle='rgba(20,26,18,0.22)'; ctx.lineWidth=1; ctx.stroke();
+          };
+        })(a,b,c,d,s)});
+      }
+    }
+  }
+}
+
+/* 해발 표석 */
+var MARKERS=[
+  {x:-14.8, z:2.1,  alt:480},
+  {x:14.9,  z:-1.5, alt:520},
+  {x:-14.9, z:-7.6, alt:560},
+  {x:14.9,  z:-13.0, alt:600},
+  {x:0.0,   z:-16.9, alt:646}
+];
+function pushMarkers(items){
+  for(var i=0;i<MARKERS.length;i++){
+    var m=MARKERS[i];
+    var b=project(m.x, groundH(m.x,m.z), m.z);
+    if(!b || b.x<-80 || b.x>cw+80 || b.s<2.5) continue;
+    items.push({z:b.z, t:1, fn:(function(m,b){ return function(){ drawMarker(m,b); }; })(m,b)});
+  }
+}
+function drawMarker(m,b){
+  var P=PAL[season];
+  var s=b.s, H=0.72*s;
+  if(H<4) return;
+  ctx.strokeStyle=shade(P.trunk,0.82);
+  ctx.lineWidth=Math.max(1, 0.05*s);
+  ctx.beginPath(); ctx.moveTo(b.x,b.y); ctx.lineTo(b.x,b.y-H); ctx.stroke();
+  ctx.beginPath();
+  ctx.ellipse(b.x, b.y+1, 0.16*s, 0.05*s, 0, 0, TAU);
+  ctx.fillStyle='rgba(0,0,0,0.18)'; ctx.fill();
+  var fs=clamp(s*0.105,7,12.5);
+  var txt='▲ '+m.alt+'m';
+  ctx.save();
+  ctx.font='600 '+fs.toFixed(1)+'px "JetBrains Mono", monospace';
+  var w=ctx.measureText(txt).width+fs*0.9, hh=fs*1.55;
+  var px=b.x+1, py=b.y-H-hh*0.5;
+  ctx.fillStyle='rgba(14,24,16,0.6)';
+  ctx.fillRect(px,py,w,hh);
+  ctx.strokeStyle='rgba(214,232,206,0.22)'; ctx.lineWidth=1;
+  ctx.strokeRect(px,py,w,hh);
+  ctx.fillStyle='rgba(232,242,222,0.82)';
+  ctx.textAlign='left'; ctx.textBaseline='middle';
+  ctx.fillText(txt, px+fs*0.45, py+hh*0.54);
+  ctx.restore();
 }
 
 function pushTerrain(items){
@@ -1316,7 +1567,7 @@ function drawPlotBed(p,q,st){
   ctx.lineWidth = 1;
   ctx.stroke();
 
-  // label
+  // label + 소유자 표식
   var lab = project(p.x, p.y+0.02, p.z+p.hd+0.2);
   if(lab && lab.s>9){
     ctx.save();
@@ -1327,6 +1578,38 @@ function drawPlotBed(p,q,st){
     ctx.fillText(p.id, lab.x, lab.y);
     ctx.restore();
   }
+  // 잠금 표식 — 내 밭은 가까이 볼 때, 남의 밭은 항상
+  if(lab && st && st.planted){
+    var mine = isMine(st);
+    if(!mine || lab.s > 15 || selected===p.id) drawPlotTag(lab, st, mine, selected===p.id);
+  }
+}
+
+/* 두둑 위 소유자 배지 */
+function drawPlotTag(lab, st, mine, isSel){
+  var fs = clamp(lab.s*0.105, 7.5, 12);
+  var txt = mine ? ('🔒 '+ownerOf(st)) : ('🔒 '+ownerOf(st)+'님'+(isSel? ' 재배 중 · 조작 불가':''));
+  ctx.save();
+  ctx.font='600 '+fs.toFixed(1)+'px Pretendard, "Apple SD Gothic Neo", sans-serif';
+  var w = ctx.measureText(txt).width + fs*1.2;
+  var h = fs*1.72;
+  var x = lab.x - w/2, y = lab.y - h - fs*1.55, r = h*0.5;
+  if(x > cw+40 || x+w < -40) { ctx.restore(); return; }
+  ctx.beginPath();
+  ctx.moveTo(x+r,y); ctx.lineTo(x+w-r,y); ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+  ctx.lineTo(x+w,y+h-r); ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+  ctx.lineTo(x+r,y+h); ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+  ctx.lineTo(x,y+r); ctx.quadraticCurveTo(x,y,x+r,y);
+  ctx.closePath();
+  ctx.fillStyle = mine? 'rgba(16,32,18,0.66)' : 'rgba(38,26,8,0.78)';
+  ctx.fill();
+  ctx.strokeStyle = mine? 'rgba(150,200,120,0.55)' : 'rgba(230,186,104,0.8)';
+  ctx.lineWidth = 1;
+  ctx.stroke();
+  ctx.fillStyle = mine? 'rgba(212,238,192,0.94)' : 'rgba(248,216,150,0.98)';
+  ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText(txt, lab.x, y+h*0.54);
+  ctx.restore();
 }
 
 var spriteCache = {};
@@ -1504,28 +1787,34 @@ var trees=[];
   function add(x,z,h,r,type){
     trees.push({x:x, z:z, y:groundH(x,z), h:h, r:r, type:type, seed:rnd()});
   }
-  // back ridge forest
-  for(var i=0;i<34;i++){
-    var x=-21+rnd()*42, z=-17.5+rnd()*9.6;
-    if(Math.abs(x)<9.5 && z>-9) continue;
-    add(x,z, 3.6+rnd()*4.2, 1.0+rnd()*0.9, rnd()<0.62?'pine':'broad');
+  // back ridge forest — 5단 위 능선 뒤
+  for(var i=0;i<72;i++){
+    var x=-34+rnd()*68, z=-31+rnd()*13.5;
+    if(Math.abs(x)<16.2 && z>-18) continue;
+    add(x,z, 3.6+rnd()*4.6, 1.0+rnd()*0.9, rnd()<0.62?'pine':'broad');
   }
   // far hill treeline
-  for(var f=0;f<40;f++){
-    var fx=-40+rnd()*80, fz=-24-rnd()*20;
-    add(fx,fz, 4.2+rnd()*5.0, 1.2+rnd()*1.1, rnd()<0.7?'pine':'broad');
+  for(var f=0;f<72;f++){
+    var fx=-54+rnd()*108, fz=-40-rnd()*26;
+    add(fx,fz, 4.2+rnd()*5.6, 1.2+rnd()*1.1, rnd()<0.7?'pine':'broad');
   }
-  // side forests
-  for(var j=0;j<16;j++){
+  // side forests — 두둑 옆 사면
+  for(var j=0;j<52;j++){
     var side = rnd()<0.5? -1:1;
-    var x2 = side*(9.5+rnd()*10.5), z2=-7+rnd()*14;
-    add(x2,z2, 3.2+rnd()*3.4, 0.95+rnd()*0.8, rnd()<0.55?'pine':'broad');
+    var x2 = side*(17.0+rnd()*17.0), z2=-19+rnd()*27;
+    add(x2,z2, 3.2+rnd()*3.8, 0.95+rnd()*0.85, rnd()<0.55?'pine':'broad');
   }
   // foreground framing
-  add(-9.8, 8.6, 5.6, 1.5, 'pine');
-  add(10.4, 9.0, 5.2, 1.4, 'broad');
-  add(-13.4, 5.2, 4.8, 1.2, 'broad');
-  add(13.6, 4.2, 5.4, 1.3, 'pine');
+  add(-18.6, 8.8, 5.8, 1.5, 'pine');
+  add(19.4, 9.2, 5.4, 1.4, 'broad');
+  add(-22.4, 5.4, 5.0, 1.25, 'broad');
+  add(23.0, 4.4, 5.6, 1.35, 'pine');
+  add(-16.8, 1.4, 4.6, 1.15, 'pine');
+  add(17.2, 0.6, 4.4, 1.1, 'broad');
+  add(-16.4, -5.2, 4.8, 1.2, 'pine');
+  add(16.6, -6.4, 4.6, 1.15, 'broad');
+  add(-17.2, -11.2, 4.4, 1.1, 'broad');
+  add(17.0, -12.2, 4.6, 1.15, 'pine');
   trees.sort(function(a,b){ return 0; });
 })();
 
@@ -1533,15 +1822,21 @@ var undergrowth=[];
 (function(){
   var s2=9173;
   function rnd2(){ s2=(Math.imul(s2,1664525)+1013904223)>>>0; return s2/4294967296; }
-  for(var i=0;i<26;i++){
-    var x=-9.5+rnd2()*19;
-    var z=-8.5+rnd2()*16;
-    if(Math.abs(x)<8.4 && z>-7.6 && z<6.2) continue;
-    undergrowth.push({x:x,z:z,y:groundH(x,z),r:0.22+rnd2()*0.42,t:rnd2()<0.25?'rock':'bush',seed:rnd2()});
+  for(var i=0;i<56;i++){
+    var x=-22+rnd2()*44;
+    var z=-24+rnd2()*36;
+    if(Math.abs(x)<15.2 && z>-17.0 && z<6.2) continue;
+    undergrowth.push({x:x,z:z,y:groundH(x,z),r:0.22+rnd2()*0.46,t:rnd2()<0.28?'rock':'bush',seed:rnd2()});
   }
-  for(var j=0;j<10;j++){
-    var xx=-8+rnd2()*16, zz=6.0+rnd2()*4.5;
-    undergrowth.push({x:xx,z:zz,y:groundH(xx,zz),r:0.18+rnd2()*0.3,t:rnd2()<0.4?'rock':'bush',seed:rnd2()});
+  for(var j=0;j<18;j++){
+    var xx=-20+rnd2()*40, zz=6.0+rnd2()*5.0;
+    undergrowth.push({x:xx,z:zz,y:groundH(xx,zz),r:0.18+rnd2()*0.32,t:rnd2()<0.4?'rock':'bush',seed:rnd2()});
+  }
+  // 능선·사면 바위
+  var boulders=[[-14.9,-9.2,0.7],[15.1,-4.2,0.62],[-15.4,-14.6,0.55],[14.4,-17.6,0.66],[0,-18.4,0.5]];
+  for(var b=0;b<boulders.length;b++){
+    undergrowth.push({x:boulders[b][0],z:boulders[b][1],y:groundH(boulders[b][0],boulders[b][1]),
+      r:boulders[b][2], t:'rock', seed:0.42+b});
   }
 })();
 
@@ -1689,14 +1984,14 @@ function drawTree(t,b){
    8. signboard
    ============================================================ */
 function pushSign(items){
-  var b=project(-5.9, 0.05, 7.1);
+  var b=project(-9.6, groundH(-9.6,7.8)+0.05, 7.8);
   if(!b) return;
   items.push({z:b.z, t:1, fn:drawSign});
 }
 function drawSign(){
   var P=PAL[season];
-  var wx=-5.9, wz=7.1, wy=groundH(-5.9,7.1);
-  var wW=2.1, wH=1.05;
+  var wx=-9.6, wz=7.8, wy=groundH(-9.6,7.8);
+  var wW=2.4, wH=1.15;
   var hw=wW/2;
   var bl=project(wx - BX.x*hw, wy+0.62, wz - BX.z*hw);
   var br=project(wx + BX.x*hw, wy+0.62, wz + BX.z*hw);
@@ -1870,8 +2165,10 @@ function frame(now){
   var items=[];
   pushTerrain(items);
   pushTerraceLips(items);
+  pushStairs(items);
   pushPlots(items);
   pushPlants(items);
+  pushMarkers(items);
   pushCharacter(items);
   pushUndergrowth(items);
   pushTrees(items);
@@ -1908,6 +2205,7 @@ var spin=false;
 var drag = {active:false, id:null, x:0, y:0, moved:0, t:0, startX:0, startY:0};
 var pointers = {};
 var pinchDist = 0;
+var lastCentroid = null;
 
 function canvasPos(ev){
   var r = cv.getBoundingClientRect();
@@ -1921,11 +2219,14 @@ function bindCanvas(){
       drag.active=true; drag.id=ev.pointerId; drag.x=ev.clientX; drag.y=ev.clientY;
       drag.startX=ev.clientX; drag.startY=ev.clientY; drag.moved=0; drag.t=performance.now();
       cv.classList.add('dragging');
+      lastCentroid = null;
     }
     if(Object.keys(pointers).length===2){
       var ks=Object.keys(pointers);
       var a=pointers[ks[0]], b=pointers[ks[1]];
       pinchDist = Math.hypot(a.x-b.x, a.y-b.y);
+      lastCentroid = {x:(a.x+b.x)/2, y:(a.y+b.y)/2};
+      drag.moved += 20;
     }
     if(spin){ spin=false; updateSpinBtn(); }
     if(cv.setPointerCapture){ try{ cv.setPointerCapture(ev.pointerId); }catch(e){} }
@@ -1940,13 +2241,17 @@ function bindCanvas(){
       var ks=Object.keys(pointers);
       var a=pointers[ks[0]], b=pointers[ks[1]];
       var d = Math.hypot(a.x-b.x, a.y-b.y);
+      var cx=(a.x+b.x)/2, cy=(a.y+b.y)/2;
       if(pinchDist>0 && d>0){
         var k = pinchDist/d;
-        goal.r = clamp(goal.r*Math.pow(k,0.85), 0.035*F, 0.115*F);
-        cam.r = clamp(cam.r*Math.pow(k,0.85), 0.035*F, 0.115*F);
+        goal.r = clamp(goal.r*Math.pow(k,0.85), R_MIN*F, R_MAX*F);
+        cam.r = clamp(cam.r*Math.pow(k,0.85), R_MIN*F, R_MAX*F);
       }
       pinchDist = d;
+      if(lastCentroid) panScreen(cx-lastCentroid.x, cy-lastCentroid.y);
+      lastCentroid = {x:cx, y:cy};
       drag.moved += 20;
+      hideHint();
       return;
     }
     if(!drag.active) return;
@@ -1967,6 +2272,7 @@ function bindCanvas(){
     delete pointers[ev.pointerId];
     if(!had) return;
     if(Object.keys(pointers).length===0){
+
       cv.classList.remove('dragging');
       var quick = (performance.now()-drag.t) < 550;
       if(drag.active && drag.moved < 9 && quick){
@@ -1980,6 +2286,7 @@ function bindCanvas(){
       }
       drag.active=false;
       pinchDist=0;
+      lastCentroid=null;
     }
   }
   cv.addEventListener('pointerup', endPointer, {passive:true});
@@ -1987,7 +2294,7 @@ function bindCanvas(){
 
   cv.addEventListener('wheel', function(ev){
     ev.preventDefault();
-    goal.r = clamp(goal.r * Math.exp(ev.deltaY*0.0012), 0.035*F, 0.115*F);
+    goal.r = clamp(goal.r * Math.exp(ev.deltaY*0.0012), R_MIN*F, R_MAX*F);
     hideHint();
   }, {passive:false});
 }
@@ -2024,6 +2331,7 @@ function inPoly(px,py,pts){
 var panelEl = document.getElementById('panel');
 var summaryEl = document.getElementById('summary');
 var detailEl = document.getElementById('detail');
+var panelExpanded = false;
 var modalEl = document.getElementById('modal');
 var certEl = document.getElementById('cert');
 var toastEl = document.getElementById('toast');
@@ -2039,10 +2347,11 @@ function barClass(v, invert){
 }
 
 function summaryHTML(){
-  var planted=0, maxAge=0, val=0;
+  var planted=0, maxAge=0, val=0, others=0;
   for(var i=0;i<IDS.length;i++){
     var st=state[IDS[i]];
     if(st && st.planted && !st.dead){
+      if(!isMine(st)){ others++; continue; }
       planted++;
       if(st.age>maxAge) maxAge=st.age;
       val += plotValue(st);
@@ -2051,12 +2360,23 @@ function summaryHTML(){
   var valStr = planted? fmtWon(val) : '—';
   var ageStr = maxAge? (stageName(maxAge)) : '—';
   var html='';
-  html += '<div class="cell"><span><i class="live"></i>총 식재</span><b>'+(planted*PER_PLOT)+'<i>주</i></b></div>';
-  html += '<div class="cell"><span>최고 연근</span><b>'+(maxAge?maxAge+'<i>년근</i>':'—')+'</b></div>';
+  html += '<div class="cell"><span><i class="live"></i>내 두둑 식재</span><b>'+(planted*PER_PLOT)+'<i>주</i></b></div>';
+  html += '<div class="cell"><span>내 최고 연근</span><b>'+(maxAge?maxAge+'<i>년근</i>':'—')+'</b></div>';
   html += '<div class="cell"><span>예상 가치</span><b>'+valStr+'</b></div>';
   return html;
 }
 
+var pickTier = 'A';
+function tierCounts(k){
+  var mine=0, other=0;
+  for(var i=0;i<IDS.length;i++){
+    var p=PLOT_MAP[IDS[i]];
+    if(p.tier!==k) continue;
+    var st=state[IDS[i]];
+    if(st && st.planted && !st.dead){ if(isMine(st)) mine++; else other++; }
+  }
+  return {mine:mine, other:other};
+}
 function pickHTML(){
   var html='';
   html += '<div class="card">';
@@ -2065,18 +2385,43 @@ function pickHTML(){
   html += '<b>'+(char? escHtml(char.name) : '내 캐릭터 만들기')+'</b>';
   html += '<i>'+(char? 'Lv.'+char.level+' · '+charStageOf(char.level).title : '이름을 지어 키워 보세요')+'</i>';
   html += '<em>›</em></button>';
-  html += '<p class="pick-title">오늘의 밭을 골라 보세요</p>';
-  html += '<p class="pick-sub">12개 두둑 중 하나를 누르면 3년근 산양삼을 심고, 물·잡초·차광을 직접 관리할 수 있습니다. 손가락으로 끌어 산비탈을 한 바퀴 돌려 보세요.</p>';
-  html += '<div class="chips">';
-  for(var i=0;i<IDS.length;i++){
-    var st=state[IDS[i]];
-    var planted = st && st.planted && !st.dead;
-    html += '<button data-plot="'+IDS[i]+'"'+(planted?' data-p="1"':'')+'>'+IDS[i]+'</button>';
+  html += '<p class="pick-title">40개 두둑 중 하나를 골라 보세요</p>';
+  html += '<p class="pick-sub">해발 480~646m, 다섯 고도(A~E)에 두둑이 8개씩 있습니다. <b>한 번 심은 두둑은 심은 사람 이름으로 잠겨</b> 다른 사람은 심거나 돌볼 수 없습니다.</p>';
+  html += '<div class="tiers" role="tablist" aria-label="고도 선택">';
+  for(var t=0;t<TIER_DEF.length;t++){
+    var d=TIER_DEF[t], on=(pickTier===d.k);
+    var tc=tierCounts(d.k);
+    var occ = tc.mine + tc.other;
+    var sub = (480+Math.round(d.y*46))+'m' + (occ? ' · '+occ : '');
+    html += '<button type="button" role="tab" data-tier="'+d.k+'" aria-selected="'+(on?'true':'false')+'"'+(on?' class="on"':'')+'>'+d.k+'<i>'+sub+'</i></button>';
   }
   html += '</div>';
+  html += '<div class="chips">';
+  for(var i=0;i<IDS.length;i++){
+    var pid=IDS[i], pp=PLOT_MAP[pid];
+    if(pp.tier!==pickTier) continue;
+    var ps=state[pid];
+    var planted = ps && ps.planted && !ps.dead;
+    var lk = ps && ps.planted && !isMine(ps);
+    html += '<button type="button" data-plot="'+pid+'"'+(planted?' data-p="1"':'')+(lk?' data-lock="1"':'')+(selected===pid?' class="on"':'')+'>'+pid+(lk?'<em>🔒</em>':(planted?'<em>🌱</em>':''))+'</button>';
+  }
+  html += '</div>';
+  var nb=0, nbn=[];
+  for(var q=0;q<IDS.length;q++){
+    var qs=state[IDS[q]];
+    if(qs && qs.planted && !isMine(qs)){
+      nb++;
+      var no=ownerOf(qs);
+      if(nbn.indexOf(no)<0) nbn.push(no);
+    }
+  }
+  if(nb>0){
+    html += '<p class="note">🔒 이웃 농가 두둑 <b>'+nb+'개</b> · '+escHtml(nbn.join(' · '))+' — D·E 고도에서 잠긴 밭을 눌러 보세요</p>';
+  }
   if(harvestTotals.count>0){
     html += '<p class="note">지금까지 <b>'+harvestTotals.count+'회</b> 수확 · 누계 <b>'+fmtWon(harvestTotals.value)+'</b></p>';
   }
+  html += '<p class="note">끌어서 산을 돌리고, 두 손가락으로 확대·이동하거나 오른쪽 방향 버튼으로 40개 두둑을 둘러보세요.</p>';
   html += '</div>';
   return html;
 }
@@ -2084,7 +2429,9 @@ function pickHTML(){
 function detailHTML(id){
   var st=state[id], p=PLOT_MAP[id];
   var html='';
-  var tierTxt = p.tier==='A'?'아랫두둑':(p.tier==='B'?'가운데두둑':'윗두둑');
+  var tierTxt = TIER_NAMES[p.tier] || '두둑';
+  var alt = 480 + Math.round(p.y*46);
+  var mine = isMine(st);
   var status='', tagCls='idle';
   if(!st || !st.planted){ status='비어 있는 밭'; tagCls='idle'; }
   else if(st.dead){ status='고사'; tagCls='bad'; }
@@ -2092,10 +2439,34 @@ function detailHTML(id){
 
   html += '<div class="sel-head">';
   html += '<span class="pid">'+id+'</span>';
-  html += '<div class="meta"><span class="sub">'+tierTxt+' · 해발 약 '+(520+Math.round(p.y*7))+'m · SSRC-'+id+'</span>';
-  html += '<span class="tag '+tagCls+'">'+status+'</span></div>';
+  html += '<div class="meta"><span class="sub">'+tierTxt+' · 해발 약 '+alt+'m · SSRC-'+id+'</span>';
+  if(st && st.planted && !mine){
+    html += '<span class="tag lock">🔒 '+escHtml(ownerOf(st))+'님 재배 중 · 타인 식재/조작 불가</span>';
+  } else if(st && st.planted && !st.dead){
+    html += '<span class="tag '+tagCls+'">'+status+'</span>';
+    html += '<span class="tag mine">🔒 소유자: '+escHtml(ownerOf(st))+' · 타인 식재 잠금</span>';
+  } else {
+    html += '<span class="tag '+tagCls+'">'+status+'</span>';
+  }
+  html += '</div>';
   html += '<button class="icon-btn" data-act="close" aria-label="닫기">✕</button>';
   html += '</div>';
+
+  /* ---- 남의 밭: 읽기만 ---- */
+  if(st && st.planted && !mine){
+    html += '<div class="card lockcard">';
+    html += '<div class="lockhead"><span class="lockic">🔒</span><div><b>'+escHtml(ownerOf(st))+'님 재배 중</b><i>타인 식재 · 조작 불가</i></div></div>';
+    html += '<div class="rows">';
+    html += '<div class="row"><span class="k">소유자</span><span class="v strong" style="grid-column:2/4">'+escHtml(ownerOf(st))+(st.community?' · 이웃 농가':'')+'</span></div>';
+    html += '<div class="row"><span class="k">연근</span><span class="v" style="grid-column:2/4">'+stageName(st.age)+' · 식재 '+st.plantedDate+'</span></div>';
+    html += '<div class="row"><span class="k">건강도</span><div class="bar"><i class="'+barClass(st.health)+'" style="width:'+st.health+'%"></i></div><span class="v mono">'+Math.round(st.health)+'</span></div>';
+    html += '<div class="row"><span class="k">토양수분</span><div class="bar"><i class="'+(st.moisture<35?'low':(st.moisture<55?'mid':'wet'))+'" style="width:'+st.moisture+'%"></i></div><span class="v mono">'+Math.round(st.moisture)+'</span></div>';
+    html += '</div>';
+    html += '<p class="note">한 번 심은 두둑은 심은 사람 이름으로 잠깁니다. 이 두둑은 <b>'+escHtml(ownerOf(st))+'</b>님 밭이라 <b>심기 · 물주기 · 잡초 · 차광 · 키우기 · 수확</b>을 할 수 없습니다.</p>';
+    html += '</div>';
+    html += '<p class="note">잠금·소유 정보는 이 기기의 브라우저 저장소에 기록됩니다. 여러 기기가 동시에 같은 밭을 잠그려면 서버(DB)가 필요합니다.</p>';
+    return html;
+  }
 
   if(!st || !st.planted){
     html += '<div class="card">';
@@ -2105,6 +2476,7 @@ function detailHTML(id){
     html += '<div class="row"><span class="k">경사</span><span class="v">북동향 18°</span></div>';
     html += '</div>';
     html += '<div class="acts"><button class="primary wide" data-act="plant">🌱 3년근 산양삼 심기</button></div>';
+    html += '<p class="note">심는 순간 <b>'+escHtml(myOwnerName())+'</b> 이름으로 잠깁니다 · 다른 사람은 이 두둑에 심을 수 없습니다.</p>';
     html += '<p class="note">3년근 모종을 심으면 <b>5년근부터 수확</b>할 수 있습니다. 1년에 한 번 <b>1년 키우기</b>로 생육 연차를 올려 주세요.</p>';
     html += '</div>';
     return html;
@@ -2120,6 +2492,7 @@ function detailHTML(id){
 
   var shadeTag = (st.shade>=70 && st.shade<=80)? '적정' : (st.shade<70? '부족':'과다');
   html += '<div class="card"><div class="rows">';
+  html += '<div class="row"><span class="k">소유자</span><span class="v" style="grid-column:2/4">🔒 '+escHtml(ownerOf(st))+' · 타인 식재 잠금'+(st.plantedAt?' · ' + st.plantedAt+' 심음':'')+'</span></div>';
   html += '<div class="row"><span class="k">연근</span><span class="v strong" style="grid-column:2/4">'+stageName(st.age)+' · 식재 '+st.plantedDate+'</span></div>';
   html += '<div class="row"><span class="k">건강도</span><div class="bar"><i class="'+barClass(st.health)+'" style="width:'+st.health+'%"></i></div><span class="v mono">'+Math.round(st.health)+'</span></div>';
   html += '<div class="row"><span class="k">토양수분</span><div class="bar"><i class="'+(st.moisture<35?'low':(st.moisture<55?'mid':'wet'))+'" style="width:'+st.moisture+'%"></i></div><span class="v mono">'+Math.round(st.moisture)+'</span></div>';
@@ -2150,8 +2523,10 @@ function renderPanel(){
   summaryEl.innerHTML = summaryHTML();
   if(detailEl) detailEl.innerHTML = selected? detailHTML(selected) : pickHTML();
   if(panelEl){
-    panelEl.dataset.open = selected? '1':'0';
+    panelEl.dataset.open = (selected || panelExpanded)? '1':'0';
   }
+  var tab=document.getElementById('peektab');
+  if(tab){ tab.innerHTML = (selected || panelExpanded)? '접기 <b>▾</b>' : '두둑 목록 <b>▴</b>'; }
   placeControls();
   setTimeout(placeControls, 60);
   setTimeout(placeControls, 520);
@@ -2160,12 +2535,14 @@ function renderPanel(){
 function selectPlot(id){
   if(!PLOT_MAP[id]) return;
   selected=id;
-  if(char) charGoTo(id);
+  /* 남의 밭에는 캐릭터가 다가가지 않는다 */
+  if(char && isMine(state[id])) charGoTo(id);
   renderPanel();
   hideHint();
 }
 function closeSelection(){
   selected=null;
+  panelExpanded=false;
   renderPanel();
 }
 
@@ -2195,14 +2572,24 @@ function doAction(act){
   var st=state[id];
   if(act==='close'){ closeSelection(); return; }
 
+  /* 남의 밭은 어떤 조작도 받지 않는다 */
+  if(st && st.planted && !isMine(st)){
+    toast('🔒 '+ownerOf(st)+'님 재배 중 · 타인 식재/조작 불가');
+    renderPanel();
+    return;
+  }
+
   if(act==='plant'){
+    if(st && st.planted && !st.dead){ toast(id+' 밭은 이미 심겨 있습니다'); renderPanel(); return; }
+    var nm = myOwnerName();
     state[id] = {
       planted:true, age:3, health:72, moisture:58, shade:78, weeds:6,
-      plantedDate: todayISO(), dead:false
+      plantedDate: todayISO(), dead:false,
+      owner: nm, locked:true, plantedAt: todayISO(), community:false
     };
     anims[id]={type:'plant', start:performance.now()};
     persist(id);
-    toast(id+' 밭에 3년근 산양삼을 심었습니다');
+    toast(id+' 밭에 3년근 산양삼을 심었습니다 · 🔒 '+nm+' 소유로 잠김');
     if(char){ charGoTo(id); charXp(CHAR_XP.plant, 'plant'); }
     renderPanel();
     return;
@@ -2210,9 +2597,10 @@ function doAction(act){
   if(!st || !st.planted) return;
 
   if(act==='clear'){
-    state[id] = {planted:false, age:0, health:0, moisture:50, shade:78, weeds:0, plantedDate:todayISO(), dead:false};
+    state[id] = {planted:false, age:0, health:0, moisture:50, shade:78, weeds:0,
+                 plantedDate:todayISO(), dead:false, owner:'', locked:false, plantedAt:'', community:false};
     persist(id);
-    toast(id+' 밭을 정리했습니다');
+    toast(id+' 밭을 정리했습니다 · 이제 누구든 심을 수 있습니다');
     renderPanel();
     return;
   }
@@ -2260,6 +2648,8 @@ function doAction(act){
 
 function growOneYear(id){
   var st=state[id];
+  if(!st || !st.planted) return;
+  if(!isMine(st)){ toast('🔒 '+ownerOf(st)+'님 재배 중 · 타인 조작 불가'); return; }
   var before = st.age;
   var dmg=0;
   if(st.moisture<30) dmg+=16;
@@ -2304,7 +2694,7 @@ function certHash(id){
   var st=state[id];
   var raw = [
     '고려산삼영농조합', 'SSRC-'+id, st.plantedDate, st.age, Math.round(st.health),
-    '37.2375462485963,128.101867219525', '싸리치길 122'
+    ownerOf(st)||OWNER_DEFAULT, '37.2375462485963,128.101867219525', '싸리치길 122'
   ].join('|');
   return sha256hex(raw);
 }
@@ -2312,6 +2702,8 @@ function certHash(id){
 function openCert(id){
   if(!certEl) return;
   var st=state[id];
+  if(!st || !st.planted) return;
+  if(!isMine(st)){ toast('🔒 '+ownerOf(st)+'님 재배 중 · 타인 인증서/수확 불가'); return; }
   certPlotId=id;
   harvestArmed=false;
   var h = certHash(id);
@@ -2325,6 +2717,7 @@ function openCert(id){
   html += '<dl class="cert-rows">';
   html += '<div><dt>발급기관</dt><dd>고려산삼영농조합</dd></div>';
   html += '<div><dt>재배번호</dt><dd class="mono">SSRC-'+id+'</dd></div>';
+  html += '<div><dt>재배자</dt><dd>'+escHtml(ownerOf(st)||OWNER_DEFAULT)+' <span style="font-weight:400;font-size:11px;color:#6f7f5e">(타인 식재 잠금)</span></dd></div>';
   html += '<div><dt>품목</dt><dd>산양삼 (천종) · 자연림 재배</dd></div>';
   html += '<div><dt>연근</dt><dd>'+stageName(st.age)+' · 건강도 '+Math.round(st.health)+'</dd></div>';
   html += '<div><dt>식재일</dt><dd class="mono">'+st.plantedDate+'</dd></div>';
@@ -2356,10 +2749,13 @@ function closeCert(){
 }
 function harvest(id){
   var st=state[id];
+  if(!st || !st.planted) return;
+  if(!isMine(st)){ toast('🔒 '+ownerOf(st)+'님 재배 중 · 타인 수확 불가'); return; }
   var roots=PER_PLOT;
   var value = Math.round(roots*unitPrice(st.age)*(0.65+0.35*st.health/100));
   var weight = (st.age*2.6 + st.health*0.12).toFixed(1);
-  state[id] = {planted:false, age:0, health:0, moisture:52, shade:78, weeds:0, plantedDate:todayISO(), dead:false};
+  state[id] = {planted:false, age:0, health:0, moisture:52, shade:78, weeds:0,
+               plantedDate:todayISO(), dead:false, owner:'', locked:false, plantedAt:'', community:false};
   persist(id);
   harvestTotals.count += 1;
   harvestTotals.value += value;
@@ -2402,6 +2798,7 @@ function certDocHTML(id){
   var rows='';
   rows += '<div><dt>발급기관</dt><dd>고려산삼영농조합</dd></div>';
   rows += '<div><dt>재배번호</dt><dd class="mono">SSRC-'+escHtml(id)+'</dd></div>';
+  rows += '<div><dt>재배자</dt><dd>'+escHtml(ownerOf(st)||OWNER_DEFAULT)+'</dd></div>';
   rows += '<div><dt>품목</dt><dd>산양삼 (천종) · 자연림 재배</dd></div>';
   rows += '<div><dt>연근</dt><dd>'+escHtml(stageName(st.age))+' · 건강도 '+Math.round(st.health)+'</dd></div>';
   rows += '<div><dt>식재일</dt><dd class="mono">'+escHtml(st.plantedDate)+'</dd></div>';
@@ -2522,9 +2919,11 @@ var charScreenBox = null;
 var chPos = {x:0.2, z:1.5, y:0, tx:2.4, tz:1.6, face:1, speed:1.35, moving:false,
              walkPhase:0, hop:0, hopAt:0, hopNext:0, nextWander:0};
 var CHAR_SPOTS = [
-  {x:-7.0,z:1.6},{x:-3.6,z:1.55},{x:0.2,z:1.5},{x:3.6,z:1.6},{x:7.0,z:1.55},
-  {x:-6.6,z:-3.0},{x:-3.4,z:-2.95},{x:0.1,z:-3.05},{x:3.5,z:-2.95},{x:6.8,z:-3.0},
-  {x:-6.2,z:5.75},{x:0.3,z:5.85},{x:6.2,z:5.75}
+  {x:-12.6,z:1.6},{x:-8.6,z:1.55},{x:-4.4,z:1.5},{x:0.2,z:1.5},{x:4.6,z:1.6},{x:8.8,z:1.55},{x:12.6,z:1.6},
+  {x:-11.5,z:-3.0},{x:-6.6,z:-2.95},{x:0.1,z:-3.05},{x:6.4,z:-2.95},{x:11.4,z:-3.0},
+  {x:-9.6,z:-7.55},{x:0.3,z:-7.6},{x:9.4,z:-7.55},
+  {x:-6.2,z:-12.15},{x:0.4,z:-12.2},{x:6.0,z:-12.15},
+  {x:-6.2,z:5.75},{x:0.3,z:5.85},{x:12.0,z:5.8}
 ];
 
 function charNormalize(v){
@@ -2732,8 +3131,8 @@ function drawParticles(){
 
 /* ---- 움직임 ---- */
 function charWalkTo(x, z, speed){
-  chPos.tx = clamp(x, -8.2, 8.2);
-  chPos.tz = clamp(z, -7.4, 7.6);
+  chPos.tx = clamp(x, -14.0, 14.0);
+  chPos.tz = clamp(z, -15.6, 7.6);
   chPos.speed = speed || 1.5;
   chPos.nextWander = performance.now() + 6500 + Math.random()*3500;
 }
@@ -2741,7 +3140,7 @@ function charGoTo(id){
   if(!char) return;
   var p = PLOT_MAP[id];
   if(!p) return;
-  charWalkTo(p.x + (p.x>=0? -0.85 : 0.85), p.z + p.hd + 0.55, 2.5);
+  charWalkTo(p.x + (p.x>=0? -(p.hw+0.38) : (p.hw+0.38)), p.z + p.hd + 0.45, 2.5);
   chPos.hopAt = performance.now();
 }
 function stepCharacter(dt){
@@ -3311,10 +3710,17 @@ function setSeason(s, save){
 function bindUI(){
   if(panelEl){
     panelEl.addEventListener('click', function(ev){
+      var gp = ev.target.closest? ev.target.closest('.grip, .summary') : null;
+      if(gp && !selected){
+        panelExpanded = !panelExpanded;
+        renderPanel();
+        return;
+      }
       var b = ev.target.closest? ev.target.closest('button') : null;
       if(!b) return;
       if(b.dataset.act==='char'){ openChar(); return; }
       if(b.dataset.act){ doAction(b.dataset.act); return; }
+      if(b.dataset.tier){ pickTier=b.dataset.tier; renderPanel(); return; }
       if(b.dataset.plot){ selectPlot(b.dataset.plot); return; }
     });
   }
@@ -3411,11 +3817,35 @@ function bindUI(){
     });
   }
   var zin=document.getElementById('zin');
-  if(zin) zin.addEventListener('click', function(){ goal.r=clamp(goal.r-0.008*F, 0.035*F, 0.115*F); hideHint(); });
+  if(zin) zin.addEventListener('click', function(){ goal.r=clamp(goal.r-0.008*F, R_MIN*F, R_MAX*F); hideHint(); });
   var zout=document.getElementById('zout');
-  if(zout) zout.addEventListener('click', function(){ goal.r=clamp(goal.r+0.008*F, 0.035*F, 0.115*F); hideHint(); });
+  if(zout) zout.addEventListener('click', function(){ goal.r=clamp(goal.r+0.008*F, R_MIN*F, R_MAX*F); hideHint(); });
   var sp=document.getElementById('spin');
   if(sp) sp.addEventListener('click', function(){ spin=!spin; updateSpinBtn(); hideHint(); });
+
+  /* 시점 이동 버튼 · 키보드 */
+  var pads = document.querySelectorAll ? document.querySelectorAll('[data-pan]') : [];
+  for(var pi=0;pi<pads.length;pi++){
+    pads[pi].addEventListener('click', function(){
+      var d=this.getAttribute('data-pan');
+      if(d==='up') panScreen(0, 52);
+      else if(d==='down') panScreen(0, -52);
+      else if(d==='left') panScreen(-52, 0);
+      else if(d==='right') panScreen(52, 0);
+      else if(d==='home') camHome();
+      hideHint();
+    });
+  }
+  window.addEventListener('keydown', function(ev){
+    if(!ev || !ev.key) return;
+    var tag = (ev.target && ev.target.tagName) || '';
+    if(tag==='INPUT' || tag==='TEXTAREA') return;
+    if(ev.key==='ArrowUp'){ panScreen(0, 44); hideHint(); }
+    else if(ev.key==='ArrowDown'){ panScreen(0, -44); hideHint(); }
+    else if(ev.key==='ArrowLeft'){ panScreen(-44, 0); hideHint(); }
+    else if(ev.key==='ArrowRight'){ panScreen(44, 0); hideHint(); }
+    else if(ev.key==='Home'){ camHome(); }
+  });
 
   if(cv) bindCanvas();
   window.addEventListener('resize', resize);
@@ -3478,6 +3908,22 @@ window.__ssrc = {
             w:Math.round(maxX-minX), h:Math.round(maxY-minY), cw:cw, ch:ch};
   },
   state: function(){ return state; },
+  ids: function(){ return IDS.slice(); },
+  plot: function(id){
+    var p=PLOT_MAP[id]; if(!p) return null;
+    return {id:p.id, x:p.x, z:p.z, y:p.y, hw:p.hw, hd:p.hd, tier:p.tier};
+  },
+  tiers: function(){ return TIER_DEF.slice(); },
+  alts: function(){ var a=[]; for(var i=0;i<TIER_DEF.length;i++){ a.push(480+Math.round(TIER_DEF[i].y*46)); } return a; },
+  world: function(){ return {x0:WORLD.x0, x1:WORLD.x1, z0:WORLD.z0, z1:WORLD.z1}; },
+  ground: function(x,z){ return groundH(x,z); },
+  owner: function(id){ return state[id]? ownerOf(state[id]) : ''; },
+  isMine: function(id){ return isMine(state[id]); },
+  myName: function(){ return myOwnerName(); },
+  pan: function(dx,dy){ panScreen(dx,dy); },
+  camState: function(){ return {theta:cam.theta, phi:cam.phi, r:cam.r, tx:cam.tx, tz:cam.tz, ty:cam.ty, F:F}; },
+  pickTier: function(k){ if(k){ pickTier=k; renderPanel(); } return pickTier; },
+  panelHTML: function(){ return detailEl? detailEl.innerHTML : ''; },
   char: function(){ return char; },
   charCreate: charCreate,
   charRename: charRename,
