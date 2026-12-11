@@ -2519,12 +2519,12 @@ var charFloats = [];
 var charSparks = [];
 var charScreen = null;
 var charScreenBox = null;
-var chPos = {x:-3.7, z:3.9, y:0, tx:-3.0, tz:3.4, face:1, speed:1.35, moving:false,
+var chPos = {x:0.2, z:1.5, y:0, tx:2.4, tz:1.6, face:1, speed:1.35, moving:false,
              walkPhase:0, hop:0, hopAt:0, hopNext:0, nextWander:0};
 var CHAR_SPOTS = [
-  {x:-6.9,z:6.0},{x:0.2,z:6.6},{x:6.6,z:5.8},{x:-7.4,z:2.4},
-  {x:-3.7,z:3.9},{x:3.6,z:4.4},{x:-3.7,z:-0.6},{x:3.4,z:0.3},
-  {x:-3.6,z:-4.9},{x:3.5,z:-5.7},{x:0.1,z:2.0},{x:7.2,z:-2.0}
+  {x:-7.0,z:1.6},{x:-3.6,z:1.55},{x:0.2,z:1.5},{x:3.6,z:1.6},{x:7.0,z:1.55},
+  {x:-6.6,z:-3.0},{x:-3.4,z:-2.95},{x:0.1,z:-3.05},{x:3.5,z:-2.95},{x:6.8,z:-3.0},
+  {x:-6.2,z:5.75},{x:0.3,z:5.85},{x:6.2,z:5.75}
 ];
 
 function charNormalize(v){
@@ -2621,7 +2621,7 @@ function charCreate(name, style, color){
   };
   charDraft.name = char.name; charDraft.style = char.style; charDraft.color = char.color;
   charSave();
-  chPos.x = -3.7; chPos.z = 3.9; chPos.tx = -2.6; chPos.tz = 4.4;
+  chPos.x = 0.2; chPos.z = 1.5; chPos.tx = 2.2; chPos.tz = 1.55;
   chPos.hopAt = performance.now();
   charSparkle(22, true);
   charSay('안녕하세요, '+nm+'예요!', 3800);
@@ -2776,7 +2776,7 @@ function pushCharacter(items){
   if(!char) return;
   var pr = project(chPos.x, chPos.y, chPos.z);
   if(!pr) return;
-  items.push({z:pr.z, t:1, fn:(function(pr){ return function(){ drawCharacter(pr); }; })(pr)});
+  items.push({z:pr.z - 0.45, t:1, fn:(function(pr){ return function(){ drawCharacter(pr); }; })(pr)});
 }
 
 /* ---- 3D 캐릭터 그리기 ---- */
