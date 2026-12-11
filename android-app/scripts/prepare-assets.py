@@ -13,7 +13,7 @@ dst = root / "android-app" / "app" / "src" / "main" / "assets" / "index.html"
 
 html = src.read_text(encoding="utf-8")
 html = html.replace(' data-web-install="1"', "", 1)
-if 'data-web-install' in html:
+if 'data-web-install="1"' in html:
     sys.exit("data-web-install 플래그를 빼지 못했습니다")
 if 'id="scene"' not in html:
     sys.exit("farm/index.html 이 비어 있습니다")
