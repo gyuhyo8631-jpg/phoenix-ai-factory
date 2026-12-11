@@ -1,0 +1,81 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "android-app/**"
+      - ".github/workflows/build-android-apk.yml"
+      - "farm/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 소스 받기
+        uses: actions/checkout@v4
+
+      - name: JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+
+      - name: 오프라인 저장본 넣기
+        run: python3 android-app/scripts/prepare-assets.py
+
+      - name: assembleRelease
+        working-directory: android-app
+        run: gradle --no-daemon --stacktrace assembleRelease
+
+      - name: APK 이름 정리 · 서명 확인
+        run: |
+          set -e
+          mkdir -p out
+          cp android-app/app/build/outputs/apk/release/app-release.apk out/koryo-sanyangsam-metaverse.apk
+          BT="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
+          "$BT/apksigner" verify --verbose out/koryo-sanyangsam-metaverse.apk
+          ls -l out/
+
+      - name: APK 보관
+        uses: actions/upload-artifact@v4
+        with:
+          name: koryo-sanyangsam-metaverse-apk
+          path: out/koryo-sanyangsam-metaverse.apk
+          retention-days: 90
+
+      - name: GitHub Release 에 올리기
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          TAG="apk-v1.0.0"
+          NOTES="고려산삼영농조합 · 싸리치 산양삼 메타버스 안드로이드 앱
+
+          설치: 내려받은 APK를 눌러 설치하세요. 처음 한 번 '출처를 알 수 없는 앱 설치' 허용이 필요합니다.
+          앱은 https://ai.phoenix-uos.com/farm/ 을 열고, 인터넷이 없으면 앱에 저장된 산을 엽니다."
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" out/koryo-sanyangsam-metaverse.apk --clobber
+          else
+            gh release create "$TAG" out/koryo-sanyangsam-metaverse.apk \
+              --title "고려산삼 산양삼 메타버스 APK v1.0.0" \
+              --notes "$NOTES" \
+              --latest
+          fi
+          gh release view "$TAG" --json url,assets
