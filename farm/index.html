@@ -1,0 +1,2272 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0d1511">
+<title>싸리치 산양삼 메타버스</title>
+<style>
+:root{
+  color-scheme: dark;
+  --pw: 402px;
+  --peek: 104px;
+  --surface: rgba(14,21,16,.86);
+  --surface-2: rgba(255,255,255,.055);
+  --btn: rgba(255,255,255,.07);
+  --line: rgba(214,232,206,.14);
+  --text: #edf3e6;
+  --muted: #9dae97;
+  --accent: #e0b45c;
+  --moss: #8db46c;
+  --danger: #d9776a;
+  --scene-text: #f1f6ec;
+  --scene-muted: rgba(228,239,221,.66);
+  --scrim: linear-gradient(180deg, rgba(7,12,9,.66), rgba(7,12,9,.24) 55%, rgba(7,12,9,0));
+}
+@media (prefers-color-scheme: light){
+  :root{
+    color-scheme: light;
+    --surface: rgba(247,242,231,.94);
+    --surface-2: rgba(40,52,34,.05);
+    --btn: rgba(40,52,34,.055);
+    --line: rgba(35,48,30,.15);
+    --text: #1e2a1d;
+    --muted: #6d7b64;
+    --accent: #9d701c;
+    --moss: #5b7a3d;
+    --danger: #a8483a;
+    --scrim: linear-gradient(180deg, rgba(12,20,14,.62), rgba(12,20,14,.2) 55%, rgba(12,20,14,0));
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#0b120e}
+body{
+  font-family:Pretendard,system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  overscroll-behavior:none;
+}
+#scene{position:fixed;left:0;top:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#scene.dragging{cursor:grabbing}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:fixed;left:0;right:0;top:0;z-index:20;
+  padding:calc(10px + env(safe-area-inset-top)) 16px 34px;
+  display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
+  background:var(--scrim);pointer-events:none;
+}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 auto}
+.brand>div{min-width:0}
+.brand .mark{width:30px;height:30px;flex:none;opacity:.95}
+.brand h1{
+  font-family:Hahmlet,serif;font-weight:600;font-size:19px;line-height:1.15;
+  margin:0;letter-spacing:-.015em;color:var(--scene-text);
+  text-shadow:0 1px 12px rgba(0,0,0,.45);
+}
+.brand p{
+  font-size:10.5px;line-height:1.35;margin:4px 0 0;color:var(--scene-muted);
+  letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.brand p.geo{
+  font-family:"JetBrains Mono",ui-monospace,monospace;
+  font-size:9px;margin:2px 0 0;opacity:.8;letter-spacing:.02em;
+}
+.seasons{
+  display:flex;gap:2px;padding:3px;border-radius:999px;flex:none;
+  background:rgba(9,15,11,.46);border:1px solid rgba(255,255,255,.14);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  pointer-events:auto;
+}
+.seasons button{
+  font-family:Pretendard,sans-serif;font-size:11.5px;font-weight:500;
+  padding:6px 9px;border:0;border-radius:999px;background:transparent;
+  color:rgba(238,246,232,.75);transition:background .2s,color .2s;
+}
+.seasons button[aria-pressed="true"]{background:var(--accent);color:#1b1407;font-weight:700}
+
+/* ---------- hint + controls ---------- */
+.hint{
+  position:fixed;z-index:18;left:50%;transform:translateX(-50%);
+  bottom:calc(100vh - var(--panelTop, calc(100vh - var(--peek))) + 74px);
+  transition:bottom .46s cubic-bezier(.22,.9,.28,1), opacity .8s ease, transform .8s ease;
+  font-size:11px;letter-spacing:.01em;color:rgba(240,247,235,.9);
+  background:rgba(9,15,11,.52);border:1px solid rgba(255,255,255,.13);
+  padding:7px 13px;border-radius:999px;white-space:nowrap;
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  pointer-events:none;
+  max-width:92vw;overflow:hidden;text-overflow:ellipsis;
+}
+.hint.out{opacity:0;transform:translateX(-50%) translateY(6px)}
+
+.controls{
+  position:fixed;z-index:19;right:14px;
+  bottom:calc(100vh - var(--panelTop, calc(100vh - var(--peek))) + 20px);
+  display:flex;flex-direction:column;gap:8px;
+  transition:bottom .46s cubic-bezier(.22,.9,.28,1);
+}
+.controls button{
+  width:42px;height:42px;border-radius:14px;
+  border:1px solid rgba(255,255,255,.15);
+  background:rgba(10,17,12,.55);color:#eef5e8;
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  display:grid;place-items:center;font-size:18px;line-height:1;
+  transition:transform .14s ease, background .2s;
+}
+.controls button:active{transform:scale(.93)}
+.controls button[data-on="1"]{background:var(--accent);color:#1b1407;border-color:transparent}
+.controls svg{width:18px;height:18px}
+
+/* ---------- panel ---------- */
+.panel{
+  position:fixed;left:0;right:0;bottom:0;z-index:30;
+  background:var(--surface);
+  -webkit-backdrop-filter:blur(26px) saturate(1.15);backdrop-filter:blur(26px) saturate(1.15);
+  border-top:1px solid var(--line);
+  border-radius:24px 24px 0 0;
+  box-shadow:0 -20px 46px rgba(0,0,0,.42);
+  max-height:80vh;overflow:hidden;
+  padding-bottom:env(safe-area-inset-bottom);
+  transform:translateY(calc(100% - var(--peek)));
+  transition:transform .46s cubic-bezier(.22,.9,.28,1);
+}
+.panel[data-open="1"]{transform:translateY(0)}
+.grip{
+  width:38px;height:4px;border-radius:99px;margin:9px auto 2px;
+  background:var(--line);
+}
+.panel-scroll{
+  max-height:calc(80vh - 20px);
+  overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  padding:0 16px calc(22px + env(safe-area-inset-bottom));
+  scrollbar-width:none;
+}
+.panel-scroll::-webkit-scrollbar{display:none}
+
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:0;height:calc(var(--peek) - 17px);align-items:center}
+.summary .cell{display:flex;flex-direction:column;gap:3px;min-width:0}
+.summary span{font-size:10px;color:var(--muted);letter-spacing:.02em}
+.summary b{
+  font-family:"JetBrains Mono",ui-monospace,monospace;font-size:15.5px;font-weight:600;
+  letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.summary b i{font-style:normal;font-size:10px;font-weight:400;color:var(--muted);margin-left:2px}
+.summary .live{
+  display:inline-block;width:5px;height:5px;border-radius:99px;background:var(--moss);
+  margin-right:5px;vertical-align:1px;
+  box-shadow:0 0 0 0 rgba(141,180,108,.6);animation:pulse 2.4s infinite;
+}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(141,180,108,.45)}
+  70%{box-shadow:0 0 0 7px rgba(141,180,108,0)}
+  100%{box-shadow:0 0 0 0 rgba(141,180,108,0)}
+}
+
+.card{
+  background:var(--surface-2);border:1px solid var(--line);
+  border-radius:16px;padding:13px 14px;margin-bottom:10px;
+}
+.sel-head{display:flex;align-items:flex-start;gap:10px;margin:2px 0 10px}
+.sel-head .pid{
+  font-family:Hahmlet,serif;font-size:26px;font-weight:600;line-height:1;
+  letter-spacing:-.02em;
+}
+.sel-head .meta{display:flex;flex-direction:column;gap:5px;flex:1;min-width:0;padding-top:2px}
+.sel-head .sub{font-size:11.5px;color:var(--muted);line-height:1.3}
+.tag{
+  display:inline-flex;align-items:center;gap:4px;align-self:flex-start;
+  font-size:10px;font-weight:600;letter-spacing:.02em;
+  padding:3px 8px;border-radius:99px;white-space:nowrap;
+}
+.tag.good{background:rgba(141,180,108,.16);color:var(--moss)}
+.tag.warn{background:rgba(224,180,92,.16);color:var(--accent)}
+.tag.bad{background:rgba(217,119,106,.16);color:var(--danger)}
+.tag.idle{background:var(--btn);color:var(--muted)}
+.icon-btn{
+  width:30px;height:30px;flex:none;border-radius:99px;border:1px solid var(--line);
+  background:transparent;color:var(--muted);display:grid;place-items:center;font-size:13px;
+}
+
+.rows{display:flex;flex-direction:column;gap:9px}
+.row{display:grid;grid-template-columns:58px 1fr 46px;align-items:center;gap:9px}
+.row .k{font-size:11.5px;color:var(--muted)}
+.row .v{font-size:12px;text-align:right;font-variant-numeric:tabular-nums}
+.row .v.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11.5px}
+.row .v.strong{font-weight:700;font-size:13.5px;text-align:right}
+.bar{position:relative;height:6px;border-radius:99px;background:rgba(127,150,120,.18);overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:99px;background:var(--moss);transition:width .5s cubic-bezier(.3,.9,.3,1)}
+.bar i.low{background:var(--danger)}
+.bar i.mid{background:var(--accent)}
+.bar i.wet{background:#6fa3c0}
+.bar.shade::after{
+  content:"";position:absolute;top:-2px;bottom:-2px;left:69%;width:12%;
+  border-left:1px dashed rgba(255,255,255,.55);border-right:1px dashed rgba(255,255,255,.55);
+  background:rgba(224,180,92,.18);
+}
+
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.acts button{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  font-family:Pretendard,sans-serif;font-size:13px;font-weight:500;
+  padding:12px 6px;border-radius:14px;border:1px solid var(--line);
+  background:var(--btn);color:var(--text);transition:transform .12s ease,background .2s;
+}
+.acts button:active{transform:scale(.965)}
+.acts button.wide{grid-column:1/-1}
+.acts button.primary{
+  background:linear-gradient(170deg,#96b768,#67883f);border:0;color:#0d170b;
+  font-weight:700;font-size:14.5px;padding:15px 8px;
+  box-shadow:0 8px 22px rgba(90,130,60,.28);
+}
+.acts button.ghost{background:transparent;color:var(--muted)}
+.note{
+  font-size:10.5px;line-height:1.55;color:var(--muted);margin:9px 2px 0;
+}
+.note b{color:var(--text);font-weight:600}
+
+.pick-title{font-family:Hahmlet,serif;font-size:16px;margin:2px 0 4px;letter-spacing:-.01em}
+.pick-sub{font-size:11.5px;color:var(--muted);line-height:1.6;margin:0 0 11px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{
+  font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11.5px;font-weight:600;
+  padding:8px 11px;border-radius:10px;border:1px solid var(--line);
+  background:var(--btn);color:var(--text);position:relative;
+  transition:transform .12s ease,border-color .2s;
+}
+.chips button:active{transform:scale(.94)}
+.chips button[data-p="1"]{border-color:rgba(141,180,108,.5);color:var(--moss)}
+.chips button[data-p="1"]::after{
+  content:"";position:absolute;top:5px;right:5px;width:4px;height:4px;border-radius:99px;
+  background:var(--moss);
+}
+
+/* ---------- certificate ---------- */
+.modal{
+  position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:18px;
+  background:rgba(5,9,6,.58);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
+  opacity:0;pointer-events:none;transition:opacity .26s ease;
+}
+.modal[data-open="1"]{opacity:1;pointer-events:auto}
+.cert{
+  width:min(414px,100%);max-height:88vh;overflow-y:auto;
+  background:#f7f0dd;color:#23281c;
+  border-radius:5px;padding:22px 20px 18px;position:relative;
+  box-shadow:0 34px 80px rgba(0,0,0,.55), inset 0 0 0 1px rgba(120,100,60,.18);
+  transform:scale(.955) translateY(10px);transition:transform .32s cubic-bezier(.2,.9,.3,1);
+  background-image:
+    radial-gradient(circle at 18% 8%, rgba(190,165,110,.14), transparent 42%),
+    radial-gradient(circle at 88% 92%, rgba(160,140,90,.12), transparent 46%),
+    repeating-linear-gradient(0deg, rgba(120,100,60,.035) 0 1px, transparent 1px 3px);
+}
+.modal[data-open="1"] .cert{transform:none}
+.cert::before{
+  content:"";position:absolute;inset:8px;border:1px solid rgba(120,100,60,.32);border-radius:3px;pointer-events:none;
+}
+.cert::after{
+  content:"";position:absolute;inset:12px;border:1px solid rgba(120,100,60,.14);border-radius:2px;pointer-events:none;
+}
+.cert > *{position:relative;z-index:1}
+.cert-kicker{
+  font-family:"JetBrains Mono",ui-monospace,monospace;font-size:8px;letter-spacing:.24em;
+  color:#8d7a52;margin:0 0 9px;text-align:center;text-transform:uppercase;
+}
+.cert h2{
+  font-family:Hahmlet,serif;font-size:23px;font-weight:600;margin:0;text-align:center;
+  letter-spacing:.02em;color:#1d2a19;
+}
+.cert .en{
+  display:block;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:8.5px;
+  letter-spacing:.16em;color:#8d7a52;text-align:center;margin:6px 0 0;text-transform:uppercase;
+}
+.cert .rule{
+  height:1px;background:linear-gradient(90deg,transparent,rgba(120,100,60,.45),transparent);
+  margin:15px 0 13px;
+}
+.cert-rows{display:flex;flex-direction:column;gap:0;margin:0}
+.cert-rows>div{
+  display:grid;grid-template-columns:76px 1fr;gap:10px;
+  padding:7.5px 0;border-bottom:1px dotted rgba(120,100,60,.28);
+}
+.cert-rows dt{font-size:10.5px;color:#8a7a55;letter-spacing:.02em;margin:0}
+.cert-rows dd{font-size:12.5px;font-weight:600;margin:0;color:#26301f;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+.cert-rows dd.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:-.01em}
+.cert-rows dd.hash{font-size:8.5px;line-height:1.5;letter-spacing:0;word-break:break-all;color:#5c6a4e}
+.seal{
+  position:absolute;right:18px;top:16px;width:52px;height:52px;border-radius:99px;
+  border:2px solid rgba(168,60,46,.62);display:grid;place-items:center;
+  transform:rotate(-9deg);opacity:.82;z-index:2;
+}
+.seal span{
+  font-family:Hahmlet,serif;font-size:11px;line-height:1.05;text-align:center;
+  color:rgba(168,60,46,.85);letter-spacing:.06em;font-weight:600;
+}
+.cert-acts{display:flex;gap:8px;margin-top:16px}
+.cert-acts button{
+  flex:1;font-family:Pretendard,sans-serif;font-size:12.5px;font-weight:600;
+  padding:12px 8px;border-radius:11px;border:1px solid rgba(60,50,30,.22);
+  background:rgba(255,255,255,.5);color:#2a3324;
+}
+.cert-acts button.harvest{background:#2f4327;color:#f0f3e6;border-color:transparent}
+.cert-acts button.armed{background:#a8483a;color:#fff;border-color:transparent}
+.cert-foot{
+  font-size:9px;color:#8a7a55;line-height:1.6;margin:13px 0 0;text-align:center;
+  letter-spacing:.01em;
+}
+
+.toast{
+  position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 76px);z-index:70;
+  transform:translateX(-50%) translateY(-6px);
+  background:rgba(11,18,13,.9);color:#f0f6ea;
+  border:1px solid rgba(255,255,255,.13);
+  padding:9px 16px;border-radius:999px;font-size:12px;letter-spacing:.01em;
+  opacity:0;transition:opacity .24s ease,transform .24s ease;pointer-events:none;
+  max-width:90vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  box-shadow:0 10px 30px rgba(0,0,0,.4);
+}
+.toast[data-open="1"]{opacity:1;transform:translateX(-50%)}
+
+@media (min-width:860px){
+  .topbar{padding:calc(16px + env(safe-area-inset-top)) 24px 34px;right:var(--pw)}
+  #scene{width:calc(100% - var(--pw))}
+  .hint{left:18px;transform:none;bottom:22px}
+  .hint.out{transform:translateY(6px)}
+  .controls{right:calc(var(--pw) + 18px);bottom:26px}
+  .panel{
+    left:auto;top:0;right:0;bottom:0;width:var(--pw);
+    max-height:none;border-radius:0;border-left:1px solid var(--line);
+    border-top:0;transform:none !important;padding-bottom:0;
+    box-shadow:-16px 0 50px rgba(0,0,0,.3);
+  }
+  .grip{display:none}
+  .panel-scroll{max-height:none;height:100%;padding:24px 22px 28px}
+  .summary{padding-top:0}
+  .brand h1{font-size:20px}
+}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-label="싸리치 산양삼 재배지 3D 화면"></canvas>
+
+<header class="topbar">
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M16 29c0-6 0-10 0-13" stroke="#cfe3b6" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <path d="M16 17c-4.4-.6-7.4-3.3-7.9-7.3 4.2-.5 7.3 1.9 7.9 7.3Z" fill="#9dc47a"/>
+      <path d="M16 16.4c3.9-.6 6.6-3.2 7.1-6.7-3.9-.5-6.6 1.7-7.1 6.7Z" fill="#c3dc9a"/>
+      <path d="M16.2 12.4c-3-.5-5.2-2.7-5.6-5.7 3.1-.3 5.3 1.6 5.6 5.7Z" fill="#7fae5c"/>
+      <circle cx="16" cy="6.4" r="1.5" fill="#d8544a"/>
+      <circle cx="13.4" cy="7.4" r="1.1" fill="#c4493f"/>
+      <circle cx="18.6" cy="7.4" r="1.1" fill="#c4493f"/>
+    </svg>
+    <div>
+      <h1>싸리치 산양삼</h1>
+      <p>강원 원주 신림면 싸리치길 122</p>
+      <p class="geo">37.2375°N 128.1019°E</p>
+    </div>
+  </div>
+  <div class="seasons" id="seasons" role="group" aria-label="계절 바꾸기">
+    <button data-season="spring">봄</button>
+    <button data-season="summer">여름</button>
+    <button data-season="autumn">가을</button>
+    <button data-season="winter">겨울</button>
+  </div>
+</header>
+
+<div class="hint" id="hint">끌어서 회전 · 두 손가락 확대 · 밭을 눌러 고르기</div>
+
+<div class="controls">
+  <button id="zin" aria-label="확대">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+  </button>
+  <button id="zout" aria-label="축소">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14"/></svg>
+  </button>
+  <button id="spin" aria-label="자동 회전" data-on="0">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4.4h-4.4"/></svg>
+  </button>
+</div>
+
+<section class="panel" id="panel" data-open="0" aria-label="밭 정보">
+  <div class="grip"></div>
+  <div class="panel-scroll">
+    <div class="summary" id="summary"></div>
+    <div id="detail"></div>
+  </div>
+</section>
+
+<div class="modal" id="modal" data-open="0" aria-hidden="true">
+  <div class="cert" id="cert" role="dialog" aria-modal="true" aria-label="산양삼 재배 인증서"></div>
+</div>
+
+<div class="toast" id="toast" data-open="0" role="status"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ============================================================
+   0. helpers
+   ============================================================ */
+var TAU = Math.PI * 2;
+function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
+function lerp(a,b,t){ return a+(b-a)*t; }
+function easeOut(t){ return 1-Math.pow(1-t,3); }
+function easeOutBack(t){ var c=1.70158; return 1 + (c+1)*Math.pow(t-1,3) + c*Math.pow(t-1,2); }
+function pad2(n){ return n<10?('0'+n):(''+n); }
+function todayISO(){
+  var d=new Date();
+  return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());
+}
+function nowStamp(){
+  var d=new Date();
+  return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())+' '+pad2(d.getHours())+':'+pad2(d.getMinutes());
+}
+function hash2(s,i){
+  var h=2166136261;
+  var str=s+':'+i;
+  for(var k=0;k<str.length;k++){ h^=str.charCodeAt(k); h=Math.imul(h,16777619); }
+  return (h>>>0)/4294967296;
+}
+function hex2rgb(h){
+  return [parseInt(h.slice(1,3),16), parseInt(h.slice(3,5),16), parseInt(h.slice(5,7),16)];
+}
+function rgb2css(c){ return 'rgb('+(c[0]|0)+','+(c[1]|0)+','+(c[2]|0)+')'; }
+function shade(hex,f){
+  var c=hex2rgb(hex);
+  return rgb2css([c[0]*f, c[1]*f, c[2]*f]);
+}
+function toHex(c){
+  var o='#';
+  for(var i=0;i<3;i++){ var v=Math.round(clamp(c[i],0,255)); o += ('0'+v.toString(16)).slice(-2); }
+  return o;
+}
+function mix(a,b,t){
+  var A=hex2rgb(a), B=hex2rgb(b);
+  return toHex([lerp(A[0],B[0],t), lerp(A[1],B[1],t), lerp(A[2],B[2],t)]);
+}
+function rgba(hex,a){
+  var c=hex2rgb(hex);
+  return 'rgba('+(c[0]|0)+','+(c[1]|0)+','+(c[2]|0)+','+a+')';
+}
+
+/* ---- SHA-256 (self-contained, synchronous) ---- */
+var SHA_K = [
+0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+function rotr(x,n){ return (x>>>n)|(x<<(32-n)); }
+function sha256hex(str){
+  var bytes;
+  if(typeof TextEncoder!=='undefined'){ bytes = new TextEncoder().encode(str); }
+  else {
+    bytes = [];
+    for(var i=0;i<str.length;i++){
+      var c=str.charCodeAt(i);
+      if(c<128) bytes.push(c);
+      else if(c<2048){ bytes.push(192|(c>>6), 128|(c&63)); }
+      else { bytes.push(224|(c>>12), 128|((c>>6)&63), 128|(c&63)); }
+    }
+  }
+  var l = bytes.length;
+  var total = l + 9;
+  if(total % 64 !== 0) total += 64 - (total % 64);
+  var m = new Uint8Array(total);
+  for(var i2=0;i2<l;i2++) m[i2]=bytes[i2];
+  m[l]=0x80;
+  var dv = new DataView(m.buffer);
+  var bits = l*8;
+  dv.setUint32(total-4, bits>>>0, false);
+  dv.setUint32(total-8, Math.floor(bits/4294967296), false);
+  var H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  var w = new Uint32Array(64);
+  for(var off=0; off<total; off+=64){
+    for(var t=0;t<16;t++) w[t]=dv.getUint32(off+t*4,false);
+    for(var t2=16;t2<64;t2++){
+      var s0 = rotr(w[t2-15],7)^rotr(w[t2-15],18)^(w[t2-15]>>>3);
+      var s1 = rotr(w[t2-2],17)^rotr(w[t2-2],19)^(w[t2-2]>>>10);
+      w[t2] = (w[t2-16]+s0+w[t2-7]+s1)>>>0;
+    }
+    var a=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+    for(var t3=0;t3<64;t3++){
+      var S1 = rotr(e,6)^rotr(e,11)^rotr(e,25);
+      var ch = (e&f)^((~e)&g);
+      var t1 = (h + S1 + ch + SHA_K[t3] + w[t3])>>>0;
+      var S0 = rotr(a,2)^rotr(a,13)^rotr(a,22);
+      var mj = (a&b)^(a&c)^(b&c);
+      var t2v = (S0+mj)>>>0;
+      h=g; g=f; f=e; e=(d+t1)>>>0; d=c; c=b; b=a; a=(t1+t2v)>>>0;
+    }
+    H[0]=(H[0]+a)>>>0; H[1]=(H[1]+b)>>>0; H[2]=(H[2]+c)>>>0; H[3]=(H[3]+d)>>>0;
+    H[4]=(H[4]+e)>>>0; H[5]=(H[5]+f)>>>0; H[6]=(H[6]+g)>>>0; H[7]=(H[7]+h)>>>0;
+  }
+  var out='';
+  for(var q=0;q<8;q++) out += ('00000000'+H[q].toString(16)).slice(-8);
+  return out;
+}
+
+/* ============================================================
+   1. palettes
+   ============================================================ */
+var PAL = {
+  spring:{
+    sky:['#8fb3c4','#cfe0d4','#e6efd9'], haze:'#dbe7d5', fog:0.42,
+    moss:'#43593a', moss2:'#4f6742',
+    soil:'#3a2c20', soilDark:'#302519', soilLine:'#54402c', bed:'#4c3826', bedEdge:'#1d150e',
+    straw:'#937c4a', wall:'#4a4a36',
+    ridge:['#a9bfc7','#8aa29c','#6d8871'],
+    pine:'#2f4d35', pine2:'#3b6042', broad:'#7fae58', broad2:'#94c06b', trunk:'#463527',
+    leaf:'#7cb253', leaf2:'#95c46c', stem:'#5f8c3d', berry:'#d2453a', frost:0
+  },
+  summer:{
+    sky:['#7ea8bc','#b9d2ca','#d6e2ce'], haze:'#d3e2ce', fog:0.44,
+    moss:'#33482b', moss2:'#3d5433',
+    soil:'#2b2118', soilDark:'#241b13', soilLine:'#4a3726', bed:'#463323', bedEdge:'#16100b',
+    straw:'#8a7444', wall:'#3f4030',
+    ridge:['#93afb6','#77938a','#5c7a63'],
+    pine:'#1f3a28', pine2:'#2a4a31', broad:'#3d6b32', broad2:'#4f8040', trunk:'#3b2d24',
+    leaf:'#4a7a38', leaf2:'#5d9044', stem:'#3f6b31', berry:'#c93f35', frost:0
+  },
+  autumn:{
+    sky:['#c9b28c','#e6d6b8','#f0e3cc'], haze:'#e8d9c0', fog:0.38,
+    moss:'#5b4e2c', moss2:'#6b5c36',
+    soil:'#2f2317', soilDark:'#261c12', soilLine:'#4f3a26', bed:'#4a3524', bedEdge:'#18110a',
+    straw:'#967e4c', wall:'#484636',
+    ridge:['#c2b193','#a1916f','#7f7053'],
+    pine:'#33472e', pine2:'#405538', broad:'#b86f1e', broad2:'#d2903a', trunk:'#433224',
+    leaf:'#b3943f', leaf2:'#cab157', stem:'#82632f', berry:'#c33f36', frost:0
+  },
+  winter:{
+    sky:['#8ea6b9','#bfcfd8','#dde5ea'], haze:'#cdd8de', fog:0.5,
+    moss:'#6d7b76', moss2:'#7d8a83',
+    soil:'#4b4237', soilDark:'#3a3229', soilLine:'#5b4a37', bed:'#4d3d2c', bedEdge:'#1e1810',
+    straw:'#a08a58', wall:'#4e4a3e',
+    ridge:['#a6bac6','#8ba1ac','#71868f'],
+    pine:'#22362c', pine2:'#2d4638', broad:'#7c8a90', broad2:'#96a3a8', trunk:'#453a2e',
+    leaf:'#8a6a45', leaf2:'#a37f52', stem:'#7d5c3c', berry:'#bf463b', frost:1
+  }
+};
+
+/* ============================================================
+   2. geometry / world
+   ============================================================ */
+var PLOTS=[], PLOT_MAP={}, IDS=[];
+(function(){
+  var ter=[
+    {k:'A', y:0.00, zc:3.80, hd:1.45},
+    {k:'B', y:0.90, zc:-0.65, hd:1.35},
+    {k:'C', y:1.80, zc:-5.25, hd:1.25}
+  ];
+  var xs=[-5.55,-1.85,1.85,5.55];
+  for(var i=0;i<ter.length;i++){
+    var t=ter[i];
+    for(var j=0;j<xs.length;j++){
+      var id=t.k+(j+1);
+      var p={id:id, x:xs[j], z:t.zc, y:t.y+0.045, hw:1.52, hd:t.hd, tier:t.k, cx:xs[j]};
+      PLOTS.push(p); PLOT_MAP[id]=p; IDS.push(id);
+    }
+  }
+})();
+
+var SEED_STATE = {
+  'B2': {planted:true, age:6, health:86, moisture:66, shade:78, weeds:14, plantedDate:'2020-05-14', dead:false},
+  'C1': {planted:true, age:8, health:91, moisture:74, shade:80, weeds:9,  plantedDate:'2018-05-06', dead:false},
+  'A3': {planted:true, age:4, health:73, moisture:52, shade:64, weeds:31, plantedDate:'2022-05-19', dead:false}
+};
+
+function smoothstep(a,b,x){
+  var t = clamp((x-a)/(b-a), 0, 1);
+  return t*t*(3-2*t);
+}
+function naturalH(x,z){
+  return 0.90 + 0.38*Math.sin(x*0.11+1.2) + 0.24*Math.sin(x*0.23-0.7);
+}
+function backRise(z){
+  return z < -7 ? 5.8*(1 - Math.exp(-(-7-z)/7.0)) : 0;
+}
+function groundH(x,z){
+  var w = smoothstep(8.2, 13.8, Math.abs(x));
+  var ht;
+  if(z >= 2.0) ht = 0;
+  else if(z >= 1.1) ht = (2.0-z)/0.9*0.90;
+  else if(z >= -2.4) ht = 0.90;
+  else if(z >= -3.5) ht = 0.90 + (-2.4-z)/1.1*0.90;
+  else ht = 1.80;
+  var h = ht*(1-w) + naturalH(x,z)*w;
+  h += backRise(z);
+  if(z > 5.6) h -= (z-5.6)*0.34;
+  return h;
+}
+
+/* ============================================================
+   3. state
+   ============================================================ */
+var KEY = function(id){ return 'ssrc_plot_'+id; };
+var state = {};
+function readKey(k){
+  try{ var v=localStorage.getItem(k); return v?JSON.parse(v):null; }catch(e){ return null; }
+}
+function writeKey(k,v){
+  try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ return false; }
+}
+function normalize(v){
+  if(!v || typeof v!=='object') return null;
+  return {
+    planted: !!v.planted,
+    age: typeof v.age==='number'? v.age : 3,
+    health: typeof v.health==='number'? clamp(v.health,0,100):70,
+    moisture: typeof v.moisture==='number'? clamp(v.moisture,0,100):55,
+    shade: typeof v.shade==='number'? clamp(v.shade,0,100):78,
+    weeds: typeof v.weeds==='number'? clamp(v.weeds,0,100):10,
+    plantedDate: v.plantedDate || todayISO(),
+    dead: !!v.dead
+  };
+}
+function loadAll(){
+  state={};
+  for(var i=0;i<IDS.length;i++){
+    var id=IDS[i];
+    var saved=readKey(KEY(id));
+    if(saved){ state[id]=normalize(saved); }
+    else if(SEED_STATE[id]){ state[id]=normalize(SEED_STATE[id]); }
+    else state[id]=null;
+  }
+}
+function persist(id){
+  if(!state[id]){ return; }
+  writeKey(KEY(id), state[id]);
+}
+var harvestTotals = (function(){
+  var v=readKey('ssrc_harvest');
+  if(v && typeof v==='object') return {count: v.count||0, value: v.value||0};
+  return {count:0, value:0};
+})();
+
+function defaultSeason(){
+  var m=new Date().getMonth()+1;
+  if(m===12||m<=2) return 'winter';
+  if(m<=5) return 'spring';
+  if(m<=8) return 'summer';
+  return 'autumn';
+}
+var season = (function(){
+  try{
+    var s=localStorage.getItem('ssrc_season');
+    if(s && PAL[s]) return s;
+  }catch(e){}
+  return defaultSeason();
+})();
+
+/* ---- money / value ---- */
+var PRICE = {3:25000, 4:45000, 5:80000, 6:110000, 7:150000, 8:200000, 9:260000};
+var PER_PLOT = 8;
+function unitPrice(age){ return age>=10? 400000 : (PRICE[Math.min(9,Math.max(3,age))] || 45000); }
+function plotValue(st){
+  if(!st || !st.planted || st.dead) return 0;
+  return PER_PLOT * unitPrice(st.age) * (0.55 + 0.45*st.health/100);
+}
+function fmtWon(n){
+  n = Math.round(n);
+  if(n>=100000000) return (n/100000000).toFixed(1).replace(/\.0$/,'')+'억원';
+  if(n>=10000) return Math.round(n/10000).toLocaleString('ko-KR')+'만원';
+  return n.toLocaleString('ko-KR')+'원';
+}
+function stageName(age){
+  if(age>=10) return '10년근+';
+  return age+'년근';
+}
+
+/* ============================================================
+   4. canvas + camera
+   ============================================================ */
+var cv = document.getElementById('scene');
+var ctx = cv ? cv.getContext('2d', {alpha:false}) : null;
+var cw=360, ch=640, dpr=1, F=0;
+var HFOV = 62*Math.PI/180, VFOV = 46*Math.PI/180;
+
+var HOME = {theta:-0.30, phi:0.66, r:14.4, tx:0, tz:-0.4, ty:1.55};
+var cam = {theta:HOME.theta, phi:HOME.phi, r:HOME.r, tx:HOME.tx, tz:HOME.tz, ty:HOME.ty};
+var goal = {theta:HOME.theta, phi:HOME.phi, r:HOME.r, tx:HOME.tx, tz:HOME.tz, ty:HOME.ty};
+var panY = 0, panGoal = 0;
+var E={x:0,y:0,z:0}, BX={x:1,y:0,z:0}, BY={x:0,y:1,z:0}, BZ={x:0,y:0,z:1};
+
+var skyGrad=null, vignetteGrad=null, sunGrad=null;
+var skyCanvas=null, vigCanvas=null, mistGrads=[], lightSprite=null;
+var terrain=[];
+var selected=null;
+var T=0;
+
+function resize(){
+  if(!cv) return;
+  dpr = Math.min(window.devicePixelRatio||1, 2);
+  var rect = cv.getBoundingClientRect();
+  cw = Math.max(200, Math.round(rect.width || window.innerWidth || 360));
+  ch = Math.max(240, Math.round(rect.height || window.innerHeight || 640));
+  cv.width = Math.round(cw*dpr);
+  cv.height = Math.round(ch*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  var oldF = F;
+  F = Math.min((cw/2)/Math.tan(HFOV/2), (ch/2)/Math.tan(VFOV/2));
+  if(oldF > 1){
+    var k = F/oldF;
+    cam.r *= k; goal.r *= k;
+  }
+  buildStatic();
+}
+
+function buildStatic(){
+  var P=PAL[season];
+  skyGrad = ctx.createLinearGradient(0,0,0,ch);
+  skyGrad.addColorStop(0, P.sky[0]);
+  skyGrad.addColorStop(0.52, P.sky[1]);
+  skyGrad.addColorStop(1, P.sky[2]);
+
+  vignetteGrad = ctx.createRadialGradient(cw*0.5, ch*0.46, Math.min(cw,ch)*0.22, cw*0.5, ch*0.46, Math.max(cw,ch)*0.82);
+  vignetteGrad.addColorStop(0,'rgba(0,0,0,0)');
+  vignetteGrad.addColorStop(1,'rgba(4,10,7,0.30)');
+
+  sunGrad = ctx.createRadialGradient(cw*0.82, ch*0.10, 0, cw*0.82, ch*0.10, Math.max(cw,ch)*0.62);
+  sunGrad.addColorStop(0, season==='winter'? 'rgba(255,246,228,0.22)' : 'rgba(255,238,190,0.18)');
+  sunGrad.addColorStop(0.45,'rgba(255,236,190,0.05)');
+  sunGrad.addColorStop(1,'rgba(255,236,190,0)');
+
+  // bake sky+sun and vignette into offscreen layers (cheaper per frame)
+  var sc = document.createElement('canvas');
+  sc.width = Math.max(1,Math.round(cw*dpr)); sc.height = Math.max(1,Math.round(ch*dpr));
+  var sg = sc.getContext('2d');
+  sg.setTransform(dpr,0,0,dpr,0,0);
+  sg.fillStyle = skyGrad; sg.fillRect(0,0,cw,ch);
+  sg.fillStyle = sunGrad; sg.fillRect(0,0,cw,ch);
+  skyCanvas = sc;
+
+  var vc = document.createElement('canvas');
+  vc.width = sc.width; vc.height = sc.height;
+  var vg = vc.getContext('2d');
+  vg.setTransform(dpr,0,0,dpr,0,0);
+  vg.fillStyle = vignetteGrad; vg.fillRect(0,0,cw,ch);
+  vigCanvas = vc;
+
+  // mist gradients (vertical, shape is constant)
+  mistGrads = [];
+  for(var mi=0; mi<3; mi++){
+    var yy = ch*(0.40 + mi*0.075);
+    var a = 0.035 + mi*0.012;
+    var mg = ctx.createLinearGradient(0, yy-ch*0.06, 0, yy+ch*0.10);
+    mg.addColorStop(0, rgba(P.haze,0));
+    mg.addColorStop(0.5, rgba(P.haze, a));
+    mg.addColorStop(1, rgba(P.haze,0));
+    mistGrads.push({g:mg, y:yy});
+  }
+
+  // soft light blob sprite
+  if(!lightSprite){
+    var lc = document.createElement('canvas');
+    lc.width = 128; lc.height = 128;
+    var lg = lc.getContext('2d');
+    var rgrad = lg.createRadialGradient(64,64,0,64,64,64);
+    rgrad.addColorStop(0,'rgba(255,240,196,0.85)');
+    rgrad.addColorStop(0.45,'rgba(255,240,196,0.28)');
+    rgrad.addColorStop(1,'rgba(255,240,196,0)');
+    lg.fillStyle = rgrad; lg.fillRect(0,0,128,128);
+    lightSprite = lc;
+  }
+
+  buildTerrain();
+}
+
+function updateBasis(){
+  var cp=Math.cos(cam.phi), sp=Math.sin(cam.phi);
+  E.x = cam.tx + cam.r*cp*Math.sin(cam.theta);
+  E.y = cam.ty + cam.r*sp;
+  E.z = cam.tz + cam.r*cp*Math.cos(cam.theta);
+  var fx=cam.tx-E.x, fy=cam.ty-E.y, fz=cam.tz-E.z;
+  var fl=Math.sqrt(fx*fx+fy*fy+fz*fz)||1;
+  fx/=fl; fy/=fl; fz/=fl;
+  // right = normalize(cross(f, up))
+  var rx=-fz, ry=0, rz=fx;
+  var rl=Math.sqrt(rx*rx+rz*rz)||1;
+  rx/=rl; rz/=rl;
+  // up = cross(right, forward)
+  var ux = ry*fz-rz*fy, uy = rz*fx-rx*fz, uz = rx*fy-ry*fx;
+  BX.x=rx; BX.y=ry; BX.z=rz;
+  BY.x=ux; BY.y=uy; BY.z=uz;
+  BZ.x=fx; BZ.y=fy; BZ.z=fz;
+}
+
+function projectNoPan(x,y,z){
+  var dx=x-E.x, dy=y-E.y, dz=z-E.z;
+  var cz = dx*BZ.x+dy*BZ.y+dz*BZ.z;
+  if(cz < 0.45) return null;
+  var s = F/cz;
+  return { x: cw*0.5 + (dx*BX.x+dy*BX.y+dz*BX.z)*s,
+           y: ch*0.5 - (dx*BY.x+dy*BY.y+dz*BY.z)*s,
+           z: cz, s: s };
+}
+
+function project(x,y,z){
+  var dx=x-E.x, dy=y-E.y, dz=z-E.z;
+  var cz = dx*BZ.x+dy*BZ.y+dz*BZ.z;
+  if(cz < 0.45) return null;
+  var s = F/cz;
+  return {
+    x: cw*0.5 + (dx*BX.x+dy*BX.y+dz*BX.z)*s,
+    y: ch*0.5 - (dx*BY.x+dy*BY.y+dz*BY.z)*s + panY,
+    z: cz, s: s
+  };
+}
+
+/* ============================================================
+   5. terrain
+   ============================================================ */
+var LIGHT = (function(){ var v={x:-0.42,y:0.86,z:-0.28}; var l=Math.sqrt(v.x*v.x+v.y*v.y+v.z*v.z); return {x:v.x/l,y:v.y/l,z:v.z/l}; })();
+
+function buildTerrain(){
+  var P=PAL[season];
+  var zs=[-62,-54,-46,-40,-34,-29,-24.5,-20.5,-17.5,-15,-12.5,-10.5,-9.0,-6.0,-5.2,-4.4,-3.5,-2.95,-2.4,-1.6,-0.8,0,0.7,1.1,1.55,2.0,2.8,3.6,4.4,5.2,5.6,6.6,8.0,9.5,11.5,14,17,21];
+  var xs=[];
+  for(var x=-42.5;x<=42.51;x+=2.5) xs.push(x);
+  terrain=[];
+  for(var i=0;i<xs.length-1;i++){
+    for(var j=0;j<zs.length-1;j++){
+      var x0=xs[i],x1=xs[i+1],z0=zs[j],z1=zs[j+1];
+      var y00=groundH(x0,z0), y10=groundH(x1,z0), y11=groundH(x1,z1), y01=groundH(x0,z1);
+      var dz=z1-z0, dx=x1-x0;
+      // normal
+      var nx = -(y10-y00)*dz, ny = dx*dz, nz = -(y11-y01)*dx;
+      var nl = Math.sqrt(nx*nx+ny*ny+nz*nz)||1;
+      var dot = (nx*LIGHT.x+ny*LIGHT.y+nz*LIGHT.z)/nl;
+      var lit = 0.62 + 0.56*Math.max(0,dot);
+      var zc=(z0+z1)/2, xc=(x0+x1)/2;
+      var base;
+      var inA = (zc>2.0 && zc<5.6), inB=(zc>-2.4 && zc<1.1), inC=(zc>-7.0 && zc<-3.5);
+      var nearFarm = 1 - smoothstep(8.2, 9.8, Math.abs(xc));
+      if((inA||inB||inC) && nearFarm>0.5){
+        base = mix(P.moss, P.moss2, 0.45 + 0.3*Math.sin(xc*0.5+zc*0.3));
+      } else if(((zc>1.1&&zc<2.0)||(zc>-3.5&&zc<-2.4)) && nearFarm>0.5){
+        base = nearFarm>0.95 ? P.wall : mix(P.wall, P.moss, 1-nearFarm);
+      } else if(zc<-7.0){
+        base = mix(P.moss, P.moss2, clamp((-zc-7)/26,0,0.7));
+      } else if(zc>=5.8){
+        base = P.moss2;
+      } else {
+        base = P.moss;
+      }
+      var jitter = 0.05*Math.sin(xc*0.21+zc*0.17) + 0.03*Math.sin(xc*0.09-zc*0.26);
+      var col = shade(base, clamp(lit+jitter, 0.35, 1.6));
+      terrain.push({
+        pts:[{x:x0,y:y00,z:z0},{x:x1,y:y10,z:z0},{x:x1,y:y11,z:z1},{x:x0,y:y01,z:z1}],
+        f: col
+      });
+    }
+  }
+}
+
+function pushTerraceLips(items){
+  var P=PAL[season];
+  var lips=[[2.0,0.0],[1.1,0.9],[-2.4,1.8]];
+  for(var i=0;i<lips.length;i++){
+    var z=lips[i][0], y=lips[i][1];
+    for(var seg=0; seg<12; seg++){
+      var x0=-8.4+seg*(16.8/12), x1=-8.4+(seg+1)*(16.8/12);
+      var a=project(x0,y+0.02,z), b=project(x1,y+0.02,z);
+      var c=project(x1,y-0.30,z), d=project(x0,y-0.30,z);
+      if(!a||!b||!c||!d) continue;
+      items.push({z:(a.z+b.z+c.z+d.z)*0.25, t:1, fn:(function(a,b,c,d){
+        return function(){
+          ctx.beginPath();
+          ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.lineTo(c.x,c.y); ctx.lineTo(d.x,d.y);
+          ctx.closePath();
+          ctx.fillStyle=shade(mix(P.wall,P.moss,0.4),1.15);
+          ctx.fill();
+          ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y);
+          ctx.strokeStyle=rgba(P.moss2,0.55); ctx.lineWidth=1.4; ctx.stroke();
+        };
+      })(a,b,c,d)});
+    }
+  }
+}
+
+function pushTerrain(items){
+  for(var i=0;i<terrain.length;i++){
+    var q=terrain[i], p=q.pts, ok=true;
+    var a=project(p[0].x,p[0].y,p[0].z); if(!a) ok=false;
+    var b=project(p[1].x,p[1].y,p[1].z); if(!b) ok=false;
+    var c=project(p[2].x,p[2].y,p[2].z); if(!c) ok=false;
+    var d=project(p[3].x,p[3].y,p[3].z); if(!d) ok=false;
+    if(!ok) continue;
+    var minx=Math.min(a.x,b.x,c.x,d.x), maxx=Math.max(a.x,b.x,c.x,d.x);
+    var miny=Math.min(a.y,b.y,c.y,d.y), maxy=Math.max(a.y,b.y,c.y,d.y);
+    if(maxx<-30||minx>cw+30||maxy<-30||miny>ch+30) continue;
+    items.push({z:(a.z+b.z+c.z+d.z)*0.25, t:0, f:q.f, a:a, b:b, c:c, d:d});
+  }
+}
+
+/* ============================================================
+   6. plots and plants
+   ============================================================ */
+var anims = {};
+function plantScale(id){
+  var a=anims[id];
+  if(!a || a.type!=='plant') return 1;
+  var k=(performance.now()-a.start)/900;
+  if(k>=1){ delete anims[id]; return 1; }
+  return Math.max(0.02, easeOutBack(clamp(k,0,1)));
+}
+function animProgress(id){
+  var a=anims[id];
+  if(!a) return null;
+  var k=(performance.now()-a.start)/1000;
+  if(k>=1){ delete anims[id]; return null; }
+  return {type:a.type, k:k};
+}
+
+function plotCorners(p){
+  function j(i){ return (hash2(p.id+'-edge',i)-0.5)*0.17; }
+  return [
+    {x:p.x-p.hw+j(0), y:p.y, z:p.z-p.hd+j(1)*0.7},
+    {x:p.x+p.hw+j(2), y:p.y, z:p.z-p.hd+j(3)*0.7},
+    {x:p.x+p.hw+j(4), y:p.y, z:p.z+p.hd+j(5)*0.7},
+    {x:p.x-p.hw+j(6), y:p.y, z:p.z+p.hd+j(7)*0.7}
+  ];
+}
+
+function pushPlots(items){
+  var P=PAL[season];
+  for(var i=0;i<PLOTS.length;i++){
+    var p=PLOTS[i];
+    var st=state[p.id];
+    var c=plotCorners(p);
+    var q=[]; var ok=true;
+    for(var k=0;k<4;k++){ var pr=project(c[k].x,c[k].y,c[k].z); if(!pr){ok=false;break;} q.push(pr); }
+    if(!ok) continue;
+    var cz=(q[0].z+q[1].z+q[2].z+q[3].z)*0.25;
+    if(cz>60) continue;
+    items.push({z:cz, t:1, fn:(function(p,q,st){
+      return function(){ drawPlotBed(p,q,st); };
+    })(p,q,st)});
+
+    // side stripes: front retaining beam
+    var b1=project(p.x-p.hw-0.06, p.y+0.16, p.z+p.hd+0.02);
+    var b2=project(p.x+p.hw+0.06, p.y+0.16, p.z+p.hd+0.02);
+    var b3=project(p.x+p.hw+0.06, p.y-0.10, p.z+p.hd+0.02);
+    var b4=project(p.x-p.hw-0.06, p.y-0.10, p.z+p.hd+0.02);
+    if(b1&&b2&&b3&&b4){
+      items.push({z:cz-0.02, t:1, fn:(function(b1,b2,b3,b4){
+        return function(){
+          ctx.beginPath();
+          ctx.moveTo(b1.x,b1.y); ctx.lineTo(b2.x,b2.y); ctx.lineTo(b3.x,b3.y); ctx.lineTo(b4.x,b4.y);
+          ctx.closePath();
+          ctx.fillStyle=shade(P.wall,1.02); ctx.fill();
+        };
+      })(b1,b2,b3,b4)});
+    }
+
+    // selection pulse
+    if(selected===p.id){
+      items.push({z:cz-0.05, t:1, fn:(function(q){
+        return function(){
+          var pulse = 0.55 + 0.45*Math.sin(T*3.2);
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(q[0].x,q[0].y); ctx.lineTo(q[1].x,q[1].y); ctx.lineTo(q[2].x,q[2].y); ctx.lineTo(q[3].x,q[3].y);
+          ctx.closePath();
+          ctx.strokeStyle='rgba(232,196,110,'+(0.55+0.3*pulse)+')';
+          ctx.lineWidth=2.2;
+          ctx.shadowColor='rgba(240,205,120,0.85)';
+          ctx.shadowBlur=14;
+          ctx.stroke();
+          ctx.restore();
+        };
+      })(q)});
+    }
+
+    // growth / planting ring
+    var ap = animProgress(p.id);
+    if(ap){
+      items.push({z:cz-0.06, t:1, fn:(function(p,ap){
+        return function(){
+          var pr=project(p.x,p.y+0.02,p.z); if(!pr) return;
+          var k=ap.k, e=easeOut(k);
+          var rad = (ap.type==='plant'? 0.35+2.4*e : 1.2+2.6*e);
+          ctx.save();
+          ctx.beginPath();
+          ctx.ellipse(pr.x, pr.y, rad*pr.s, rad*pr.s*0.36, 0, 0, TAU);
+          ctx.strokeStyle = ap.type==='plant' ? 'rgba(226,214,150,'+(0.85*(1-k))+')' : 'rgba(236,196,110,'+(0.9*(1-k))+')';
+          ctx.lineWidth = 2.4*(1-k)+0.6;
+          ctx.stroke();
+          if(ap.type==='grow'){
+            ctx.globalAlpha = 1-k;
+            ctx.fillStyle='#f3dfa8';
+            ctx.font='600 '+Math.round(clamp(pr.s*0.55,11,22))+'px "JetBrains Mono", monospace';
+            ctx.textAlign='center';
+            ctx.fillText('+1년', pr.x, pr.y - 26 - e*44);
+            ctx.globalAlpha = 1;
+          }
+          ctx.restore();
+        };
+      })(p,ap)});
+    }
+  }
+}
+
+function drawPlotBed(p,q,st){
+  var P=PAL[season];
+
+  // shadow under the raised bed
+  ctx.beginPath();
+  ctx.moveTo(q[0].x,q[0].y+3); ctx.lineTo(q[1].x,q[1].y+3);
+  ctx.lineTo(q[2].x,q[2].y+3); ctx.lineTo(q[3].x,q[3].y+3);
+  ctx.closePath();
+  ctx.fillStyle='rgba(0,0,0,0.22)';
+  ctx.fill();
+
+  // side wall of the mound
+  var f0=project(p.x-p.hw, p.y-0.13, p.z+p.hd);
+  var f1=project(p.x+p.hw, p.y-0.13, p.z+p.hd);
+  if(f0&&f1){
+    ctx.beginPath();
+    ctx.moveTo(q[3].x,q[3].y); ctx.lineTo(q[2].x,q[2].y);
+    ctx.lineTo(f1.x,f1.y); ctx.lineTo(f0.x,f0.y);
+    ctx.closePath();
+    ctx.fillStyle = shade(P.bed,0.86);
+    ctx.fill();
+  }
+
+  // mound top
+  ctx.beginPath();
+  ctx.moveTo(q[0].x,q[0].y); ctx.lineTo(q[1].x,q[1].y); ctx.lineTo(q[2].x,q[2].y); ctx.lineTo(q[3].x,q[3].y);
+  ctx.closePath();
+  ctx.fillStyle = shade(P.bed, 1.02);
+  ctx.fill();
+
+  // tilled top, inset
+  var ia=project(p.x-p.hw*0.9,p.y+0.012,p.z-p.hd*0.86);
+  var ib=project(p.x+p.hw*0.9,p.y+0.012,p.z-p.hd*0.86);
+  var ic=project(p.x+p.hw*0.9,p.y+0.012,p.z+p.hd*0.86);
+  var id=project(p.x-p.hw*0.9,p.y+0.012,p.z+p.hd*0.86);
+  if(ia&&ib&&ic&&id){
+    ctx.beginPath();
+    ctx.moveTo(ia.x,ia.y); ctx.lineTo(ib.x,ib.y); ctx.lineTo(ic.x,ic.y); ctx.lineTo(id.x,id.y);
+    ctx.closePath();
+    ctx.fillStyle = shade(P.bed, 1.16);
+    ctx.fill();
+  }
+
+  // furrow rows
+  for(var r=0;r<3;r++){
+    var zz = p.z - p.hd*0.52 + r*(p.hd*0.52);
+    var a=project(p.x-p.hw*0.82, p.y+0.015, zz);
+    var b=project(p.x+p.hw*0.82, p.y+0.015, zz);
+    if(!a||!b) continue;
+    ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y);
+    ctx.strokeStyle = rgba('#000000', 0.09);
+    ctx.lineWidth = Math.max(1, a.s*0.026);
+    ctx.stroke();
+  }
+
+  // straw mulch in winter
+  if(season==='winter'){
+    ctx.strokeStyle = rgba(P.straw, 0.30);
+    ctx.lineWidth = 1;
+    for(var st2=0; st2<8; st2++){
+      var f1v=hash2(p.id+'-sw', st2), f2v=hash2(p.id+'-sw2', st2);
+      var zz2 = p.z - p.hd*0.7 + f1v*1.2*p.hd;
+      var x1 = p.x - p.hw*0.7 + f2v*0.5;
+      var x2 = x1 + 0.3 + f1v*0.45;
+      var s1=project(x1, p.y+0.014, zz2);
+      var s2=project(x2, p.y+0.014, zz2+0.05);
+      if(!s1||!s2) continue;
+      ctx.beginPath(); ctx.moveTo(s1.x,s1.y); ctx.lineTo(s2.x,s2.y); ctx.stroke();
+    }
+  }
+
+  // weed tufts
+  if(st && st.planted && st.weeds>18){
+    var nw = Math.round(clamp(st.weeds/16,1,6));
+    for(var wi=0; wi<nw; wi++){
+      var wx = p.x + (hash2(p.id+'-w',wi)-0.5)*p.hw*1.5;
+      var wz = p.z + (hash2(p.id+'-wz',wi)-0.5)*p.hd*1.4;
+      var wp = project(wx, p.y+0.02, wz);
+      if(!wp) continue;
+      ctx.strokeStyle='rgba(104,132,62,0.75)';
+      ctx.lineWidth=Math.max(1,wp.s*0.02);
+      for(var q2=-1;q2<=1;q2++){
+        ctx.beginPath();
+        ctx.moveTo(wp.x,wp.y);
+        ctx.quadraticCurveTo(wp.x+q2*3, wp.y-6, wp.x+q2*7, wp.y-11);
+        ctx.stroke();
+      }
+    }
+  }
+
+  // edge outline
+  ctx.beginPath();
+  ctx.moveTo(q[0].x,q[0].y); ctx.lineTo(q[1].x,q[1].y); ctx.lineTo(q[2].x,q[2].y); ctx.lineTo(q[3].x,q[3].y);
+  ctx.closePath();
+  ctx.strokeStyle = rgba('#000000', 0.12);
+  ctx.lineWidth = 1;
+  ctx.stroke();
+
+  // label
+  var lab = project(p.x, p.y+0.02, p.z+p.hd+0.2);
+  if(lab && lab.s>9){
+    ctx.save();
+    ctx.font='600 '+Math.round(clamp(lab.s*0.13,8,13))+'px "JetBrains Mono", monospace';
+    ctx.textAlign='center';
+    ctx.fillStyle = (selected===p.id)? 'rgba(244,214,146,0.95)' : 'rgba(238,243,226,0.40)';
+    ctx.shadowColor='rgba(0,0,0,0.5)'; ctx.shadowBlur=4;
+    ctx.fillText(p.id, lab.x, lab.y);
+    ctx.restore();
+  }
+}
+
+var spriteCache = {};
+function spriteKey(age,hb,seed,dead){
+  return age+'|'+hb+'|'+season+'|'+(dead?1:0)+'|'+Math.round(seed*991);
+}
+function blade(g,x0,y0,ang,len,wid,fill){
+  var tx=x0+Math.cos(ang)*len, ty=y0+Math.sin(ang)*len;
+  var mx=x0+Math.cos(ang)*len*0.44, my=y0+Math.sin(ang)*len*0.44;
+  var nx=-Math.sin(ang)*wid, ny=Math.cos(ang)*wid;
+  g.beginPath();
+  g.moveTo(x0,y0);
+  g.quadraticCurveTo(mx+nx,my+ny,tx,ty);
+  g.quadraticCurveTo(mx-nx,my-ny,x0,y0);
+  g.closePath();
+  g.fillStyle=fill;
+  g.fill();
+}
+function makeSprite(age, health, seed, dead){
+  var P=PAL[season];
+  var W=104, H=150;
+  var c=document.createElement('canvas');
+  c.width=W; c.height=H;
+  var g=c.getContext('2d');
+  var bx=W/2, by=H-8;
+
+  if(dead){
+    g.strokeStyle='#6b5a3e'; g.lineWidth=2.4; g.lineCap='round';
+    for(var k=0;k<3;k++){
+      var a=-Math.PI/2+(k-1)*0.5;
+      g.beginPath();
+      g.moveTo(bx,by);
+      g.quadraticCurveTo(bx+Math.cos(a)*26, by-34, bx+Math.cos(a)*40, by-40+Math.abs(k-1)*7);
+      g.stroke();
+    }
+    g.fillStyle='rgba(120,96,60,0.9)';
+    g.beginPath(); g.ellipse(bx+8,by-44,7,4,-0.4,0,TAU); g.fill();
+    spriteCache[spriteKey(age,5,seed,true)]=c;
+    return c;
+  }
+
+  var dry = (season==='winter');
+  var uH = H*0.86;
+  var leaves = age<=3?3:(age===4?4:(age<=6?5:(age<=9?7:9)));
+  var unhealthy = health<58;
+  var col1 = unhealthy? mix(P.leaf,'#c9b566',0.5) : P.leaf;
+  var col2 = unhealthy? mix(P.leaf2,'#d8c47a',0.45) : P.leaf2;
+  var col3 = shade(unhealthy? mix(P.leaf,'#a89a55',0.5) : P.leaf, 0.72);
+
+  if(dry){
+    // dormant crown: dried stalks + husk
+    g.strokeStyle='#8a6a45'; g.lineWidth=2.2; g.lineCap='round';
+    g.beginPath(); g.moveTo(bx,by); g.quadraticCurveTo(bx+4,by-uH*0.4,bx+1,by-uH*0.62); g.stroke();
+    g.fillStyle='rgba(160,124,74,0.92)';
+    g.beginPath(); g.ellipse(bx-10,by-uH*0.52,13,6,-0.5,0,TAU); g.fill();
+    g.fillStyle='rgba(140,106,62,0.9)';
+    g.beginPath(); g.ellipse(bx+12,by-uH*0.44,12,5.5,0.5,0,TAU); g.fill();
+    if(age>=5){
+      for(var b=0;b<4;b++){
+        g.beginPath();
+        g.arc(bx-9+b*6, by-uH*0.66+(b%2?3:-2), 3.2, 0, TAU);
+        g.fillStyle='#b34a3c'; g.fill();
+      }
+    }
+    spriteCache[spriteKey(age,4,seed,false)]=c;
+    return c;
+  }
+
+  // stem
+  g.strokeStyle = mix(P.stem,'#3f5a2c',0.25);
+  g.lineWidth = 3.2; g.lineCap='round';
+  g.beginPath();
+  g.moveTo(bx,by);
+  g.quadraticCurveTo(bx+5, by-uH*0.30, bx+2, by-uH*0.55);
+  g.stroke();
+
+  var crownX = bx+2, crownY = by-uH*0.56;
+  var baseAng = -Math.PI/2;
+  var spread = Math.PI*0.94;
+  for(var i=0;i<leaves;i++){
+    var f = leaves===1?0.5:i/(leaves-1);
+    var ang = baseAng - spread/2 + spread*f + (hash2(seed*77,i)-0.5)*0.16;
+    var ll = uH*(0.30 + 0.10*hash2(seed*31,i));
+    // petiole
+    var px0=crownX, py0=crownY;
+    var px1=crownX+Math.cos(ang)*ll*0.42, py1=crownY+Math.sin(ang)*ll*0.42;
+    g.strokeStyle=mix(P.stem,'#3f5a2c',0.2); g.lineWidth=1.6;
+    g.beginPath(); g.moveTo(px0,py0); g.lineTo(px1,py1); g.stroke();
+    // 5 leaflets, palmate
+    for(var j=0;j<5;j++){
+      var la = ang + (j-2)*0.30 + (hash2(seed*13, i*7+j)-0.5)*0.07;
+      var len = ll*(j===2?0.78:0.68) * (1+0.05*hash2(seed*5,j));
+      var wid = len*0.19;
+      var ox = px1 + Math.cos(ang)*ll*0.10;
+      var oy = py1 + Math.sin(ang)*ll*0.10;
+      blade(g, ox, oy, la, len, wid, j%2===0? col1 : col2);
+      // midrib
+      g.strokeStyle='rgba(30,52,24,0.20)'; g.lineWidth=0.8;
+      g.beginPath(); g.moveTo(ox,oy);
+      g.lineTo(ox+Math.cos(la)*len*0.9, oy+Math.sin(la)*len*0.9);
+      g.stroke();
+    }
+    // shadow side
+    blade(g, px1, py1, ang+0.42, ll*0.55, ll*0.06, 'rgba(0,0,0,0.10)');
+  }
+
+  // berry umbel
+  if(age>=5 && health>45){
+    var n = clamp(Math.round(age/1.8),3,7);
+    var bxx = crownX, byy = crownY - uH*0.045;
+    for(var b2=0;b2<n;b2++){
+      var a2 = -Math.PI/2 + (b2-(n-1)/2)*0.42;
+      var rr = 3.4;
+      var cx2 = bxx + Math.cos(a2)*uH*0.085;
+      var cy2 = byy + Math.sin(a2)*uH*0.06;
+      g.strokeStyle='rgba(120,150,80,0.75)'; g.lineWidth=1.2;
+      g.beginPath(); g.moveTo(bxx,byy+3); g.lineTo(cx2,cy2); g.stroke();
+      g.beginPath(); g.arc(cx2,cy2,rr,0,TAU);
+      g.fillStyle=P.berry; g.fill();
+      g.beginPath(); g.arc(cx2-rr*0.3,cy2-rr*0.35,rr*0.42,0,TAU);
+      g.fillStyle='rgba(255,220,200,0.55)'; g.fill();
+    }
+  }
+
+  spriteCache[spriteKey(age,Math.round(health/12),seed,false)]=c;
+  return c;
+}
+
+function drawPlant(b, st, seed, scale){
+  if(!b) return;
+  var s=b.s, x=b.x, y=b.y;
+  var Hpx = (0.52 + 0.070*Math.min(st.age,12)) * s * scale;
+  if(Hpx < 2) return;
+
+  ctx.beginPath();
+  ctx.ellipse(x, y+1, Hpx*0.26, Hpx*0.075, 0, 0, TAU);
+  ctx.fillStyle='rgba(0,0,0,0.24)';
+  ctx.fill();
+
+  var spr = makeSprite(st.age, st.health, seed, st.dead);
+  var w = Hpx * (104/150) * 1.35;
+  var h = Hpx * 1.55;
+  var sway = Math.sin(T*1.1 + seed*9.1) * Hpx*0.045;
+  ctx.drawImage(spr, x - w/2 + sway, y - h*0.93, w, h);
+}
+
+function pushPlants(items){
+  for(var i=0;i<PLOTS.length;i++){
+    var p=PLOTS[i], st=state[p.id];
+    if(!st || !st.planted) continue;
+    var sc = plantScale(p.id);
+    for(var a=0;a<4;a++){
+      for(var b2=0;b2<2;b2++){
+        var px = p.x + (a-1.5)*0.76;
+        var pz = p.z + (b2-0.5)*0.95;
+        var pr = project(px, p.y, pz);
+        if(!pr) continue;
+        if(pr.s < 2.2) continue;
+        var seed = hash2(p.id, a*2+b2);
+        items.push({z:pr.z, t:1, fn:(function(pr,st,seed,sc){
+          return function(){ drawPlant(pr, st, seed, sc); };
+        })(pr,st,seed,sc)});
+      }
+    }
+  }
+}
+
+/* ============================================================
+   7. trees
+   ============================================================ */
+var trees=[];
+(function(){
+  var s=1337;
+  function rnd(){ s=(Math.imul(s,1664525)+1013904223)>>>0; return s/4294967296; }
+  function add(x,z,h,r,type){
+    trees.push({x:x, z:z, y:groundH(x,z), h:h, r:r, type:type, seed:rnd()});
+  }
+  // back ridge forest
+  for(var i=0;i<34;i++){
+    var x=-21+rnd()*42, z=-17.5+rnd()*9.6;
+    if(Math.abs(x)<9.5 && z>-9) continue;
+    add(x,z, 3.6+rnd()*4.2, 1.0+rnd()*0.9, rnd()<0.62?'pine':'broad');
+  }
+  // far hill treeline
+  for(var f=0;f<40;f++){
+    var fx=-40+rnd()*80, fz=-24-rnd()*20;
+    add(fx,fz, 4.2+rnd()*5.0, 1.2+rnd()*1.1, rnd()<0.7?'pine':'broad');
+  }
+  // side forests
+  for(var j=0;j<16;j++){
+    var side = rnd()<0.5? -1:1;
+    var x2 = side*(9.5+rnd()*10.5), z2=-7+rnd()*14;
+    add(x2,z2, 3.2+rnd()*3.4, 0.95+rnd()*0.8, rnd()<0.55?'pine':'broad');
+  }
+  // foreground framing
+  add(-9.8, 8.6, 5.6, 1.5, 'pine');
+  add(10.4, 9.0, 5.2, 1.4, 'broad');
+  add(-13.4, 5.2, 4.8, 1.2, 'broad');
+  add(13.6, 4.2, 5.4, 1.3, 'pine');
+  trees.sort(function(a,b){ return 0; });
+})();
+
+var undergrowth=[];
+(function(){
+  var s2=9173;
+  function rnd2(){ s2=(Math.imul(s2,1664525)+1013904223)>>>0; return s2/4294967296; }
+  for(var i=0;i<26;i++){
+    var x=-9.5+rnd2()*19;
+    var z=-8.5+rnd2()*16;
+    if(Math.abs(x)<8.4 && z>-7.6 && z<6.2) continue;
+    undergrowth.push({x:x,z:z,y:groundH(x,z),r:0.22+rnd2()*0.42,t:rnd2()<0.25?'rock':'bush',seed:rnd2()});
+  }
+  for(var j=0;j<10;j++){
+    var xx=-8+rnd2()*16, zz=6.0+rnd2()*4.5;
+    undergrowth.push({x:xx,z:zz,y:groundH(xx,zz),r:0.18+rnd2()*0.3,t:rnd2()<0.4?'rock':'bush',seed:rnd2()});
+  }
+})();
+
+function pushUndergrowth(items){
+  var P=PAL[season];
+  for(var i=0;i<undergrowth.length;i++){
+    var u=undergrowth[i];
+    var pr=project(u.x,u.y,u.z);
+    if(!pr) continue;
+    items.push({z:pr.z, t:1, fn:(function(u,pr){
+      return function(){
+        var r=u.r*pr.s;
+        if(r<1.5) return;
+        if(u.t==='rock'){
+          ctx.beginPath();
+          ctx.moveTo(pr.x-r, pr.y);
+          ctx.lineTo(pr.x-r*0.55, pr.y-r*0.62);
+          ctx.lineTo(pr.x+r*0.2, pr.y-r*0.78);
+          ctx.lineTo(pr.x+r*0.85, pr.y-r*0.2);
+          ctx.lineTo(pr.x+r*0.7, pr.y);
+          ctx.closePath();
+          ctx.fillStyle = shade(season==='winter'?'#9aa6a4':'#82847a', 0.85+0.3*hash2('rk',u.seed));
+          ctx.fill();
+          ctx.beginPath();
+          ctx.moveTo(pr.x-r*0.55, pr.y-r*0.62);
+          ctx.lineTo(pr.x+r*0.2, pr.y-r*0.78);
+          ctx.lineTo(pr.x-r*0.1, pr.y-r*0.3);
+          ctx.closePath();
+          ctx.fillStyle='rgba(255,255,255,0.14)';
+          ctx.fill();
+        } else {
+          var rr2 = Math.min(r, pr.s*0.42);
+          ctx.beginPath();
+          ctx.ellipse(pr.x, pr.y, rr2*1.25, rr2*0.42, 0, 0, TAU);
+          ctx.fillStyle='rgba(0,0,0,0.18)';
+          ctx.fill();
+          var lobes=[[-0.55,-0.34,0.62],[0.5,-0.30,0.55],[0,-0.62,0.72],[-0.1,-0.18,0.6]];
+          for(var lb=0;lb<lobes.length;lb++){
+            ctx.beginPath();
+            ctx.arc(pr.x+lobes[lb][0]*rr2, pr.y+lobes[lb][1]*rr2, lobes[lb][2]*rr2, 0, TAU);
+            ctx.fillStyle = lb%2? shade(P.moss2,0.92) : shade(P.moss,1.08);
+            ctx.fill();
+          }
+        }
+      };
+    })(u,pr)});
+  }
+}
+
+function pushTrees(items){
+  for(var i=0;i<trees.length;i++){
+    var t=trees[i];
+    var b=project(t.x, t.y, t.z);
+    if(!b) continue;
+    if(b.x<-120||b.x>cw+120) continue;
+    items.push({z:b.z, t:1, fn:(function(t,b){ return function(){ drawTree(t,b); }; })(t,b)});
+  }
+}
+
+function drawTree(t,b){
+  var P=PAL[season];
+  var s=b.s, x=b.x, y=b.y;
+  var Hpx=t.h*s;
+  if(Hpx<4) return;
+  var halfTrunk = Math.max(0.8, t.h*0.032*s);
+
+  // shadow
+  ctx.beginPath();
+  ctx.ellipse(x, y+2, t.r*1.15*s, t.r*0.34*s, 0, 0, TAU);
+  ctx.fillStyle='rgba(0,0,0,0.13)';
+  ctx.fill();
+
+  if(t.type==='pine'){
+    // trunk
+    ctx.beginPath();
+    ctx.moveTo(x-halfTrunk, y);
+    ctx.lineTo(x+halfTrunk, y);
+    ctx.lineTo(x+halfTrunk*0.62, y-Hpx*0.92);
+    ctx.lineTo(x-halfTrunk*0.62, y-Hpx*0.92);
+    ctx.closePath();
+    ctx.fillStyle = shade(P.trunk, 0.9);
+    ctx.fill();
+
+    // tiers
+    for(var i=3;i>=0;i--){
+      var baseF = 0.30 + i*0.175;
+      var wF = 1 - i*0.20;
+      var halfW = t.r*wF*s;
+      var yb = y - Hpx*baseF;
+      var yt = yb - Hpx*0.33;
+      ctx.beginPath();
+      ctx.moveTo(x, yt);
+      ctx.lineTo(x+halfW, yb);
+      ctx.lineTo(x-halfW, yb);
+      ctx.closePath();
+      ctx.fillStyle = (i%2===0)? P.pine : P.pine2;
+      ctx.fill();
+      // light side
+      ctx.beginPath();
+      ctx.moveTo(x, yt);
+      ctx.lineTo(x-halfW*0.86, yb);
+      ctx.lineTo(x-halfW*0.2, yb);
+      ctx.closePath();
+      ctx.fillStyle='rgba(255,255,225,0.07)';
+      ctx.fill();
+      if(P.frost){
+        ctx.beginPath();
+        ctx.moveTo(x, yt);
+        ctx.lineTo(x+halfW*0.72, yb);
+        ctx.lineTo(x-halfW*0.72, yb);
+        ctx.closePath();
+        ctx.fillStyle='rgba(255,255,255,0.10)';
+        ctx.fill();
+      }
+    }
+  } else {
+    // broadleaf
+    ctx.beginPath();
+    ctx.moveTo(x-halfTrunk, y);
+    ctx.lineTo(x+halfTrunk, y);
+    ctx.lineTo(x+halfTrunk*0.5, y-Hpx*0.66);
+    ctx.lineTo(x-halfTrunk*0.5, y-Hpx*0.66);
+    ctx.closePath();
+    ctx.fillStyle = shade(P.trunk, 0.92);
+    ctx.fill();
+
+    var cy = y - Hpx*0.70;
+    var rr = t.r*0.62*s;
+    ctx.beginPath(); ctx.arc(x-rr*0.42, cy+rr*0.12, rr*0.78, 0, TAU);
+    ctx.fillStyle = shade(P.broad, 0.82); ctx.fill();
+    ctx.beginPath(); ctx.arc(x+rr*0.46, cy+rr*0.06, rr*0.72, 0, TAU);
+    ctx.fillStyle = shade(P.broad, 0.9); ctx.fill();
+    ctx.beginPath(); ctx.arc(x, cy-rr*0.30, rr*0.82, 0, TAU);
+    ctx.fillStyle = P.broad2; ctx.fill();
+    ctx.beginPath(); ctx.arc(x-rr*0.18, cy-rr*0.46, rr*0.42, 0, TAU);
+    ctx.fillStyle='rgba(255,250,225,0.10)'; ctx.fill();
+    if(P.frost){
+      ctx.beginPath(); ctx.arc(x-rr*0.1, cy-rr*0.52, rr*0.5, 0, TAU);
+      ctx.fillStyle='rgba(255,255,255,0.14)'; ctx.fill();
+    }
+  }
+}
+
+/* ============================================================
+   8. signboard
+   ============================================================ */
+function pushSign(items){
+  var b=project(-5.9, 0.05, 7.1);
+  if(!b) return;
+  items.push({z:b.z, t:1, fn:drawSign});
+}
+function drawSign(){
+  var P=PAL[season];
+  var wx=-5.9, wz=7.1, wy=groundH(-5.9,7.1);
+  var wW=2.1, wH=1.05;
+  var hw=wW/2;
+  var bl=project(wx - BX.x*hw, wy+0.62, wz - BX.z*hw);
+  var br=project(wx + BX.x*hw, wy+0.62, wz + BX.z*hw);
+  var tr=project(wx + BX.x*hw, wy+0.62+wH, wz + BX.z*hw);
+  var tl=project(wx - BX.x*hw, wy+0.62+wH, wz - BX.z*hw);
+  if(!bl||!br||!tr||!tl) return;
+
+  // posts
+  var p1=project(wx-hw*0.7, wy, wz), p2=project(wx+hw*0.7, wy, wz);
+  if(p1&&p2){
+    ctx.strokeStyle=shade(P.trunk,0.8);
+    ctx.lineWidth=Math.max(2, 3.2*(p1.s||1)*0.06);
+    ctx.beginPath(); ctx.moveTo(p1.x,p1.y); ctx.lineTo(tl.x+(tr.x-tl.x)*0.15, tl.y); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(p2.x,p2.y); ctx.lineTo(tr.x-(tr.x-tl.x)*0.15, tr.y); ctx.stroke();
+  }
+
+  ctx.beginPath();
+  ctx.moveTo(tl.x,tl.y); ctx.lineTo(tr.x,tr.y); ctx.lineTo(br.x,br.y); ctx.lineTo(bl.x,bl.y);
+  ctx.closePath();
+  var g=ctx.createLinearGradient(tl.x,tl.y,bl.x,bl.y);
+  g.addColorStop(0,'#6b5033'); g.addColorStop(0.5,'#543d27'); g.addColorStop(1,'#3f2d1c');
+  ctx.fillStyle=g; ctx.fill();
+  ctx.strokeStyle='rgba(28,20,12,0.65)'; ctx.lineWidth=1.2; ctx.stroke();
+
+  var mid = {x:(tl.x+tr.x+bl.x+br.x)/4, y:(tl.y+tr.y+bl.y+br.y)/4};
+  var s = (bl.s||8);
+  var fs = clamp(s*(wH*0.30), 7, 20);
+  ctx.save();
+  ctx.font='600 '+fs.toFixed(1)+'px Hahmlet, serif';
+  ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillStyle='rgba(244,226,186,0.95)';
+  ctx.fillText('싸리치 산양삼', mid.x, mid.y - fs*0.16);
+  ctx.font='500 '+(fs*0.42).toFixed(1)+'px "JetBrains Mono", monospace';
+  ctx.fillStyle='rgba(230,206,160,0.6)';
+  ctx.fillText('SSARI-CHI GINSENG', mid.x, mid.y + fs*0.72);
+  ctx.restore();
+}
+
+/* ============================================================
+   9. sky / atmosphere
+   ============================================================ */
+function drawSky(){
+  if(skyCanvas){ ctx.drawImage(skyCanvas, 0, 0, cw, ch); }
+  else { ctx.fillStyle = skyGrad; ctx.fillRect(0,0,cw,ch); }
+
+  // horizon
+  var hx = BZ.x, hz = BZ.z;
+  var hl = Math.sqrt(hx*hx+hz*hz)||1; hx/=hl; hz/=hl;
+  var hp = project(E.x + hx*500, E.y, E.z + hz*500);
+  var horizonY = hp? hp.y : ch*0.42;
+
+  var P=PAL[season];
+  // three ridges, scaled to stay near the horizon
+  var room = Math.min(ch*0.30, Math.max(26, horizonY*0.85));
+  for(var layer=0;layer<3;layer++){
+    var top = horizonY - room*(0.55 - layer*0.16) - 2;
+    var amp = room*(0.34 - layer*0.07);
+    var par = 90 - layer*24;
+    ctx.beginPath();
+    ctx.moveTo(-40, ch+40);
+    ctx.lineTo(-40, top);
+    for(var x=-40;x<=cw+40;x+=12){
+      var u = x + cam.theta*par + layer*173;
+      var n = Math.sin(u*0.0062)*0.5 + Math.sin(u*0.0151+1.7)*0.28 + Math.sin(u*0.033+3.1)*0.16;
+      var yy = top - (n*0.5+0.5)*amp - layer*1.5;
+      ctx.lineTo(x, yy);
+    }
+    ctx.lineTo(cw+40, ch+40);
+    ctx.closePath();
+    var gg=ctx.createLinearGradient(0, top-amp, 0, horizonY+ch*0.12);
+    gg.addColorStop(0, shade(P.ridge[layer], layer===0?0.98:0.9));
+    gg.addColorStop(0.55, P.ridge[layer]);
+    gg.addColorStop(1, mix(P.ridge[layer], P.haze, 0.72));
+    ctx.fillStyle=gg;
+    ctx.fill();
+    if(layer===2){
+      ctx.globalAlpha=0.55;
+      ctx.strokeStyle=shade(P.ridge[2],0.82);
+      ctx.lineWidth=1.6;
+      ctx.beginPath();
+      var started=false;
+      for(var x2=-40;x2<=cw+40;x2+=7){
+        var u2 = x2 + cam.theta*par + layer*173;
+        var n2 = Math.sin(u2*0.0062)*0.5 + Math.sin(u2*0.0151+1.7)*0.28 + Math.sin(u2*0.033+3.1)*0.16;
+        var y2 = top - (n2*0.5+0.5)*amp - layer*1.5 - 2 - Math.abs(Math.sin(u2*0.35))*3;
+        if(!started){ ctx.moveTo(x2,y2); started=true; } else ctx.lineTo(x2,y2);
+      }
+      ctx.stroke();
+      ctx.globalAlpha=1;
+    }
+  }
+
+  // haze band over the horizon
+  var hz2 = ctx.createLinearGradient(0, horizonY-ch*0.18, 0, horizonY+ch*0.14);
+  hz2.addColorStop(0, rgba(P.haze, 0));
+  hz2.addColorStop(0.5, rgba(P.haze, 0.30));
+  hz2.addColorStop(1, rgba(P.haze, 0.06));
+  ctx.fillStyle=hz2;
+  ctx.fillRect(0, horizonY-ch*0.18, cw, ch*0.32);
+
+}
+
+function drawAtmosphere(){
+  var P=PAL[season];
+  for(var i=0;i<mistGrads.length;i++){
+    var m = mistGrads[i];
+    if(!m) continue;
+    ctx.save();
+    ctx.translate(Math.sin(T*0.09+i*2)*14, Math.sin(T*0.18+i)*4);
+    ctx.fillStyle = m.g;
+    ctx.fillRect(-20, m.y-ch*0.06, cw+40, ch*0.16);
+    ctx.restore();
+  }
+
+  if(lightSprite){
+    ctx.save();
+    ctx.globalCompositeOperation='lighter';
+    ctx.globalAlpha = 0.13;
+    for(var k=0;k<9;k++){
+      var wx = -8 + (k%5)*3.6 + Math.sin(T*0.22+k)*0.5;
+      var wz = 5.4 - Math.floor(k/5)*4.4 + Math.cos(T*0.19+k*1.7)*0.4;
+      var pr = project(wx, groundH(wx,wz)+0.1, wz);
+      if(!pr) continue;
+      var r = pr.s*1.35;
+      ctx.drawImage(lightSprite, pr.x-r, pr.y-r*0.42, r*2, r*0.84);
+    }
+    ctx.restore();
+  }
+
+  if(vigCanvas){ ctx.drawImage(vigCanvas, 0, 0, cw, ch); }
+  else { ctx.fillStyle=vignetteGrad; ctx.fillRect(0,0,cw,ch); }
+}
+
+/* ============================================================
+   10. frame loop
+   ============================================================ */
+function stepCamera(dt){
+  var sp=0.16;
+  if(selected && window.innerWidth < 860){
+    var sp2=PLOT_MAP[selected];
+    var raw=projectNoPan(sp2.x, sp2.y+0.45, sp2.z);
+    if(raw){
+      var want = ch*0.26 - raw.y;
+      panGoal = clamp(want, -ch*0.46, ch*0.12);
+    }
+  } else {
+    panGoal = 0;
+  }
+  if(spin){
+    goal.theta += 0.055*dt;
+  }
+  cam.theta = lerp(cam.theta, goal.theta, sp);
+  cam.phi   = lerp(cam.phi,   goal.phi,   sp);
+  cam.r     = lerp(cam.r,     goal.r,     0.12);
+  cam.tx    = lerp(cam.tx,    goal.tx,    0.10);
+  cam.tz    = lerp(cam.tz,    goal.tz,    0.10);
+  cam.ty    = lerp(cam.ty,    goal.ty,    0.10);
+  panY      = lerp(panY,      panGoal,    0.12);
+}
+
+var lastFrame = 0;
+function frame(now){
+  if(!lastFrame) lastFrame = now;
+  var dt = Math.min(0.05, (now-lastFrame)/1000);
+  lastFrame = now;
+  T = now/1000;
+  stepCamera(dt);
+  updateBasis();
+  drawSky();
+  var items=[];
+  pushTerrain(items);
+  pushTerraceLips(items);
+  pushPlots(items);
+  pushPlants(items);
+  pushUndergrowth(items);
+  pushTrees(items);
+  pushSign(items);
+  items.sort(function(a,b){ return b.z-a.z; });
+  for(var i=0;i<items.length;i++){
+    var it=items[i];
+    if(it.t===0){
+      ctx.beginPath();
+      ctx.moveTo(it.a.x,it.a.y);
+      ctx.lineTo(it.b.x,it.b.y);
+      ctx.lineTo(it.c.x,it.c.y);
+      ctx.lineTo(it.d.x,it.d.y);
+      ctx.closePath();
+      ctx.fillStyle=it.f;
+      ctx.fill();
+      ctx.strokeStyle=it.f;
+      ctx.lineWidth=1;
+      ctx.stroke();
+    } else {
+      it.fn();
+    }
+  }
+  drawAtmosphere();
+  requestAnimationFrame(frame);
+}
+
+/* ============================================================
+   11. interaction
+   ============================================================ */
+var spin=false;
+var drag = {active:false, id:null, x:0, y:0, moved:0, t:0, startX:0, startY:0};
+var pointers = {};
+var pinchDist = 0;
+
+function canvasPos(ev){
+  var r = cv.getBoundingClientRect();
+  return {x: ev.clientX - r.left, y: ev.clientY - r.top};
+}
+
+function bindCanvas(){
+  cv.addEventListener('pointerdown', function(ev){
+    pointers[ev.pointerId] = canvasPos(ev);
+    if(Object.keys(pointers).length===1){
+      drag.active=true; drag.id=ev.pointerId; drag.x=ev.clientX; drag.y=ev.clientY;
+      drag.startX=ev.clientX; drag.startY=ev.clientY; drag.moved=0; drag.t=performance.now();
+      cv.classList.add('dragging');
+    }
+    if(Object.keys(pointers).length===2){
+      var ks=Object.keys(pointers);
+      var a=pointers[ks[0]], b=pointers[ks[1]];
+      pinchDist = Math.hypot(a.x-b.x, a.y-b.y);
+    }
+    if(spin){ spin=false; updateSpinBtn(); }
+    if(cv.setPointerCapture){ try{ cv.setPointerCapture(ev.pointerId); }catch(e){} }
+  }, {passive:true});
+
+  cv.addEventListener('pointermove', function(ev){
+    if(!pointers[ev.pointerId]) return;
+    var pos = canvasPos(ev);
+    pointers[ev.pointerId]=pos;
+    var n = Object.keys(pointers).length;
+    if(n>=2){
+      var ks=Object.keys(pointers);
+      var a=pointers[ks[0]], b=pointers[ks[1]];
+      var d = Math.hypot(a.x-b.x, a.y-b.y);
+      if(pinchDist>0 && d>0){
+        var k = pinchDist/d;
+        goal.r = clamp(goal.r*Math.pow(k,0.85), 0.035*F, 0.115*F);
+        cam.r = clamp(cam.r*Math.pow(k,0.85), 0.035*F, 0.115*F);
+      }
+      pinchDist = d;
+      drag.moved += 20;
+      return;
+    }
+    if(!drag.active) return;
+    var dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
+    drag.x = ev.clientX; drag.y = ev.clientY;
+    drag.moved += Math.abs(dx)+Math.abs(dy);
+    if(drag.moved > 5){
+      var nt = cam.theta - dx*0.0062;
+      cam.theta = nt; goal.theta = nt;
+      var np = clamp(cam.phi + dy*0.0042, 0.10, 1.02);
+      cam.phi = np; goal.phi = np;
+      hideHint();
+    }
+  }, {passive:true});
+
+  function endPointer(ev){
+    var had = !!pointers[ev.pointerId];
+    delete pointers[ev.pointerId];
+    if(!had) return;
+    if(Object.keys(pointers).length===0){
+      cv.classList.remove('dragging');
+      var quick = (performance.now()-drag.t) < 550;
+      if(drag.active && drag.moved < 9 && quick){
+        var pos = canvasPos(ev);
+        var hit = pickPlot(pos.x, pos.y);
+        if(hit) selectPlot(hit);
+        else if(selected) closeSelection();
+      }
+      drag.active=false;
+      pinchDist=0;
+    }
+  }
+  cv.addEventListener('pointerup', endPointer, {passive:true});
+  cv.addEventListener('pointercancel', endPointer, {passive:true});
+
+  cv.addEventListener('wheel', function(ev){
+    ev.preventDefault();
+    goal.r = clamp(goal.r * Math.exp(ev.deltaY*0.0012), 0.035*F, 0.115*F);
+    hideHint();
+  }, {passive:false});
+}
+
+function pickPlot(x,y){
+  var best=null;
+  for(var i=0;i<PLOTS.length;i++){
+    var p=PLOTS[i], c=plotCorners(p), pts=[], ok=true;
+    for(var k=0;k<4;k++){
+      var pr=project(c[k].x,c[k].y,c[k].z);
+      if(!pr){ ok=false; break; }
+      pts.push(pr);
+    }
+    if(!ok) continue;
+    if(inPoly(x,y,pts)){
+      var z=(pts[0].z+pts[1].z+pts[2].z+pts[3].z)/4;
+      if(!best || z<best.z) best={id:p.id, z:z};
+    }
+  }
+  return best? best.id : null;
+}
+function inPoly(px,py,pts){
+  var c=false;
+  for(var i=0,j=pts.length-1;i<pts.length;j=i++){
+    var xi=pts[i].x, yi=pts[i].y, xj=pts[j].x, yj=pts[j].y;
+    if(((yi>py)!==(yj>py)) && (px < (xj-xi)*(py-yi)/(yj-yi)+xi)) c=!c;
+  }
+  return c;
+}
+
+/* ============================================================
+   12. panel UI
+   ============================================================ */
+var panelEl = document.getElementById('panel');
+var summaryEl = document.getElementById('summary');
+var detailEl = document.getElementById('detail');
+var modalEl = document.getElementById('modal');
+var certEl = document.getElementById('cert');
+var toastEl = document.getElementById('toast');
+var hintEl = document.getElementById('hint');
+var seasonEl = document.getElementById('seasons');
+
+var harvestArmed = false;
+
+function barClass(v, invert){
+  if(invert){ return v>60? 'low' : (v>35? 'mid' : ''); }
+  return v<40? 'low' : (v<70? 'mid' : '');
+}
+
+function summaryHTML(){
+  var planted=0, maxAge=0, val=0;
+  for(var i=0;i<IDS.length;i++){
+    var st=state[IDS[i]];
+    if(st && st.planted && !st.dead){
+      planted++;
+      if(st.age>maxAge) maxAge=st.age;
+      val += plotValue(st);
+    }
+  }
+  var valStr = planted? fmtWon(val) : '—';
+  var ageStr = maxAge? (stageName(maxAge)) : '—';
+  var html='';
+  html += '<div class="cell"><span><i class="live"></i>총 식재</span><b>'+(planted*PER_PLOT)+'<i>주</i></b></div>';
+  html += '<div class="cell"><span>최고 연근</span><b>'+(maxAge?maxAge+'<i>년근</i>':'—')+'</b></div>';
+  html += '<div class="cell"><span>예상 가치</span><b>'+valStr+'</b></div>';
+  return html;
+}
+
+function pickHTML(){
+  var html='';
+  html += '<div class="card">';
+  html += '<p class="pick-title">오늘의 밭을 골라 보세요</p>';
+  html += '<p class="pick-sub">12개 두둑 중 하나를 누르면 3년근 산양삼을 심고, 물·잡초·차광을 직접 관리할 수 있습니다. 손가락으로 끌어 산비탈을 한 바퀴 돌려 보세요.</p>';
+  html += '<div class="chips">';
+  for(var i=0;i<IDS.length;i++){
+    var st=state[IDS[i]];
+    var planted = st && st.planted && !st.dead;
+    html += '<button data-plot="'+IDS[i]+'"'+(planted?' data-p="1"':'')+'>'+IDS[i]+'</button>';
+  }
+  html += '</div>';
+  if(harvestTotals.count>0){
+    html += '<p class="note">지금까지 <b>'+harvestTotals.count+'회</b> 수확 · 누계 <b>'+fmtWon(harvestTotals.value)+'</b></p>';
+  }
+  html += '</div>';
+  return html;
+}
+
+function detailHTML(id){
+  var st=state[id], p=PLOT_MAP[id];
+  var html='';
+  var tierTxt = p.tier==='A'?'아랫두둑':(p.tier==='B'?'가운데두둑':'윗두둑');
+  var status='', tagCls='idle';
+  if(!st || !st.planted){ status='비어 있는 밭'; tagCls='idle'; }
+  else if(st.dead){ status='고사'; tagCls='bad'; }
+  else { status=stageName(st.age)+' 생육 중'; tagCls = st.health>=70?'good':(st.health>=40?'warn':'bad'); }
+
+  html += '<div class="sel-head">';
+  html += '<span class="pid">'+id+'</span>';
+  html += '<div class="meta"><span class="sub">'+tierTxt+' · 해발 약 '+(520+Math.round(p.y*7))+'m · SSRC-'+id+'</span>';
+  html += '<span class="tag '+tagCls+'">'+status+'</span></div>';
+  html += '<button class="icon-btn" data-act="close" aria-label="닫기">✕</button>';
+  html += '</div>';
+
+  if(!st || !st.planted){
+    html += '<div class="card">';
+    html += '<div class="rows">';
+    html += '<div class="row"><span class="k">토양</span><span class="v">부엽토 · 유기물 38%</span></div>';
+    html += '<div class="row"><span class="k">차광</span><span class="v">자연림 78%</span></div>';
+    html += '<div class="row"><span class="k">경사</span><span class="v">북동향 18°</span></div>';
+    html += '</div>';
+    html += '<div class="acts"><button class="primary wide" data-act="plant">🌱 3년근 산양삼 심기</button></div>';
+    html += '<p class="note">3년근 모종을 심으면 <b>5년근부터 수확</b>할 수 있습니다. 1년에 한 번 <b>1년 키우기</b>로 생육 연차를 올려 주세요.</p>';
+    html += '</div>';
+    return html;
+  }
+
+  if(st.dead){
+    html += '<div class="card">';
+    html += '<p class="pick-sub" style="margin-bottom:10px">생육 중 고사했습니다. 밭을 정리하고 다시 심을 수 있습니다.</p>';
+    html += '<div class="acts"><button class="primary wide" data-act="clear">🪏 밭 정리하고 다시 심기</button></div>';
+    html += '</div>';
+    return html;
+  }
+
+  var shadeTag = (st.shade>=70 && st.shade<=80)? '적정' : (st.shade<70? '부족':'과다');
+  html += '<div class="card"><div class="rows">';
+  html += '<div class="row"><span class="k">연근</span><span class="v strong" style="grid-column:2/4">'+stageName(st.age)+' · 식재 '+st.plantedDate+'</span></div>';
+  html += '<div class="row"><span class="k">건강도</span><div class="bar"><i class="'+barClass(st.health)+'" style="width:'+st.health+'%"></i></div><span class="v mono">'+Math.round(st.health)+'</span></div>';
+  html += '<div class="row"><span class="k">토양수분</span><div class="bar"><i class="'+(st.moisture<35?'low':(st.moisture<55?'mid':'wet'))+'" style="width:'+st.moisture+'%"></i></div><span class="v mono">'+Math.round(st.moisture)+'</span></div>';
+  html += '<div class="row"><span class="k">차광률</span><div class="bar shade"><i class="'+(shadeTag==='적정'?'':'mid')+'" style="width:'+st.shade+'%"></i></div><span class="v mono">'+st.shade+'%</span></div>';
+  html += '<div class="row"><span class="k">잡초</span><div class="bar"><i class="'+barClass(st.weeds,true)+'" style="width:'+st.weeds+'%"></i></div><span class="v mono">'+Math.round(st.weeds)+'</span></div>';
+  html += '</div>';
+  html += '<p class="note">차광 <b>'+shadeTag+'</b> · '+(shadeTag==='적정'?'70~80% 자연 차광이 유지되고 있습니다.':'70~80%가 산양삼 생육에 가장 좋습니다.')+'</p>';
+  html += '</div>';
+
+  html += '<div class="acts">';
+  html += '<button data-act="water">💧 물주기</button>';
+  html += '<button data-act="weed">🌿 잡초 제거</button>';
+  html += '<button data-act="shade">☂️ 차광막 조절</button>';
+  html += '<button data-act="grow">⏩ 1년 키우기</button>';
+  html += '<button class="wide ghost" data-act="cert">🧺 인증서 · 수확 보기</button>';
+  html += '</div>';
+  return html;
+}
+
+function placeControls(){
+  if(!panelEl) return;
+  var top = panelEl.getBoundingClientRect().top;
+  document.documentElement.style.setProperty('--panelTop', Math.round(top)+'px');
+}
+
+function renderPanel(){
+  if(!summaryEl) return;
+  summaryEl.innerHTML = summaryHTML();
+  if(detailEl) detailEl.innerHTML = selected? detailHTML(selected) : pickHTML();
+  if(panelEl){
+    panelEl.dataset.open = selected? '1':'0';
+  }
+  placeControls();
+  setTimeout(placeControls, 60);
+  setTimeout(placeControls, 520);
+}
+
+function selectPlot(id){
+  if(!PLOT_MAP[id]) return;
+  selected=id;
+  renderPanel();
+  hideHint();
+}
+function closeSelection(){
+  selected=null;
+  renderPanel();
+}
+
+/* ---- toast ---- */
+var toastTimer=null;
+function toast(msg){
+  if(!toastEl) return;
+  toastEl.textContent=msg;
+  toastEl.dataset.open='1';
+  if(toastTimer) clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){ toastEl.dataset.open='0'; }, 2400);
+}
+
+var hintHidden=false;
+function hideHint(){
+  if(hintHidden || !hintEl) return;
+  hintHidden=true;
+  hintEl.classList.add('out');
+}
+
+/* ============================================================
+   13. actions
+   ============================================================ */
+function doAction(act){
+  var id=selected;
+  if(!id) return;
+  var st=state[id];
+  if(act==='close'){ closeSelection(); return; }
+
+  if(act==='plant'){
+    state[id] = {
+      planted:true, age:3, health:72, moisture:58, shade:78, weeds:6,
+      plantedDate: todayISO(), dead:false
+    };
+    anims[id]={type:'plant', start:performance.now()};
+    persist(id);
+    toast(id+' 밭에 3년근 산양삼을 심었습니다');
+    renderPanel();
+    return;
+  }
+  if(!st || !st.planted) return;
+
+  if(act==='clear'){
+    state[id] = {planted:false, age:0, health:0, moisture:50, shade:78, weeds:0, plantedDate:todayISO(), dead:false};
+    persist(id);
+    toast(id+' 밭을 정리했습니다');
+    renderPanel();
+    return;
+  }
+  if(st.dead){ toast('고사한 밭입니다. 밭을 정리해 주세요'); return; }
+
+  if(act==='water'){
+    if(st.moisture>=97){ toast('흙이 이미 충분히 촉촉합니다'); return; }
+    st.moisture = clamp(st.moisture+38, 0, 100);
+    st.health = clamp(st.health+2, 0, 100);
+    persist(id);
+    toast('물을 주었습니다 · 수분 '+Math.round(st.moisture)+'%');
+    renderPanel();
+    return;
+  }
+  if(act==='weed'){
+    if(st.weeds<3){ toast('지금은 잡초가 거의 없습니다'); return; }
+    st.weeds=0;
+    st.health=clamp(st.health+8,0,100);
+    persist(id);
+    toast('잡초를 뽑고 두둑을 정리했습니다');
+    renderPanel();
+    return;
+  }
+  if(act==='shade'){
+    var cyc = st.shade<=70? [78,62,90] : (st.shade<85? [90,62,78] : [62,78,90]);
+    // simple cycle: 78 -> 62 -> 90 -> 78
+    st.shade = st.shade===78? 62 : (st.shade===62? 90 : 78);
+    persist(id);
+    toast('차광막 '+st.shade+'%'+(st.shade>=70&&st.shade<=80?' · 적정':' · 조정 필요'));
+    renderPanel();
+    return;
+  }
+  if(act==='grow'){
+    growOneYear(id);
+    return;
+  }
+  if(act==='cert'){
+    openCert(id);
+    return;
+  }
+}
+
+function growOneYear(id){
+  var st=state[id];
+  var before = st.age;
+  var dmg=0;
+  if(st.moisture<30) dmg+=16;
+  else if(st.moisture<50) dmg+=7;
+  else st.health=clamp(st.health+3,0,100);
+
+  if(st.weeds>60) dmg+=13;
+  else if(st.weeds>35) dmg+=5;
+
+  var shadeOK = st.shade>=70 && st.shade<=80;
+  if(shadeOK) st.health=clamp(st.health+6,0,100);
+  else st.health=clamp(st.health-9,0,100);
+
+  st.health = clamp(st.health-dmg, 5, 100);
+  st.moisture = clamp(st.moisture-17, 0, 100);
+  st.weeds = clamp(st.weeds+13+Math.random()*9, 0, 100);
+  st.age = st.age+1;
+
+  if(st.health<24 && Math.random()<0.30){
+    st.dead=true;
+    persist(id);
+    anims[id]={type:'grow', start:performance.now()};
+    toast(id+' 밭 · 생육 실패(고사). 밭을 정리해 주세요');
+    renderPanel();
+    return;
+  }
+
+  persist(id);
+  anims[id]={type:'grow', start:performance.now()};
+  var msg = id+' · '+stageName(before)+' → '+stageName(st.age);
+  if(!shadeOK) msg += ' (차광 '+st.shade+'% 주의)';
+  else if(st.moisture<35) msg += ' (수분 부족)';
+  toast(msg);
+  renderPanel();
+}
+
+/* ============================================================
+   14. certificate
+   ============================================================ */
+function certHash(id){
+  var st=state[id];
+  var raw = [
+    'SSRC-'+id, st.plantedDate, st.age, Math.round(st.health),
+    '37.2375462485963,128.101867219525', '싸리치길 122'
+  ].join('|');
+  return sha256hex(raw);
+}
+
+function openCert(id){
+  if(!certEl) return;
+  var st=state[id];
+  harvestArmed=false;
+  var h = certHash(id);
+  var canHarvest = st.age>=5 && !st.dead;
+  var html='';
+  html += '<div class="seal"><span>싸리치<br>인증</span></div>';
+  html += '<p class="cert-kicker">Ssari-chi Mountain Ginseng · Wonju</p>';
+  html += '<h2>산양삼 재배 인증서</h2>';
+  html += '<span class="en">CULTIVATION CERTIFICATE</span>';
+  html += '<div class="rule"></div>';
+  html += '<dl class="cert-rows">';
+  html += '<div><dt>재배번호</dt><dd class="mono">SSRC-'+id+'</dd></div>';
+  html += '<div><dt>품목</dt><dd>산양삼 (천종) · 자연림 재배</dd></div>';
+  html += '<div><dt>연근</dt><dd>'+stageName(st.age)+' · 건강도 '+Math.round(st.health)+'</dd></div>';
+  html += '<div><dt>식재일</dt><dd class="mono">'+st.plantedDate+'</dd></div>';
+  html += '<div><dt>재배지</dt><dd>강원특별자치도 원주시 신림면 싸리치길 122<br><span style="font-weight:400;font-size:11px;color:#6f7f5e">37.2375°N 128.1019°E · 표고 약 520m</span></dd></div>';
+  html += '<div><dt>검증 해시</dt><dd class="mono hash">'+h+'</dd></div>';
+  html += '<div><dt>발급</dt><dd class="mono">'+nowStamp()+'</dd></div>';
+  html += '</dl>';
+  html += '<div class="cert-acts">';
+  html += '<button data-cact="close">닫기</button>';
+  if(canHarvest){
+    html += '<button class="harvest" data-cact="harvest">🧺 수확하기</button>';
+  }
+  html += '</div>';
+  if(!canHarvest){
+    html += '<p class="cert-foot">수확은 5년근부터 가능합니다. 지금은 '+stageName(st.age)+'입니다.</p>';
+  } else {
+    html += '<p class="cert-foot">SHA-256 해시는 재배번호·식재일·연근·좌표로 계산되어 이 밭의 재배 이력과 1:1로 대응합니다.</p>';
+  }
+  certEl.innerHTML = html;
+  modalEl.dataset.open='1';
+  modalEl.setAttribute('aria-hidden','false');
+}
+function closeCert(){
+  if(!modalEl) return;
+  modalEl.dataset.open='0';
+  modalEl.setAttribute('aria-hidden','true');
+  harvestArmed=false;
+}
+function harvest(id){
+  var st=state[id];
+  var roots=PER_PLOT;
+  var value = Math.round(roots*unitPrice(st.age)*(0.65+0.35*st.health/100));
+  var weight = (st.age*2.6 + st.health*0.12).toFixed(1);
+  state[id] = {planted:false, age:0, health:0, moisture:52, shade:78, weeds:0, plantedDate:todayISO(), dead:false};
+  persist(id);
+  harvestTotals.count += 1;
+  harvestTotals.value += value;
+  writeKey('ssrc_harvest', harvestTotals);
+  closeCert();
+  toast(id+' 수확 완료 · '+roots+'주 · 약 '+fmtWon(value));
+  selected=id;
+  renderPanel();
+}
+
+/* ============================================================
+   15. wiring
+   ============================================================ */
+function updateSpinBtn(){
+  var b=document.getElementById('spin');
+  if(b) b.dataset.on = spin? '1':'0';
+}
+function setSeason(s, save){
+  if(!PAL[s]) return;
+  season=s;
+  if(save){ try{ localStorage.setItem('ssrc_season', s); }catch(e){} }
+  if(seasonEl){
+    var bs=seasonEl.querySelectorAll('button');
+    for(var i=0;i<bs.length;i++){
+      bs[i].setAttribute('aria-pressed', bs[i].dataset.season===s? 'true':'false');
+    }
+  }
+  buildStatic();
+}
+function bindUI(){
+  if(panelEl){
+    panelEl.addEventListener('click', function(ev){
+      var b = ev.target.closest? ev.target.closest('button') : null;
+      if(!b) return;
+      if(b.dataset.act){ doAction(b.dataset.act); return; }
+      if(b.dataset.plot){ selectPlot(b.dataset.plot); return; }
+    });
+  }
+  if(seasonEl){
+    seasonEl.addEventListener('click', function(ev){
+      var b = ev.target.closest? ev.target.closest('button') : null;
+      if(b && b.dataset.season) setSeason(b.dataset.season, true);
+    });
+  }
+  if(modalEl){
+    modalEl.addEventListener('click', function(ev){
+      if(ev.target===modalEl){ closeCert(); return; }
+      var b = ev.target.closest? ev.target.closest('button') : null;
+      if(!b) return;
+      var a=b.dataset.cact;
+      if(a==='close'){ closeCert(); return; }
+      if(a==='harvest'){
+        if(!harvestArmed){
+          harvestArmed=true;
+          b.classList.add('armed');
+          b.textContent='수확 확정 · 밭이 비워집니다';
+          return;
+        }
+        harvest(selected);
+      }
+    });
+  }
+  var zin=document.getElementById('zin');
+  if(zin) zin.addEventListener('click', function(){ goal.r=clamp(goal.r-0.008*F, 0.035*F, 0.115*F); hideHint(); });
+  var zout=document.getElementById('zout');
+  if(zout) zout.addEventListener('click', function(){ goal.r=clamp(goal.r+0.008*F, 0.035*F, 0.115*F); hideHint(); });
+  var sp=document.getElementById('spin');
+  if(sp) sp.addEventListener('click', function(){ spin=!spin; updateSpinBtn(); hideHint(); });
+
+  if(cv) bindCanvas();
+  window.addEventListener('resize', resize);
+  if(typeof ResizeObserver!=='undefined' && cv){
+    try{ new ResizeObserver(function(){ resize(); }).observe(cv); }catch(e){}
+  }
+  setTimeout(hideHint, 7000);
+}
+
+/* ============================================================
+   16. boot
+   ============================================================ */
+function boot(){
+  loadAll();
+  buildStatic();
+  resize();
+  setSeason(season, false);
+  updateSpinBtn();
+  bindUI();
+  renderPanel();
+  requestAnimationFrame(frame);
+}
+
+if(document.readyState==='loading'){
+  document.addEventListener('DOMContentLoaded', boot);
+} else {
+  boot();
+}
+
+/* debug hook (harmless) */
+window.__ssrc = {
+  cam: function(o){
+    if(o.phi!=null){ cam.phi=o.phi; goal.phi=o.phi; }
+    if(o.r!=null){ cam.r=o.r; goal.r=o.r; }
+    if(o.ty!=null){ cam.ty=o.ty; goal.ty=o.ty; }
+    if(o.tz!=null){ cam.tz=o.tz; goal.tz=o.tz; }
+    if(o.theta!=null){ cam.theta=o.theta; goal.theta=o.theta; }
+  },
+  screen: function(id){
+    var p=PLOT_MAP[id]; if(!p) return null;
+    var pr=project(p.x,p.y,p.z); if(!pr) return null;
+    var r=cv.getBoundingClientRect();
+    return {x:Math.round(pr.x+r.left), y:Math.round(pr.y+r.top), s:Math.round(pr.s)};
+  },
+  bbox: function(){
+    var minX=1e9,maxX=-1e9,minY=1e9,maxY=-1e9;
+    for(var i=0;i<PLOTS.length;i++){
+      var p=PLOTS[i], c=plotCorners(p);
+      for(var k=0;k<4;k++){
+        var pr=project(c[k].x,c[k].y+1.0,c[k].z);
+        if(!pr) return null;
+        minX=Math.min(minX,pr.x); maxX=Math.max(maxX,pr.x);
+        minY=Math.min(minY,pr.y); maxY=Math.max(maxY,pr.y);
+      }
+    }
+    return {minX:Math.round(minX),maxX:Math.round(maxX),minY:Math.round(minY),maxY:Math.round(maxY),
+            w:Math.round(maxX-minX), h:Math.round(maxY-minY), cw:cw, ch:ch};
+  },
+  state: function(){ return state; },
+  sha256: sha256hex,
+  select: selectPlot,
+  frameOnce: function(now){ frame(now||16); },
+  setSeason: setSeason
+};
+
+})();
+</script>
+</body>
+</html>
