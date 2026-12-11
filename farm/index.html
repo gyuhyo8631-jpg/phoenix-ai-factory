@@ -2519,7 +2519,7 @@ var charFloats = [];
 var charSparks = [];
 var charScreen = null;
 var charScreenBox = null;
-var chPos = {x:-1.4, z:6.2, y:0, tx:-1.4, tz:6.2, face:1, speed:1.35, moving:false,
+var chPos = {x:-3.7, z:3.9, y:0, tx:-3.0, tz:3.4, face:1, speed:1.35, moving:false,
              walkPhase:0, hop:0, hopAt:0, hopNext:0, nextWander:0};
 var CHAR_SPOTS = [
   {x:-6.9,z:6.0},{x:0.2,z:6.6},{x:6.6,z:5.8},{x:-7.4,z:2.4},
@@ -2621,7 +2621,7 @@ function charCreate(name, style, color){
   };
   charDraft.name = char.name; charDraft.style = char.style; charDraft.color = char.color;
   charSave();
-  chPos.x = -1.4; chPos.z = 6.2; chPos.tx = 1.2; chPos.tz = 5.4;
+  chPos.x = -3.7; chPos.z = 3.9; chPos.tx = -2.6; chPos.tz = 4.4;
   chPos.hopAt = performance.now();
   charSparkle(22, true);
   charSay('안녕하세요, '+nm+'예요!', 3800);
@@ -2630,6 +2630,7 @@ function charCreate(name, style, color){
   if(btn) btn.classList.remove('nudge');
   updateCharBtn();
   renderCharSheet();
+  renderPanel();
   return char;
 }
 function charRename(name){
@@ -2640,6 +2641,7 @@ function charRename(name){
   charSave();
   updateCharBtn();
   renderCharSheet();
+  renderPanel();
   toast('이름을 '+nm+'(으)로 바꿨습니다');
 }
 function charRestyle(style, color, save){
@@ -2647,7 +2649,7 @@ function charRestyle(style, color, save){
   if(style) char.style = charStyleOf(style).id;
   if(color) char.color = charColorOf(color).id;
   charDraft.style = char.style; charDraft.color = char.color;
-  if(save){ charSave(); updateCharBtn(); }
+  if(save){ charSave(); updateCharBtn(); renderPanel(); }
   renderCharSheet();
 }
 
@@ -2782,7 +2784,7 @@ function charGrowth(level){ return Math.min(1.30, 0.84 + 0.032*(level-1)); }
 function drawCharacter(pr){
   var now = performance.now();
   var u = clamp(pr.s, 4, 64);
-  var H = 1.66*u*charGrowth(char.level);
+  var H = 1.85*u*charGrowth(char.level);
   var bob = chPos.moving? Math.abs(Math.sin(chPos.walkPhase))*H*0.045 : Math.sin(T*1.7)*H*0.014;
   var lift = chPos.hop*H;
   var fy = pr.y - lift - bob;
@@ -2929,13 +2931,13 @@ function charFigure(g, cx, fy, H, o){
     var sway = Math.sin(t*2.4+phase*0.4)*6;
     g.save();
     g.beginPath();
-    g.moveTo(X(-9), Y(-30));
-    g.quadraticCurveTo(X(-34+sway*0.2), Y(-34), X(-30+sway*0.3), Y(-9));
-    g.quadraticCurveTo(X(-20), Y(-14), X(-8), Y(-20));
+    g.moveTo(X(-9), Y(-31));
+    g.quadraticCurveTo(X(-30+sway*0.2), Y(-30), X(-27+sway*0.3), Y(-12));
+    g.quadraticCurveTo(X(-19), Y(-17), X(-8), Y(-21));
     g.closePath();
     g.fillStyle='#c8742f'; g.fill();
     g.beginPath();
-    g.ellipse(X(-28+sway*0.3), Y(-11), 5.5*u, 5*u, -0.4, 0, TAU);
+    g.ellipse(X(-25+sway*0.3), Y(-14), 4.2*u, 3.8*u, -0.5, 0, TAU);
     g.fillStyle='#f6ebd6'; g.fill();
     g.restore();
   }
@@ -3102,17 +3104,17 @@ function charFigure(g, cx, fy, H, o){
   if(lvl >= 7){
     var cy = hy - 24 + Math.sin(t*1.8)*1.6;
     g.beginPath();
-    g.moveTo(X(-9), Y(cy));
-    g.lineTo(X(-9), Y(cy-5.5));
-    g.lineTo(X(-4.5), Y(cy-1.6));
-    g.lineTo(X(0), Y(cy-7.5));
-    g.lineTo(X(4.5), Y(cy-1.6));
-    g.lineTo(X(9), Y(cy-5.5));
-    g.lineTo(X(9), Y(cy));
+    g.moveTo(X(-9.5), Y(cy));
+    g.lineTo(X(-9.5), Y(cy-6.5));
+    g.lineTo(X(-5), Y(cy-2.4));
+    g.lineTo(X(0), Y(cy-8.5));
+    g.lineTo(X(5), Y(cy-2.4));
+    g.lineTo(X(9.5), Y(cy-6.5));
+    g.lineTo(X(9.5), Y(cy));
     g.closePath();
-    g.fillStyle='#f0cf7c';
-    g.globalAlpha=0.95; g.fill(); g.globalAlpha=1;
-    g.strokeStyle='rgba(160,120,40,.5)'; g.lineWidth=Math.max(0.5,u*1); g.stroke();
+    g.globalAlpha=0.97; g.fillStyle='#f2d488'; g.fill(); g.globalAlpha=1;
+    g.strokeStyle='rgba(170,125,40,.55)'; g.lineWidth=Math.max(0.5,u*1); g.stroke();
+    ell(0, cy+1.2, 9.5, 2.2, '#e6bd63');
     for(var s2=0;s2<3;s2++){
       var ang = t*1.3 + s2*2.1;
       var sx = Math.cos(ang)*H*0.34;
@@ -3383,6 +3385,7 @@ function bindUI(){
         charDraft={name:'', style:'spirit', color:'moss'};
         try{ localStorage.removeItem(CHAR_KEY); }catch(e){}
         updateCharBtn();
+        renderPanel();
         renderCharSheet();
         toast('새 캐릭터를 만들 수 있습니다');
         return;
