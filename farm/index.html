@@ -3275,6 +3275,8 @@ function updateCharBtn(){
       btn.classList.add('bump');
     }
   }
+  // 패널의 캐릭터 카드도 이름·레벨을 따라간다
+  if(panelEl) renderPanel();
 }
 function charNudge(){
   if(char) return;
