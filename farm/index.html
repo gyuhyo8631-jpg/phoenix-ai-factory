@@ -2902,12 +2902,7 @@ function charFigure(g, cx, fy, H, o){
   }
   function body(p){
     g.beginPath();
-    g.moveTo(X(-0.95), Y(-30));
-    g.bezierCurveTo(X(-1.05), Y(-52), X(-0.72), Y(-62), X(0), Y(-62));
-    g.bezierCurveTo(X(0.72), Y(-62), X(1.05), Y(-52), X(0.95), Y(-30));
-    g.bezierCurveTo(X(0.9), Y(-16), X(0.52), Y(-11), X(0), Y(-11));
-    g.bezierCurveTo(X(-0.52), Y(-11), X(-0.9), Y(-16), X(-0.95), Y(-30));
-    g.closePath();
+    g.ellipse(X(0), Y(-35), p.rx*u, p.ry*u, 0, 0, TAU);
     g.fillStyle = p.fill; g.fill();
     if(p.stroke){ g.strokeStyle=p.stroke; g.lineWidth=Math.max(0.6, H*0.008); g.stroke(); }
   }
@@ -2955,20 +2950,20 @@ function charFigure(g, cx, fy, H, o){
   }
 
   // body
-  body({fill: bodyFill, stroke: bodyStroke});
+  body({fill: bodyFill, stroke: bodyStroke, rx: style==='bear'? 25 : 23, ry: style==='bear'? 22 : 22.5});
   if(style==='spirit'){
     // ginseng body ridges
     g.strokeStyle='rgba(150,125,80,.35)'; g.lineWidth=Math.max(0.5,H*0.006);
     for(var r=0;r<3;r++){
       g.beginPath();
-      g.moveTo(X(-0.55+r*0.1), Y(-24-r*8));
-      g.quadraticCurveTo(X(0), Y(-21-r*8), X(0.55-r*0.1), Y(-24-r*8));
+      g.moveTo(X(-10+r*2.5), Y(-24-r*7));
+      g.quadraticCurveTo(X(0), Y(-21-r*7), X(10-r*2.5), Y(-24-r*7));
       g.stroke();
     }
   } else {
     // belly patch
     g.beginPath();
-    g.ellipse(X(0), Y(-33), 0.52*H*0.30, 0.44*H*0.32, 0, 0, TAU);
+    g.ellipse(X(0), Y(-32), 15*u, 15.5*u, 0, 0, TAU);
     g.fillStyle = style==='bear'? '#d8bf9d' : '#f6ead3';
     g.fill();
   }
@@ -2982,18 +2977,18 @@ function charFigure(g, cx, fy, H, o){
   // head
   var hx = 0, hy = -74 + bobHead*0.6;
   ell(hx+1.6, hy+2, 18.5, 17.4, 'rgba(40,30,18,.14)'); // soft shadow
-  if(lvl >= 3 && style!=='bear'){
-    // scarf
+  ell(hx, hy, 17.4, 16.4, style==='bear'? '#8f6c49' : (style==='fox'? '#d98b47' : '#f4ead2'));
+  if(lvl >= 3){
+    // Lv.3+ 목도리 — 머리 아래 어깨에 두른다
     g.beginPath();
-    g.ellipse(X(0), Y(-61), 11*u, 4.6*u, 0, 0, TAU);
+    g.ellipse(X(0), Y(-55), 12.2*u, 4.9*u, 0, 0, TAU);
     g.fillStyle=theme; g.fill();
     g.beginPath();
-    g.moveTo(X(4), Y(-60));
-    g.quadraticCurveTo(X(12+Math.sin(t*2.6)*2), Y(-54), X(9), Y(-44));
-    g.quadraticCurveTo(X(6), Y(-50), X(1), Y(-58));
-    g.closePath(); g.fillStyle=rgba(theme,0.85); g.fill();
+    g.moveTo(X(5), Y(-55));
+    g.quadraticCurveTo(X(14+Math.sin(t*2.6)*2), Y(-49), X(11), Y(-38));
+    g.quadraticCurveTo(X(8), Y(-45), X(2), Y(-53));
+    g.closePath(); g.fillStyle=rgba(theme,0.9); g.fill();
   }
-  ell(hx, hy, 17.4, 16.4, style==='bear'? '#8f6c49' : (style==='fox'? '#d98b47' : '#f4ead2'));
 
   // ears / head props
   if(style==='bear'){
