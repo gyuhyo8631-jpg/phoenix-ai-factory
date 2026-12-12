@@ -725,6 +725,102 @@ a.install{text-decoration:none;cursor:pointer}
   .summary{padding-top:0}
   .brand h1{font-size:20px}
 }
+/* ---------- AI 비서 (상담·자동관리·브리핑) ---------- */
+.aibtn{
+  position:fixed;z-index:22;left:14px;top:calc(env(safe-area-inset-top) + 160px);
+  display:flex;align-items:center;gap:6px;
+  padding:7px 13px 7px 11px;border-radius:999px;
+  border:1px solid rgba(122,196,255,.42);
+  background:rgba(9,22,34,.62);color:#dcecf9;
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  font-family:Pretendard,sans-serif;font-size:12px;font-weight:700;letter-spacing:.01em;
+  box-shadow:0 8px 24px rgba(0,0,0,.3);
+  transition:transform .14s ease,background .2s;
+}
+.aibtn:active{transform:scale(.96)}
+.aibtn .n{font-style:normal;font-size:9.5px;font-weight:500;opacity:.76;letter-spacing:0}
+
+.aimodal{z-index:66}
+.aimodal .sheet{width:min(470px,100%)}
+.ai-title{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 6px}
+.ai-title h2{font-family:Hahmlet,serif;font-size:18px;font-weight:600;margin:0;letter-spacing:-.01em}
+.ai-badge{font-size:9.5px;font-weight:700;padding:4px 9px;border-radius:999px;letter-spacing:.01em;white-space:nowrap}
+.ai-badge.local{background:rgba(122,196,255,.14);border:1px solid rgba(122,196,255,.42);color:#a9d4ff}
+.ai-badge.gpt{background:rgba(224,180,92,.16);border:1px solid rgba(224,180,92,.46);color:var(--accent)}
+.ai-lead{font-size:11px;line-height:1.55;color:var(--muted);margin:0 0 10px;word-break:keep-all}
+.ai-lead b{color:var(--text);font-weight:600}
+.ai-modes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 10px}
+.ai-modes button{
+  padding:9px 6px;border-radius:11px;border:1px solid var(--line);background:var(--btn);color:var(--text);
+  font-family:Pretendard,sans-serif;font-size:10.5px;font-weight:600;line-height:1.3;
+  transition:background .2s,border-color .2s,color .2s;
+}
+.ai-modes button.on{background:rgba(122,196,255,.14);border-color:rgba(122,196,255,.5);color:#bfe0ff}
+.ai-log{
+  display:flex;flex-direction:column;gap:8px;max-height:min(46vh,340px);overflow-y:auto;
+  overscroll-behavior:contain;padding:2px 2px 4px;scrollbar-width:none;
+}
+.ai-log::-webkit-scrollbar{display:none}
+.ai-msg{max-width:92%;border-radius:14px;padding:9px 11px;font-size:11.5px;line-height:1.62;word-break:keep-all;overflow-wrap:anywhere}
+.ai-msg .who{font-size:8.5px;font-weight:700;letter-spacing:.05em;opacity:.66;margin:0 0 3px}
+.ai-msg.ai{align-self:flex-start;background:var(--surface-2);border:1px solid var(--line)}
+.ai-msg.me{align-self:flex-end;background:rgba(122,196,255,.13);border:1px solid rgba(122,196,255,.3)}
+.ai-acts{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 0}
+.ai-act{
+  display:inline-flex;align-items:center;gap:4px;padding:7px 10px;border-radius:10px;
+  border:1px solid var(--line);background:var(--btn);color:var(--text);
+  font-family:Pretendard,sans-serif;font-size:10.5px;font-weight:600;text-decoration:none;line-height:1.3;
+}
+.ai-act.primary{background:rgba(122,196,255,.16);border-color:rgba(122,196,255,.46);color:#cfe7ff}
+.ai-chips{display:flex;gap:5px;overflow-x:auto;margin:10px 0 8px;padding:0 0 2px;scrollbar-width:none;min-width:0}
+.ai-chips::-webkit-scrollbar{display:none}
+.ai-chips button{
+  flex:none;padding:7px 10px;border-radius:999px;border:1px solid var(--line);background:var(--btn);color:var(--text);
+  font-family:Pretendard,sans-serif;font-size:10.5px;font-weight:600;white-space:nowrap;
+}
+.ai-input{display:flex;gap:6px}
+.ai-input input{
+  flex:1;min-width:0;font-family:Pretendard,sans-serif;font-size:12.5px;
+  padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);
+}
+.ai-input input::placeholder{color:var(--muted)}
+.ai-input button{
+  flex:none;padding:0 14px;border-radius:12px;border:0;background:var(--accent);color:#1b1407;
+  font-family:Pretendard,sans-serif;font-size:12px;font-weight:700;
+}
+.ai-keybox{margin:10px 0 0;padding:10px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line)}
+.ai-keylabel{display:flex;justify-content:space-between;gap:6px;font-size:10.5px;font-weight:600;margin:0 0 6px}
+.ai-keylabel i{font-style:normal;font-weight:400;color:var(--muted)}
+.ai-keyrow{display:flex;gap:5px}
+.ai-keyrow input{
+  flex:1;min-width:0;padding:9px 10px;border-radius:10px;border:1px solid var(--line);
+  background:rgba(0,0,0,.18);color:var(--text);
+  font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;
+}
+.ai-keyrow button{
+  flex:none;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--btn);color:var(--text);
+  font-family:Pretendard,sans-serif;font-size:10.5px;font-weight:700;
+}
+.ai-keyrow button.ghost{color:var(--muted)}
+.ai-keynote{font-size:9px;line-height:1.5;color:var(--muted);margin:6px 0 0;word-break:keep-all}
+.ai-keynote.warn{color:#c58a3c}
+.ai-phx{
+  display:block;margin:10px 0 0;text-align:center;padding:10px;border-radius:12px;
+  border:1px dashed rgba(224,180,92,.42);background:rgba(224,180,92,.07);color:var(--accent);
+  font-size:11px;font-weight:700;text-decoration:none;
+}
+.ai-phx[hidden]{display:none}
+.ai-foot{font-size:8.5px;line-height:1.6;color:var(--muted);margin:9px 0 0;text-align:center;word-break:keep-all}
+@media (prefers-color-scheme: light){
+  .ai-badge.local{background:rgba(15,95,116,.10);border-color:rgba(15,95,116,.30);color:#0f5f74}
+  .ai-modes button.on{background:rgba(15,95,116,.10);border-color:rgba(15,95,116,.34);color:#0f5f74}
+  .ai-act.primary{background:rgba(15,95,116,.10);border-color:rgba(15,95,116,.32);color:#0f5f74}
+  .ai-msg.me{background:rgba(15,95,116,.07);border-color:rgba(15,95,116,.22)}
+  .ai-keyrow input{background:rgba(35,48,30,.05)}
+  .ai-phx{background:rgba(157,112,28,.07);border-color:rgba(157,112,28,.42)}
+  .ai-foot,.ai-keynote{color:#5c6a4e}
+}
+
 </style>
 </head>
 <body>
@@ -769,6 +865,13 @@ a.install{text-decoration:none;cursor:pointer}
   <span>사업장</span>
   <em class="n">분양 · 장터 · 매출</em>
   <span class="cnt" id="bizCnt" hidden>0</span>
+</button>
+
+<!-- AI 비서 — 빈 두둑 추천·분양, 자동 돌봄, 산양삼 주문, 현황 브리핑 -->
+<button class="aibtn" id="aiBtn" type="button" aria-label="AI 비서 · 상담·자동관리·브리핑">
+  <span aria-hidden="true">🤖</span>
+  <span>AI 비서</span>
+  <em class="n">상담 · 자동관리</em>
 </button>
 
 <!-- 웹 배포본(ai.phoenix-uos.com/farm/)에서만 보이는 버튼. 미니앱·내려받은 파일에는 나타나지 않는다. -->
@@ -827,6 +930,10 @@ a.install{text-decoration:none;cursor:pointer}
 
 <div class="modal charmodal bizmodal" id="bizModal" data-open="0" aria-hidden="true">
   <div class="sheet" id="bizSheet" role="dialog" aria-modal="true" aria-label="사업장"></div>
+</div>
+
+<div class="modal charmodal bizmodal aimodal" id="aiModal" data-open="0" aria-hidden="true">
+  <div class="sheet" id="aiSheet" role="dialog" aria-modal="true" aria-label="AI 비서"></div>
 </div>
 
 <div class="toast" id="toast" data-open="0" role="status"></div>
@@ -4645,6 +4752,575 @@ function bizSetTab(id){ bizTab = id || 'lease'; renderBiz(); }
 function bizSheet(){ return bizSheetEl? bizSheetEl.innerHTML : ''; }
 
 /* ============================================================
+   14d. AI 비서 — 로컬 자동 엔진(+ 선택: 내 OpenAI API 키)
+   - API 키 없이 이 기기에서 규칙 기반으로 답하고, 3D 농장에 실제로 반영한다.
+   - 키를 직접 넣으면 답변 문장만 GPT가 다듬는다(행동은 항상 로컬 엔진이 계산).
+   ============================================================ */
+var AI_KEY_LS = 'ssrc_ai_key';
+var AI_ENDPOINT = 'https://api.openai.com/v1/chat/completions';
+var AI_MODEL = 'gpt-4o-mini';
+var aiKey = '';
+var aiMode = 'local';
+var aiLog = [];
+var aiDraft = '';
+var aiPlotPage = 0;
+var aiGptNote = '';
+var aiBtnEl = document.getElementById('aiBtn');
+var aiModalEl = document.getElementById('aiModal');
+var aiSheetEl = document.getElementById('aiSheet');
+var aiLogEl = null;
+
+function aiLoadKey(){
+  var v = null;
+  try{ v = localStorage.getItem(AI_KEY_LS); }catch(e){ v = null; }
+  aiKey = v? String(v).slice(0,200) : '';
+  return aiKey;
+}
+function aiSaveKey(k){
+  aiKey = String(k==null? '' : k).trim().slice(0,200);
+  try{
+    if(aiKey) localStorage.setItem(AI_KEY_LS, aiKey);
+    else localStorage.removeItem(AI_KEY_LS);
+  }catch(e){}
+  return aiKey;
+}
+function aiKeyMask(){ return aiKey? (aiKey.slice(0,3)+'…'+aiKey.slice(-4)) : ''; }
+function aiEngine(){ return (aiMode==='gpt' && aiKey)? 'gpt' : 'local'; }
+function aiEngineName(){ return aiEngine()==='gpt'? '🔑 GPT API 연결' : '⚡ 로컬 자동 엔진'; }
+
+/* ---- 대화 ---- */
+function aiPush(role, text, acts, engine){
+  aiLog.push({role:role, text:String(text==null? '' : text), acts:acts||null, engine:engine||''});
+  if(aiLog.length > 24) aiLog = aiLog.slice(aiLog.length-24);
+  return aiLog[aiLog.length-1];
+}
+function aiSay(text, acts, engine){ return aiPush('ai', text, acts, engine); }
+function aiGreet(){
+  if(aiLog.length) return;
+  bizEnsure();
+  aiSay('안녕하세요, 고려산삼영농조합 AI 비서입니다.\n'+
+        '지금 두둑 '+bizActiveCount()+'개가 자라고 있고, 분양 가능 '+bizFree().length+'개 · 장부 월 매출 '+bizWon(bizMrr().monthly)+' 입니다.\n'+
+        '아래 버튼을 누르거나 한 줄로 시키면 3D 농장에 바로 반영합니다.',
+        [{label:'🌱 빈 두둑 추천', act:'ask', text:'빈 두둑 추천해줘', primary:true},
+         {label:'🚿 자동 돌봄', act:'ask', text:'내 밭 자동 관리해줘'},
+         {label:'🌿 산양삼 추천', act:'ask', text:'산양삼 추천해줘'},
+         {label:'📊 오늘 현황', act:'ask', text:'오늘 현황 알려줘'}]);
+}
+
+/* ---- 농장 데이터 ---- */
+function aiAlt(p){
+  if(p){
+    for(var i=0;i<TIER_DEF.length;i++){ if(TIER_DEF[i].k===p.tier) return 480 + Math.round(TIER_DEF[i].y*46); }
+  }
+  return 480;
+}
+function aiTierNote(tier){
+  if(tier==='A') return '아랫두둑 — 3D 맨 앞줄이라 물주기·잡초 확인이 가장 쉽습니다';
+  if(tier==='B') return '가운데두둑 — 동선이 짧고 차광이 고릅니다';
+  if(tier==='C') return '윗두둑 — 아침 햇빛이 일찍 들고 배수가 좋습니다';
+  if(tier==='D') return '솔숲두둑 — 소나무 그늘이 깊어 산양삼이 편합니다';
+  if(tier==='E') return '능선두둑 — 가장 높고 바람이 잘 통합니다';
+  return '산양삼 재배 두둑';
+}
+function aiRankPlots(free){
+  var rank = {A:0,B:1,C:2,D:3,E:4};
+  var arr = free.slice(0);
+  arr.sort(function(a,b){
+    var pa=PLOT_MAP[a], pb=PLOT_MAP[b];
+    var d=(rank[pa.tier]||0)-(rank[pb.tier]||0);
+    if(d!==0) return d;
+    var ax=Math.abs(pa.x), bx=Math.abs(pb.x);
+    if(ax!==bx) return ax-bx;
+    return a<b? -1 : (a>b? 1 : 0);
+  });
+  return arr;
+}
+function aiPlotsOfMine(){
+  var out=[];
+  for(var i=0;i<IDS.length;i++){
+    var st=state[IDS[i]];
+    if(st && st.planted && !st.dead && isMine(st)) out.push(IDS[i]);
+  }
+  return out;
+}
+function aiHarvestable(){
+  var out=[];
+  for(var i=0;i<IDS.length;i++){
+    var st=state[IDS[i]];
+    if(st && st.planted && !st.dead && st.age>=5 && isMine(st)) out.push(IDS[i]);
+  }
+  return out;
+}
+function aiNeedCare(st){
+  if(!st || !st.planted || st.dead) return false;
+  if(st.moisture < 70) return true;
+  if(st.weeds >= 3) return true;
+  if(st.shade < 70 || st.shade > 80) return true;
+  return false;
+}
+function aiCareScope(){
+  var mine=[], loose=[];
+  for(var i=0;i<IDS.length;i++){
+    var id=IDS[i], st=state[id];
+    if(!st || !st.planted || st.dead) continue;
+    if(isMine(st)) mine.push(id);
+    else if(!st.owner) loose.push(id);
+  }
+  var base = mine.length? mine : loose;
+  var need=[], ok=0;
+  for(var j=0;j<base.length;j++){
+    if(aiNeedCare(state[base[j]])) need.push(base[j]); else ok++;
+  }
+  return {scope: mine.length? 'mine' : 'loose', base: base.length, need: need, ok: ok};
+}
+function aiPendingOrders(){
+  bizEnsure();
+  var out=[];
+  for(var i=0;i<biz.orders.length;i++){
+    if(biz.orders[i].status!=='처리 완료') out.push(biz.orders[i]);
+  }
+  return out;
+}
+
+/* ---- 1. 빈 두둑 추천 & 분양 ---- */
+function aiPlotAnswer(){
+  var free = bizFree();
+  if(!free.length){
+    return {text:'🌱 지금은 분양할 빈 두둑이 없습니다. '+IDS.length+'개 두둑이 모두 식재·재배 중입니다.\n'+
+                  '수확이 끝나 비워진 두둑이 생기면 다시 추천해 드릴게요. 지금은 장터에서 수확물을 주문할 수 있습니다.',
+            acts:[{label:'🛒 산양삼 장터 열기', act:'market-open', primary:true},
+                  {label:'📊 오늘 현황', act:'ask', text:'오늘 현황 알려줘'}]};
+  }
+  var ranked = aiRankPlots(free);
+  var idx = aiPlotPage % ranked.length;
+  var id = ranked[idx], p = PLOT_MAP[id];
+  var nexts = [];
+  for(var i=1;i<3 && i<ranked.length;i++) nexts.push(ranked[(idx+i)%ranked.length]);
+  var lines = [];
+  lines.push('🌱 빈 두둑 추천 — '+id+' ('+(TIER_NAMES[p.tier]||'')+' · 표고 약 '+aiAlt(p)+'m)');
+  lines.push('· 분양 가능 '+free.length+'개 중 '+(idx+1)+'순위 · 아직 소유자 없음');
+  lines.push('· '+aiTierNote(p.tier));
+  if(nexts.length) lines.push('· 다음 후보: '+nexts.join(', '));
+  lines.push('');
+  lines.push('추천 플랜');
+  lines.push('· 직접 키우기 — 3년근 1세트 분양 '+bizWon(150000)+' / 1회 (내 두둑에 심고 앱에서 관리)');
+  lines.push('· 맡기기 — 돌봄 구독 '+bizWon(29000)+' / 월 (농장이 물·잡초·차광을 대신)');
+  return {text:lines.join(BIZ_NL), plot:id, acts:[
+    {label:'💼 '+id+' 분양 신청서 열기', act:'lease-open', plot:id, plan:'lease3', primary:true},
+    {label:'⚡ 돌봄 구독으로 바로 신청', act:'lease-submit', plot:id, plan:'care'},
+    {label:'🔁 다른 후보 보기', act:'plot-next'}
+  ]};
+}
+function aiNextPlot(){
+  aiPlotPage += 1;
+  aiPush('user', '다른 빈 두둑 보여줘');
+  var r = aiPlotAnswer();
+  aiSay(r.text, r.acts, 'local');
+  renderAi();
+  return r;
+}
+function aiOpenLease(plot, plan){
+  if(plot && PLOT_MAP[plot]) bizPick = plot;
+  if(plan && bizPlanOf(plan)) bizPlan = plan;
+  bizTab = 'lease';
+  closeAi();
+  openBiz('lease');
+  if(plot) toast('💼 '+plot+' 두둑 · '+bizPlanName()+' 신청서를 열었습니다');
+  return {ok:true, plot:bizPick, plan:bizPlan};
+}
+function aiSubmitLease(plot, plan){
+  var r = bizLease({plot: plot||bizPick, plan: plan||bizPlan});
+  if(!r.ok){
+    aiSay('⚠️ 신청하지 못했습니다 — '+r.error, [{label:'💼 사업장에서 직접 고르기', act:'biz-open'}]);
+    renderAi();
+    return r;
+  }
+  var L = r.lease;
+  aiSay('✅ 분양 신청 접수 — '+r.no+BIZ_NL+
+        '· 두둑 '+L.plot+' ('+(L.tier||'')+')'+BIZ_NL+
+        '· 플랜 '+L.planName+' · '+bizWon(L.price)+bizCycleSuffix(L.cycle)+BIZ_NL+
+        '· 신청자 '+L.name+(L.replanted? ' (기존 두둑에 구독 등록)' : ' · 🔒 이 이름으로 잠김')+BIZ_NL+
+        '두둑이 잠기고 장부(ssrc_biz)에 기록됐습니다. 메일로 보내면 담당자가 입금 계좌를 회신합니다.',
+        [{label:'📧 신청서 메일로 보내기', href:bizMailto('lease', r.no), primary:true},
+         {label:'📋 신청서 복사', act:'copy-lease'},
+         {label:'📊 매출 대시보드', act:'biz-dash'}]);
+  renderAi();
+  return r;
+}
+
+/* ---- 2. 자동 돌봄(원클릭 순찰) ---- */
+function aiRunCare(){
+  var scope = aiCareScope();
+  if(!scope.need.length){
+    aiSay('🚿 지금 돌봄이 필요한 두둑이 없습니다.'+BIZ_NL+
+          (scope.base? '내 두둑 '+scope.base+'개 모두 수분·잡초·차광이 적정 범위입니다.' :
+                       '아직 식재된 두둑이 없습니다. 사업장에서 빈 두둑을 분양받아 3년근 모종을 심어 보세요.'),
+          scope.base? [] : [{label:'💼 사업장 열기', act:'biz-open', primary:true}]);
+    renderAi();
+    return {ok:true, cared:[], xp:0};
+  }
+  var cared=[], xp=0, lastId='';
+  for(var i=0;i<scope.need.length;i++){
+    var id=scope.need[i], st=state[id], bits=[];
+    if(st.moisture < 70){
+      var m0=Math.round(st.moisture);
+      st.moisture = clamp(st.moisture+38, 0, 100);
+      st.health = clamp(st.health+2, 0, 100);
+      bits.push('물주기 '+m0+'% → '+Math.round(st.moisture)+'%');
+      if(char){ charXp(CHAR_XP.water,'water'); xp += CHAR_XP.water; }
+    }
+    if(st.weeds >= 3){
+      var w0=Math.round(st.weeds);
+      st.weeds = 0;
+      st.health = clamp(st.health+8, 0, 100);
+      bits.push('잡초 '+w0+' → 0');
+      if(char){ charXp(CHAR_XP.weed,'weed'); xp += CHAR_XP.weed; }
+    }
+    if(st.shade < 70 || st.shade > 80){
+      var s0=Math.round(st.shade);
+      st.shade = 78;
+      bits.push('차광 '+s0+'% → 78%');
+      if(char){ charXp(CHAR_XP.shade,'shade'); xp += CHAR_XP.shade; }
+    }
+    persist(id);
+    cared.push({id:id, bits:bits});
+    lastId=id;
+  }
+  if(char && lastId) charGoTo(lastId);
+  var lines=['🚿 자동 돌봄 완료 — '+cared.length+'개 두둑'];
+  for(var j=0;j<cared.length;j++){
+    lines.push('· '+cared[j].id+' — '+cared[j].bits.join(', '));
+  }
+  lines.push(char? '캐릭터 +'+xp+' XP ('+char.name+' Lv.'+char.level+')'
+                  : '경험치는 캐릭터를 만들면 쌓입니다 (🧑 내 캐릭터)');
+  if(scope.ok) lines.push('이미 적정: '+scope.ok+'개 두둑');
+  aiSay(lines.join(BIZ_NL), [{label:'🧑 내 농장 두둑 보기', act:'panel-open', primary:true},
+                             {label:'📊 오늘 현황', act:'ask', text:'오늘 현황 알려줘'}]);
+  renderAi();
+  return {ok:true, cared: cared.map(function(x){ return x.id; }), xp:xp};
+}
+
+/* ---- 3. 산양삼 추천 & 주문서 ---- */
+function aiGoodsAnswer(){
+  bizEnsure();
+  var list = bizGoodsList(), byId = {};
+  for(var i=0;i<list.length;i++) byId[list[i].id] = list[i];
+  var lines = ['🌿 산양삼 추천 (조합 직거래)'];
+  var picks = ['mk5','mk7','mk10'];
+  for(var k=0;k<picks.length;k++){
+    var g = byId[picks[k]];
+    if(!g) continue;
+    lines.push('· '+(g.emoji||'🌿')+' '+g.name+' — '+g.note+' · '+bizWon(g.price));
+  }
+  if(biz.market.length) lines.push('· 📢 재배자가 올린 매물 '+biz.market.length+'건도 장터에 있습니다');
+  lines.push('');
+  lines.push('추천: 처음 드시면 5년근 실속 세트, 선물은 7년근 선물용이 좋습니다. 10년근+는 수량이 적어 문의 후 확인하세요.');
+  lines.push('담아서 주문서를 만들면 담당자가 입금 계좌·배송 일정을 메일로 회신합니다 (앱 내 결제 없음).');
+  return {text:lines.join(BIZ_NL), acts:[
+    {label:'🛒 5년근 4주 담기', act:'goods-add', id:'mk5', primary:true},
+    {label:'🎁 7년근 3주 담기', act:'goods-add', id:'mk7'},
+    {label:'💼 주문서 열기', act:'market-open'}
+  ]};
+}
+function aiGoodsAdd(id){
+  var r = bizAdd(id, 1);
+  if(!r.ok){
+    aiSay('⚠️ '+r.error);
+    renderAi();
+    return r;
+  }
+  var it = bizGoods(id), c = bizCartLines();
+  aiSay('🛒 '+it.name+' 을(를) 담았습니다.'+BIZ_NL+
+        '주문서: '+c.lines.length+'종 · '+bizWon(c.total)+BIZ_NL+
+        '바로 주문서를 만들거나, 장터에서 주문자 정보를 넣고 만들 수 있습니다.',
+        [{label:'🧾 바로 주문서 만들기', act:'order-submit', primary:true},
+         {label:'💼 주문서 열기(정보 입력)', act:'market-open'},
+         {label:'🌿 추천 다시 보기', act:'ask', text:'산양삼 추천해줘'}]);
+  renderAi();
+  return r;
+}
+function aiSubmitOrder(){
+  var o = bizOrder({});
+  if(!o.ok){
+    aiSay('⚠️ '+o.error, [{label:'🌿 산양삼 추천 보기', act:'ask', text:'산양삼 추천해줘'}]);
+    renderAi();
+    return o;
+  }
+  aiSay('✅ 주문서 '+o.no+' 생성 — '+bizWon(o.total)+BIZ_NL+
+        '· 주문자 '+(o.order.buyer||'')+BIZ_NL+
+        '메일로 보내면 담당자가 입금·배송 일정을 회신합니다.',
+        [{label:'📧 주문서 메일로 보내기', href:bizMailto('order', o.no), primary:true},
+         {label:'📋 주문서 복사', act:'copy-order'}]);
+  renderAi();
+  return o;
+}
+
+/* ---- 4. 현황 브리핑 ---- */
+function aiBriefAnswer(){
+  bizEnsure();
+  var m = bizMrr(), sim = bizSim();
+  var harv = aiHarvestable(), pend = aiPendingOrders();
+  var d = new Date();
+  var lines = [];
+  lines.push('📊 오늘 현황 · '+bizStamp()+' ('+'일월화수목금토'.charAt(d.getDay())+')');
+  lines.push('두둑 '+IDS.length+'개 · 재배 중 '+bizActiveCount()+' · 내 두둑 '+bizMineCount()+' · 분양 가능 '+bizFree().length);
+  lines.push('수확 가능(5년근↑) '+harv.length+'개'+(harv.length? ' — '+harv.slice(0,4).join(', ')+(harv.length>4? ' 외':''):''));
+  lines.push('캐릭터 '+(char? char.name+' Lv.'+char.level+' ('+charStageOf(char.level).title+')' : '아직 없음 (🧑 내 캐릭터로 만들기)'));
+  lines.push('장부: 분양·구독 '+m.count+'건 · 월 MRR '+bizWon(m.monthly)+' · 연 환산 '+bizWon(m.year)+' · 1회 분양 '+bizWon(m.once));
+  lines.push('주문·문의 '+biz.orders.length+'건 (미처리 '+pend.length+'건) · 장터 매물 '+bizGoodsList().length+'건 · 수확 창고 '+biz.inventory.length+'건');
+  lines.push('시뮬레이터: 월 '+bizWon(sim.fee)+' × '+sim.plots+'두둑 = '+bizWon(sim.mrr));
+  return {text:lines.join(BIZ_NL), acts:[
+    {label:'💼 사업장 열기', act:'biz-open', primary:true},
+    {label:'📊 매출 대시보드', act:'biz-dash'},
+    {label:'🌱 빈 두둑 추천', act:'ask', text:'빈 두둑 추천해줘'}
+  ]};
+}
+
+/* ---- 의도 파악 · 답변 ---- */
+function aiIntent(t){
+  var s = String(t||'').toLowerCase();
+  if(/두둑/.test(s) && /추천|빈|비어|분양|어디/.test(s)) return 'plot';
+  if(/빈\s*두둑|분양\s*(추천|할|하고)/.test(s)) return 'plot';
+  if(/자동.*(관리|돌봄)|돌봄|순찰|관리해|물\s*줘|물좀/.test(s)) return 'care';
+  if(/주문|장터|산양삼.*(추천|사|구매|주문)|삼.*추천|구매|담아/.test(s)) return 'goods';
+  if(/현황|브리핑|매출|요약|오늘|얼마/.test(s)) return 'brief';
+  if(/도움|기능|뭐.*할|사용법|어떻게/.test(s)) return 'help';
+  return '';
+}
+function aiHelpAnswer(){
+  return {text:'제가 지금 바로 하는 일입니다.'+BIZ_NL+
+               '· 🌱 빈 두둑 추천 → 분양 신청서까지 (예: "빈 두둑 추천해줘")'+BIZ_NL+
+               '· 🚿 자동 돌봄 → 내 두둑 물·잡초·차광을 한 번에 ("내 밭 자동 관리해줘")'+BIZ_NL+
+               '· 🌿 산양삼 추천 → 장바구니·주문서 ("산양삼 추천해줘")'+BIZ_NL+
+               '· 📊 현황 브리핑 → 두둑·캐릭터·MRR·미처리 주문 ("오늘 현황 알려줘")'+BIZ_NL+
+               'API 키 없이 이 기기에서만 계산합니다.',
+            acts:[{label:'🌱 빈 두둑 추천', act:'ask', text:'빈 두둑 추천해줘', primary:true},
+                  {label:'🚿 자동 돌봄', act:'ask', text:'내 밭 자동 관리해줘'},
+                  {label:'🌿 산양삼 추천', act:'ask', text:'산양삼 추천해줘'},
+                  {label:'📊 오늘 현황', act:'ask', text:'오늘 현황 알려줘'}]};
+}
+function aiFallback(t){
+  return {text:'그 말은 아직 규칙에 없습니다 — "'+String(t||'').slice(0,40)+'"'+BIZ_NL+
+               '이렇게 말해 주시면 바로 실행합니다: "빈 두둑 추천해줘", "내 밭 자동 관리해줘", "산양삼 추천해줘", "오늘 현황 알려줘".',
+            acts:[{label:'🌱 빈 두둑 추천', act:'ask', text:'빈 두둑 추천해줘', primary:true},
+                  {label:'🚿 자동 돌봄', act:'ask', text:'내 밭 자동 관리해줘'},
+                  {label:'🌿 산양삼 추천', act:'ask', text:'산양삼 추천해줘'},
+                  {label:'📊 오늘 현황', act:'ask', text:'오늘 현황 알려줘'}]};
+}
+function aiAnswer(t){
+  var intent = aiIntent(t);
+  if(intent==='plot') return aiPlotAnswer();
+  if(intent==='care'){
+    var r = aiRunCare();
+    return {already:true, run:r};
+  }
+  if(intent==='goods') return aiGoodsAnswer();
+  if(intent==='brief') return aiBriefAnswer();
+  if(intent==='help') return aiHelpAnswer();
+  return aiFallback(t);
+}
+function aiAsk(text){
+  var t = String(text==null? '' : text).trim().slice(0,120);
+  aiDraft = '';
+  aiPush('user', t || '(빈 입력)');
+  var res = aiAnswer(t);
+  if(!res.already) aiSay(res.text, res.acts, 'local');
+  renderAi();
+  if(aiEngine()==='gpt') aiGptPolish(t);
+  return {ok:true, engine:'local', intent:aiIntent(t), text: res.text || ''};
+}
+
+/* ---- 선택: GPT 문장 다듬기 (키를 직접 넣은 경우에만) ---- */
+function aiContextText(){
+  bizEnsure();
+  var m = bizMrr(), sim = bizSim();
+  var p = [];
+  p.push('농장: 고려산삼영농조합 · 강원특별자치도 원주시 신림면 싸리치길 122 · 두둑 '+IDS.length+'개(A~E 다섯 고도, 해발 480~646m)');
+  p.push('재배 중 '+bizActiveCount()+' · 내 두둑 '+bizMineCount()+' · 분양 가능 '+bizFree().length);
+  p.push('분양·구독 '+m.count+'건 · 월 MRR '+bizWon(m.monthly)+' · 연 환산 '+bizWon(m.year));
+  p.push('주문·문의 '+biz.orders.length+'건 · 장터 매물 '+bizGoodsList().length+'건 · 수확 창고 '+biz.inventory.length+'건');
+  p.push('캐릭터 '+(char? char.name+' Lv.'+char.level : '없음'));
+  p.push('플랜: 돌봄 구독 29,000원/월 · 1년 위탁재배 290,000원/년 · 3년근 1세트 분양 150,000원/1회');
+  p.push('결제: 앱 내 카드 결제 없음 — 신청·주문은 '+BIZ_MAIL+' 메일 접수 후 담당자가 입금 계좌를 회신');
+  p.push('최근 AI 답변(로컬 엔진 계산): '+(aiLog.length? String(aiLog[aiLog.length-1].text).slice(0,600) : ''));
+  return p.join(BIZ_NL);
+}
+function aiGptPolish(q){
+  if(typeof fetch!=='function') return null;
+  var sys = '너는 고려산삼영농조합 산양삼 메타버스의 AI 상담·영업·관리 비서다. '+
+            '아래 농장 데이터에 있는 사실만 쓴다. 없는 가격·수치·계좌를 만들지 않는다. '+
+            '한국어로 3~6줄, 결론부터 짧게. 이모지는 2개까지.'+BIZ_NL+aiContextText();
+  var body = {model:AI_MODEL, temperature:0.4, max_tokens:400, messages:[
+    {role:'system', content:sys},
+    {role:'user', content:String(q||'').slice(0,400)+BIZ_NL+'위 로컬 엔진 답변을 손님에게 말하듯 자연스럽게 다듬어 줘.'}
+  ]};
+  try{
+    return fetch(AI_ENDPOINT, {
+      method:'POST',
+      headers:{'Content-Type':'application/json','Authorization':'Bearer '+aiKey},
+      body: JSON.stringify(body)
+    }).then(function(r){
+      if(!r.ok) throw new Error('HTTP '+r.status);
+      return r.json();
+    }).then(function(j){
+      var txt = j && j.choices && j.choices[0] && j.choices[0].message? String(j.choices[0].message.content) : '';
+      txt = txt.replace(/\s+$/,'').slice(0,1200);
+      if(!txt) return null;
+      var last = aiLog[aiLog.length-1];
+      if(last && last.role==='ai' && last.engine==='local'){ last.text = txt; last.engine = 'gpt'; renderAi(); }
+      return txt;
+    }).catch(function(e){
+      aiGptNote = 'GPT 연결 실패 · 로컬 답변으로 표시합니다 ('+String(e && e.message || e).slice(0,80)+')';
+      renderAi();
+      return null;
+    });
+  }catch(e){
+    aiGptNote = 'GPT 요청을 보내지 못했습니다 ('+String(e && e.message || e).slice(0,80)+')';
+    return null;
+  }
+}
+
+/* ---- 화면 ---- */
+function aiBubbleHTML(m){
+  var h = '<div class="ai-msg '+(m.role==='user'? 'me':'ai')+'">';
+  h += '<div class="who">'+(m.role==='user'? '나' : (m.engine==='gpt'? '🔑 GPT' : '⚡ 로컬 AI'))+'</div>';
+  h += '<div class="txt">'+escHtml(m.text).replace(/\n/g,'<br>')+'</div>';
+  var acts = m.acts || [];
+  if(acts.length){
+    h += '<div class="ai-acts">';
+    for(var i=0;i<acts.length;i++){
+      var a = acts[i];
+      if(a.href){
+        h += '<a class="ai-act'+(a.primary? ' primary':'')+'" href="'+escHtml(a.href)+'" rel="noopener">'+escHtml(a.label)+'</a>';
+      } else {
+        h += '<button type="button" class="ai-act'+(a.primary? ' primary':'')+'" data-aiact="'+escHtml(a.act)+'"'+
+             (a.plot? ' data-plot="'+escHtml(a.plot)+'"':'')+
+             (a.plan? ' data-plan="'+escHtml(a.plan)+'"':'')+
+             (a.id? ' data-id="'+escHtml(a.id)+'"':'')+
+             (a.text? ' data-text="'+escHtml(a.text)+'"':'')+'>'+escHtml(a.label)+'</button>';
+      }
+    }
+    h += '</div>';
+  }
+  h += '</div>';
+  return h;
+}
+function aiChipsHTML(){
+  var chips = [
+    ['🌱 빈 두둑 추천','빈 두둑 추천해줘'],
+    ['🚿 자동 돌봄','내 밭 자동 관리해줘'],
+    ['🌿 산양삼 추천','산양삼 추천해줘'],
+    ['📊 오늘 현황','오늘 현황 알려줘']
+  ];
+  var h = '<div class="ai-chips" role="group" aria-label="빠른 명령">';
+  for(var i=0;i<chips.length;i++){
+    h += '<button type="button" data-aiact="ask" data-text="'+escHtml(chips[i][1])+'">'+chips[i][0]+'</button>';
+  }
+  return h+'</div>';
+}
+function aiSheetHTML(){
+  var eng = aiEngine();
+  var h = '';
+  h += '<div class="ch-head"><span class="ch-kicker">고려산삼영농조합 · AI ASSISTANT</span>'+
+       '<button class="ch-x" type="button" data-aiact="close" aria-label="닫기">✕</button></div>';
+  h += '<div class="ai-title"><h2>🤖 AI 비서</h2><span class="ai-badge '+(eng==='gpt'?'gpt':'local')+'" id="aiBadge">'+aiEngineName()+'</span></div>';
+  h += '<p class="ai-lead">빈 두둑 추천·분양, 자동 돌봄, 산양삼 주문, 현황 브리핑을 말로 시키면 <b>3D 농장에 바로</b> 반영합니다. API 키 없이 이 기기에서 100% 동작합니다.</p>';
+  h += '<div class="ai-modes" role="group" aria-label="AI 엔진 선택">';
+  h += '<button type="button" data-aiact="mode" data-mode="local" class="'+(aiMode!=='gpt'?'on':'')+'" aria-pressed="'+(aiMode!=='gpt'?'true':'false')+'">⚡ 로컬 자동 엔진</button>';
+  h += '<button type="button" data-aiact="mode" data-mode="gpt" class="'+(aiMode==='gpt'?'on':'')+'" aria-pressed="'+(aiMode==='gpt'?'true':'false')+'">🔑 내 OpenAI 키</button>';
+  h += '</div>';
+  h += '<div class="ai-log" id="aiLog" role="log" aria-live="polite">';
+  for(var i=0;i<aiLog.length;i++) h += aiBubbleHTML(aiLog[i]);
+  h += '</div>';
+  h += aiChipsHTML();
+  h += '<div class="ai-input"><input id="aiInput" type="text" maxlength="120" placeholder="예: 빈 두둑 추천해줘" value="'+escHtml(aiDraft)+'" autocomplete="off" spellcheck="false">'+
+       '<button type="button" data-aiact="send">보내기</button></div>';
+  if(aiMode==='gpt'){
+    h += '<div class="ai-keybox">';
+    h += '<p class="ai-keylabel"><span>OpenAI API 키</span><i>'+(aiKey? '저장됨 · '+escHtml(aiKeyMask()) : '아직 없음')+'</i></p>';
+    h += '<div class="ai-keyrow"><input id="aiKey" type="password" maxlength="200" placeholder="sk-..." autocomplete="off" spellcheck="false">'+
+         '<button type="button" data-aiact="key-save">저장</button>'+
+         '<button type="button" class="ghost" data-aiact="key-clear">삭제</button></div>';
+    h += '<p class="ai-keynote">키는 이 기기 브라우저(localStorage · ssrc_ai_key)에만 남고, 요청은 api.openai.com 에만 보냅니다. 키가 없으면 로컬 엔진으로 답합니다.</p>';
+    if(aiGptNote) h += '<p class="ai-keynote warn">'+escHtml(aiGptNote)+'</p>';
+    h += '</div>';
+  }
+  h += '<a class="ai-phx" id="aiPhxLink" data-web-only="1" href="../#ai-assistant" rel="noopener" hidden>🤖 피닉스 AI 업무 비서 바로가기 →</a>';
+  h += '<p class="ai-foot">⚡ 로컬 엔진은 규칙 기반으로 농장 데이터를 직접 계산해 답합니다. 🔑 GPT 모드는 직접 넣은 키로 api.openai.com 에만 요청합니다.</p>';
+  return h;
+}
+function renderAi(){
+  if(!aiSheetEl) return;
+  if(!aiLog.length) aiGreet();
+  aiSheetEl.innerHTML = aiSheetHTML();
+  aiLogEl = document.getElementById('aiLog');
+  try{ if(aiLogEl) aiLogEl.scrollTop = aiLogEl.scrollHeight; }catch(e){}
+  var link = document.getElementById('aiPhxLink');
+  if(link){
+    var web = false;
+    try{ web = document.documentElement.getAttribute('data-web-install')==='1'; }catch(e){ web = false; }
+    if(web) link.removeAttribute('hidden');
+  }
+}
+function openAi(){
+  if(!aiLog.length) aiGreet();
+  renderAi();
+  if(aiModalEl){
+    aiModalEl.dataset.open = '1';
+    aiModalEl.setAttribute('aria-hidden','false');
+  }
+}
+function closeAi(){
+  if(!aiModalEl) return;
+  aiModalEl.dataset.open = '0';
+  aiModalEl.setAttribute('aria-hidden','true');
+}
+function aiAct(b){
+  if(!b || !b.dataset) return;
+  var a = b.dataset.aiact;
+  if(!a) return;
+  if(a==='close'){ closeAi(); return; }
+  if(a==='mode'){ aiMode = (b.dataset.mode==='gpt')? 'gpt' : 'local'; aiGptNote=''; renderAi(); return; }
+  if(a==='ask'){ aiAsk(b.dataset.text||''); return; }
+  if(a==='send'){
+    var inp = document.getElementById('aiInput');
+    var v = inp? String(inp.value||'') : '';
+    if(v.trim()) aiAsk(v);
+    else { aiSay('한 줄 적어 주세요. 예: "빈 두둑 추천해줘"'); renderAi(); }
+    return;
+  }
+  if(a==='plot-next'){ aiNextPlot(); return; }
+  if(a==='lease-open'){ aiOpenLease(b.dataset.plot, b.dataset.plan); return; }
+  if(a==='lease-submit'){ aiSubmitLease(b.dataset.plot, b.dataset.plan); return; }
+  if(a==='goods-add'){ aiGoodsAdd(b.dataset.id); return; }
+  if(a==='order-submit'){ aiSubmitOrder(); return; }
+  if(a==='market-open'){ closeAi(); openBiz('market'); return; }
+  if(a==='biz-open'){ closeAi(); openBiz('lease'); return; }
+  if(a==='biz-dash'){ closeAi(); openBiz('dash'); return; }
+  if(a==='panel-open'){ closeAi(); panelExpanded = true; renderPanel(); return; }
+  if(a==='copy-lease'){ bizCopy(bizLeaseText(bizDone), '신청서'); return; }
+  if(a==='copy-order'){ bizCopy(bizOrderText(bizOrderNo), '주문서'); return; }
+  if(a==='key-save'){
+    var kb = document.getElementById('aiKey');
+    aiSaveKey(kb? kb.value : '');
+    aiGptNote = '';
+    aiSay(aiKey? '🔑 키를 저장했습니다. 이제 답변 문장을 GPT가 다듬습니다 (행동은 로컬 엔진이 계산).'
+                : '키를 비웠습니다. 로컬 엔진으로 답합니다.');
+    renderAi();
+    return;
+  }
+  if(a==='key-clear'){
+    aiSaveKey('');
+    aiGptNote = '';
+    aiSay('저장된 키를 삭제했습니다. 로컬 엔진으로 답합니다.');
+    renderAi();
+    return;
+  }
+  if(a==='clear'){ aiLog = []; aiGreet(); renderAi(); return; }
+}
+aiLoadKey();
+
+/* ============================================================
    15. wiring
    ============================================================ */
 function updateSpinBtn(){
@@ -4832,6 +5508,32 @@ function bindUI(){
     });
   }
 
+  /* ---- AI 비서 모달 ---- */
+  if(aiBtnEl){
+    aiBtnEl.addEventListener('click', function(){ openAi(); });
+  }
+  if(aiModalEl){
+    aiModalEl.addEventListener('click', function(ev){
+      if(ev.target===aiModalEl){ closeAi(); return; }
+      var b = ev.target.closest? ev.target.closest('button') : null;
+      if(b && b.dataset && b.dataset.aiact){ aiAct(b); return; }
+    });
+    aiModalEl.addEventListener('input', function(ev){
+      var t = ev.target;
+      if(t && t.id==='aiInput') aiDraft = String(t.value==null? '' : t.value).slice(0,120);
+    });
+    aiModalEl.addEventListener('keydown', function(ev){
+      if(!ev) return;
+      if(ev.key==='Escape'){ closeAi(); return; }
+      if(ev.key==='Enter' && ev.target && ev.target.id==='aiInput'){
+        if(ev.preventDefault) ev.preventDefault();
+        var inp = document.getElementById('aiInput');
+        var v = inp? String(inp.value||'') : '';
+        if(v.trim()) aiAsk(v);
+      }
+    });
+  }
+
   var zin=document.getElementById('zin');
   if(zin) zin.addEventListener('click', function(){ goal.r=clamp(goal.r-0.008*F, R_MIN*F, R_MAX*F); hideHint(); });
   var zout=document.getElementById('zout');
@@ -5001,6 +5703,26 @@ window.__ssrc = {
   bizSetPlan: function(id){ if(id) bizPlan=id; return bizPlan; },
   bizSetPlot: function(id){ if(id) bizPick=id; return bizPick; },
   bizSetTier: function(k){ if(k) bizTier=k; return bizTier; },
+  /* AI 비서 */
+  aiOpen: openAi,
+  aiClose: closeAi,
+  aiAsk: aiAsk,
+  aiSheet: function(){ return aiSheetEl? aiSheetEl.innerHTML : ''; },
+  aiLog: function(){ return aiLog.slice(0); },
+  aiMode: function(m){ if(m) aiMode = (m==='gpt')? 'gpt' : 'local'; return aiMode; },
+  aiEngine: aiEngine,
+  aiSetKey: aiSaveKey,
+  aiKey: function(){ return aiKey; },
+  aiCare: aiRunCare,
+  aiRecommend: aiPlotAnswer,
+  aiNext: aiNextPlot,
+  aiGoods: aiGoodsAnswer,
+  aiBrief: aiBriefAnswer,
+  aiContext: aiContextText,
+  aiSubmitLease: aiSubmitLease,
+  aiOpenLease: aiOpenLease,
+  aiAddGoods: aiGoodsAdd,
+  aiSubmitOrder: aiSubmitOrder,
   bizPromo: BIZ_PROMO,
   bizMail: BIZ_MAIL
 };
