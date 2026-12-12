@@ -561,6 +561,147 @@ a.install{text-decoration:none;cursor:pointer}
 }
 .toast[data-open="1"]{opacity:1;transform:translateX(-50%)}
 
+/* ---------- 사업장 (분양·위탁구독 · 장터 · 매출) ---------- */
+.bizbtn{
+  position:fixed;z-index:22;left:14px;top:calc(env(safe-area-inset-top) + 118px);
+  display:flex;align-items:center;gap:6px;
+  padding:7px 13px 7px 11px;border-radius:999px;
+  border:1px solid rgba(224,180,92,.42);
+  background:rgba(37,28,10,.62);color:#f7e8c8;
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  font-family:Pretendard,sans-serif;font-size:12px;font-weight:700;letter-spacing:.01em;
+  box-shadow:0 8px 24px rgba(0,0,0,.3);
+  transition:transform .14s ease,background .2s;
+}
+.bizbtn:active{transform:scale(.96)}
+.bizbtn .n{font-style:normal;font-size:9.5px;font-weight:500;opacity:.76;letter-spacing:0}
+.bizbtn .cnt{
+  min-width:17px;height:17px;padding:0 5px;border-radius:99px;display:grid;place-items:center;
+  font-family:"JetBrains Mono",ui-monospace,monospace;font-size:9.5px;font-weight:700;
+  background:var(--accent);color:#1b1407;
+}
+.bizbtn .cnt[hidden]{display:none}
+
+.bizmodal{z-index:65}
+.bizmodal .sheet{width:min(470px,100%)}
+.biz-title{display:flex;align-items:baseline;gap:8px;margin:0 0 5px}
+.biz-title h2{font-family:Hahmlet,serif;font-size:18px;font-weight:600;margin:0;letter-spacing:-.01em}
+.biz-title span{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:7.5px;letter-spacing:.18em;color:var(--accent);text-transform:uppercase}
+.biz-lead{font-size:11px;line-height:1.55;color:var(--muted);margin:0 0 12px;word-break:keep-all}
+.biz-lead b{color:var(--text);font-weight:600}
+.biz-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:0 0 14px}
+.biz-tabs button{
+  display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 3px;
+  border-radius:12px;border:1px solid var(--line);background:var(--btn);color:var(--text);
+  font-family:Pretendard,sans-serif;font-size:10.5px;font-weight:600;line-height:1.25;
+  transition:background .2s,border-color .2s,color .2s;
+}
+.biz-tabs button em{font-style:normal;font-size:13px;line-height:1}
+.biz-tabs button.on{background:rgba(224,180,92,.14);border-color:rgba(224,180,92,.52);color:var(--accent)}
+.biz-card{padding:12px;border-radius:15px;background:var(--surface-2);border:1px solid var(--line);margin:0 0 10px}
+.biz-label{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;font-size:11.5px;font-weight:600;color:var(--text);margin:0 0 7px}
+.biz-label i{font-style:normal;font-size:10px;font-weight:400;color:var(--muted)}
+.biz-label b{color:var(--accent);font-weight:700}
+.biz-plans{display:flex;flex-direction:column;gap:6px}
+.biz-plan{
+  display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;
+  padding:10px 12px;border-radius:13px;border:1px solid var(--line);background:var(--btn);
+  color:var(--text);font-family:Pretendard,sans-serif;text-align:left;
+  transition:border-color .2s,background .2s;
+}
+.biz-plan.on{border-color:rgba(224,180,92,.55);background:rgba(224,180,92,.11)}
+.biz-plan .top{display:flex;align-items:center;gap:6px;min-width:0}
+.biz-plan b{font-size:12.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.biz-plan .chip{font-size:8.5px;font-weight:600;color:var(--accent);background:rgba(224,180,92,.16);padding:2px 6px;border-radius:99px;white-space:nowrap}
+.biz-plan em{font-style:normal;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11.5px;font-weight:700;color:var(--accent);white-space:nowrap;justify-self:end}
+.biz-plan i{grid-column:1/3;font-style:normal;font-size:10.5px;line-height:1.5;color:var(--muted);word-break:keep-all}
+.biz-tiers{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:0 0 7px}
+.biz-tiers button{
+  display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 2px;border-radius:10px;
+  border:1px solid var(--line);background:var(--btn);color:var(--text);
+  font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11.5px;font-weight:600;line-height:1;
+}
+.biz-tiers button small{font-family:Pretendard,sans-serif;font-size:8px;font-weight:400;color:var(--muted)}
+.biz-tiers button.on{background:rgba(141,180,108,.16);border-color:rgba(141,180,108,.5);color:var(--moss)}
+.biz-plots{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.biz-plots button{
+  display:flex;align-items:center;justify-content:center;gap:3px;padding:8px 2px;border-radius:10px;
+  border:1px solid var(--line);background:var(--btn);color:var(--text);
+  font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;font-weight:600;
+}
+.biz-plots button.on{border-color:var(--accent);background:rgba(224,180,92,.16);color:var(--accent)}
+.biz-plots button:disabled{opacity:.32}
+.biz-inputs{display:flex;flex-direction:column;gap:6px}
+.biz-inputs input,.biz-inputs textarea{
+  width:100%;font-family:Pretendard,sans-serif;font-size:12.5px;padding:10px 12px;border-radius:11px;
+  border:1px solid var(--line);background:var(--btn);color:var(--text);resize:vertical;
+}
+.biz-inputs input::placeholder{color:var(--muted);font-weight:400}
+.biz-link{
+  width:100%;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10.5px;
+  padding:10px 12px;border-radius:11px;border:1px solid var(--line);
+  background:rgba(0,0,0,.2);color:var(--text);
+}
+.biz-submit{
+  width:100%;margin:10px 0 0;padding:13px;border-radius:13px;border:1px solid transparent;
+  background:var(--accent);color:#1b1407;font-family:Pretendard,sans-serif;font-size:13px;font-weight:700;
+  letter-spacing:-.01em;transition:transform .12s ease;
+}
+.biz-submit:active{transform:scale(.99)}
+.biz-metrics{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 10px}
+.biz-metric{padding:10px 11px;border-radius:13px;background:var(--surface-2);border:1px solid var(--line)}
+.biz-metric span{display:block;font-size:9.5px;color:var(--muted);margin:0 0 3px}
+.biz-metric b{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:16px;font-weight:700;letter-spacing:-.02em}
+.biz-metric b small{font-family:Pretendard,sans-serif;font-size:9.5px;font-weight:500;color:var(--muted);margin-left:2px;letter-spacing:0}
+.biz-sum{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:6px 0;border-bottom:1px dotted var(--line);font-size:11.5px}
+.biz-sum:last-child{border-bottom:0}
+.biz-sum span{color:var(--muted);min-width:0;overflow:hidden;text-overflow:ellipsis}
+.biz-sum b{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12.5px;white-space:nowrap}
+.biz-sum button.mini{
+  margin-left:5px;padding:1px 6px;border-radius:7px;border:1px solid var(--line);
+  background:var(--btn);color:var(--muted);font-size:11px;font-weight:600;line-height:1.4;
+}
+.biz-range{display:flex;flex-direction:column;gap:4px;margin:0 0 10px}
+.biz-range label{display:flex;justify-content:space-between;align-items:baseline;font-size:11px;color:var(--muted)}
+.biz-range label b{color:var(--text);font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11.5px}
+.biz-range input[type="range"]{width:100%;accent-color:var(--accent)}
+.biz-text{
+  width:100%;min-height:172px;margin:8px 0 0;font-family:"JetBrains Mono",ui-monospace,monospace;
+  font-size:10px;line-height:1.6;padding:11px;border-radius:12px;border:1px solid var(--line);
+  background:rgba(0,0,0,.24);color:var(--text);resize:vertical;
+}
+.biz-acts{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 0}
+.biz-acts button,.biz-acts a{
+  flex:1 1 calc(50% - 3px);padding:10px 8px;border-radius:11px;border:1px solid var(--line);
+  background:var(--btn);color:var(--text);font-family:Pretendard,sans-serif;font-size:11.5px;
+  font-weight:600;text-align:center;text-decoration:none;display:grid;place-items:center;
+}
+.biz-acts button.primary{background:rgba(141,180,108,.2);border-color:rgba(141,180,108,.45);color:#e8f2dd}
+.biz-acts button.ghost{background:transparent;color:var(--muted)}
+.biz-item{
+  display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:12px;
+  border:1px solid var(--line);background:var(--btn);margin:0 0 6px;
+}
+.biz-item .ic{
+  width:30px;height:30px;flex:none;border-radius:10px;display:grid;place-items:center;font-size:15px;
+  background:rgba(141,180,108,.14);border:1px solid rgba(141,180,108,.28);
+}
+.biz-item .tx{min-width:0;flex:1}
+.biz-item .tx b{display:block;font-size:12px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.biz-item .tx i{display:block;font-style:normal;font-size:10px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.biz-item .pr{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11.5px;font-weight:700;color:var(--accent);white-space:nowrap}
+.biz-item button{
+  padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--btn);
+  color:var(--text);font-family:Pretendard,sans-serif;font-size:10.5px;font-weight:600;white-space:nowrap;
+}
+.biz-item button.on{background:rgba(224,180,92,.16);border-color:rgba(224,180,92,.45);color:var(--accent)}
+.biz-note{
+  font-size:9.5px;line-height:1.65;color:var(--muted);margin:10px 0 0;padding:9px 11px;border-radius:11px;
+  background:rgba(217,119,106,.07);border:1px solid rgba(217,119,106,.24);
+}
+.biz-note b{color:var(--text);font-weight:600}
+.biz-foot{font-size:9px;color:var(--muted);text-align:center;margin:12px 0 0;line-height:1.6}
+
 @media (min-width:860px){
   .topbar{padding:calc(16px + env(safe-area-inset-top)) 24px 34px;right:var(--pw)}
   #scene{width:calc(100% - var(--pw))}
@@ -617,6 +758,14 @@ a.install{text-decoration:none;cursor:pointer}
   <span class="txt"><b id="charBtnName">내 캐릭터</b><i id="charBtnLv">만들기</i></span>
 </button>
 
+<!-- 사업장 — 두둑 분양·위탁구독 · 산양삼 장터 · 매출 대시보드. 방문객도 조합원도 언제든 연다. -->
+<button class="bizbtn" id="bizBtn" type="button" aria-label="사업장 · 분양·장터·매출">
+  <span aria-hidden="true">💼</span>
+  <span>사업장</span>
+  <em class="n">분양 · 장터 · 매출</em>
+  <span class="cnt" id="bizCnt" hidden>0</span>
+</button>
+
 <!-- 웹 배포본(ai.phoenix-uos.com/farm/)에서만 보이는 버튼. 미니앱·내려받은 파일에는 나타나지 않는다. -->
 <div class="webtools" id="webtools" data-web-only="1">
   <button class="install" id="install" hidden>📲 홈 화면에 추가</button>
@@ -669,6 +818,10 @@ a.install{text-decoration:none;cursor:pointer}
 
 <div class="modal charmodal" id="charModal" data-open="0" aria-hidden="true">
   <div class="sheet" id="charSheet" role="dialog" aria-modal="true" aria-label="내 캐릭터"></div>
+</div>
+
+<div class="modal charmodal bizmodal" id="bizModal" data-open="0" aria-hidden="true">
+  <div class="sheet" id="bizSheet" role="dialog" aria-modal="true" aria-label="사업장"></div>
 </div>
 
 <div class="toast" id="toast" data-open="0" role="status"></div>
@@ -2764,6 +2917,7 @@ function harvest(id){
   harvestTotals.count += 1;
   harvestTotals.value += value;
   writeKey('ssrc_harvest', harvestTotals);
+  bizHarvestIn({plot:String(id), age:st.age, roots:roots, weight:weight, value:value});
   closeCert();
   toast(id+' 수확 완료 · '+roots+'주 · 약 '+fmtWon(value));
   if(char) charXp(CHAR_XP.harvest, 'harvest');
@@ -3720,6 +3874,771 @@ function charHit(x,y){
 }
 
 /* ============================================================
+   14c. 사업장 — 두둑 분양·위탁구독 · 산양삼 장터 · 매출 대시보드
+   ============================================================ */
+var BIZ_KEY = 'ssrc_biz';
+var BIZ_MAIL = 'gyuhyo8631@gmail.com';
+var BIZ_PROMO = 'https://ai.phoenix-uos.com/farm/';
+var BIZ_NL = String.fromCharCode(10);   /* 여러 줄 텍스트 조립용 */
+var BIZ_PLANS = [
+  {id:'care',   name:'돌봄 구독',        price:29000,  cycle:'월', chip:'가장 가벼운 시작',
+   desc:'농장이 내 두둑을 대신 돌봅니다. 물주기·잡초·차광을 맡기고, 수확기에는 수확물을 나눠 받습니다.'},
+  {id:'year',   name:'1년 위탁재배',     price:290000, cycle:'년', chip:'1년 맡기기',
+   desc:'3년근 모종을 심어 1년 동안 농장이 재배하고, 수확기에 분양 수량을 인도합니다.'},
+  {id:'lease3', name:'3년근 1세트 분양', price:150000, cycle:'1회', chip:'직접 키우기',
+   desc:'3년근 모종 1세트(8주)를 내 두둑에 심고, 앱에서 직접 물주기·잡초·차광으로 길러 수확합니다.'}
+];
+var BIZ_GOODS = [
+  {id:'mk5',  age:5,  qty:4, name:'5년근 실속 세트',    note:'가정용', emoji:'🌿'},
+  {id:'mk7',  age:7,  qty:3, name:'7년근 선물용',       note:'선물 포장', emoji:'🎁'},
+  {id:'mk10', age:10, qty:2, name:'10년근+ 산신령 특품', note:'최상품', emoji:'🏔️'}
+];
+var BIZ_TABS = [
+  {id:'lease',  emoji:'🌱', name:'두둑 분양'},
+  {id:'market', emoji:'🛒', name:'산양삼 장터'},
+  {id:'dash',   emoji:'📊', name:'매출 대시보드'}
+];
+var biz = null;
+var bizTab = 'lease';
+var bizPlan = 'care';
+var bizTier = 'A';
+var bizPick = '';
+var bizDone = '';       /* 마지막 분양 신청번호 */
+var bizOrderNo = '';    /* 마지막 주문서 번호 */
+var bizCart = {};
+var bizScroll = false;   /* 방금 만든 신청서·주문서로 스크롤 */
+var bizDraft = {name:'', contact:'', memo:'', buyer:'', bcontact:'', bmemo:''};
+var bizModalEl = document.getElementById('bizModal');
+var bizSheetEl = document.getElementById('bizSheet');
+var bizBtnEl = document.getElementById('bizBtn');
+var bizCntEl = document.getElementById('bizCnt');
+
+function bizWon(n){
+  var s = String(Math.round(Number(n)||0));
+  var neg = s.charAt(0)==='-';
+  if(neg) s = s.slice(1);
+  var out = '';
+  for(var i=0;i<s.length;i++){
+    var k = s.length - 1 - i;
+    out += s.charAt(i);
+    if(k>0 && k%3===0) out += ',';
+  }
+  return (neg?'-':'') + out + '원';
+}
+function bizCycleSuffix(c){ return c==='월'? ' / 월' : (c==='년'? ' / 년' : ' / 1회'); }
+function bizArr(v){ return Array.isArray(v)? v : []; }
+function bizDefault(){
+  return {v:1, leases:[], market:[], inventory:[], orders:[],
+          sim:{fee:29000, plots:10}, seq:{lease:0, order:0, item:0}};
+}
+function bizNormalize(v){
+  var d = bizDefault();
+  if(!v || typeof v!=='object') return d;
+  d.leases = bizArr(v.leases);
+  d.market = bizArr(v.market);
+  d.inventory = bizArr(v.inventory);
+  d.orders = bizArr(v.orders);
+  if(v.sim && typeof v.sim==='object'){
+    d.sim.fee = clamp(Math.round(Number(v.sim.fee)||29000), 5000, 200000);
+    d.sim.plots = clamp(Math.round(Number(v.sim.plots)||10), 1, IDS.length);
+  }
+  if(v.seq && typeof v.seq==='object'){
+    d.seq.lease = Math.max(0, Math.round(Number(v.seq.lease)||0));
+    d.seq.order = Math.max(0, Math.round(Number(v.seq.order)||0));
+    d.seq.item  = Math.max(0, Math.round(Number(v.seq.item)||0));
+  }
+  return d;
+}
+function bizLoad(){ biz = bizNormalize(readKey(BIZ_KEY)); return biz; }
+function bizEnsure(){ if(!biz) bizLoad(); return biz; }
+function bizLedger(){ return bizEnsure(); }
+function bizSave(){ if(!biz) biz = bizDefault(); writeKey(BIZ_KEY, biz); bizUpdateBtn(); return biz; }
+function bizStamp(){ var d=new Date(); return d.getFullYear()+pad2(d.getMonth()+1)+pad2(d.getDate()); }
+function bizNextNo(prefix, key){
+  bizEnsure();
+  biz.seq[key] = (biz.seq[key]||0) + 1;
+  return prefix + '-' + bizStamp() + '-' + ('00'+biz.seq[key]).slice(-3);
+}
+function bizPlanOf(id){
+  for(var i=0;i<BIZ_PLANS.length;i++){ if(BIZ_PLANS[i].id===id) return BIZ_PLANS[i]; }
+  return null;
+}
+function bizPlanName(){ var p=bizPlanOf(bizPlan); return p? p.name : '분양'; }
+
+/* ---- 두둑 현황 ---- */
+function bizFree(){
+  var out=[];
+  for(var i=0;i<IDS.length;i++){
+    var id=IDS[i], st=state[id];
+    if(st && st.planted && !st.dead) continue;   /* 심겨 있는 두둑은 분양 불가 */
+    out.push(id);
+  }
+  return out;
+}
+function bizFreeIn(tier){
+  var all=bizFree(), out=[];
+  for(var i=0;i<all.length;i++){ if(PLOT_MAP[all[i]].tier===tier) out.push(all[i]); }
+  return out;
+}
+function bizActiveCount(){
+  var n=0;
+  for(var i=0;i<IDS.length;i++){ var st=state[IDS[i]]; if(st && st.planted && !st.dead) n++; }
+  return n;
+}
+function bizMineCount(){
+  var n=0;
+  for(var i=0;i<IDS.length;i++){ var st=state[IDS[i]]; if(st && st.planted && !st.dead && isMine(st)) n++; }
+  return n;
+}
+
+/* ---- 1. 분양 · 위탁구독 ---- */
+function bizLease(o){
+  o = o||{};
+  bizEnsure();
+  var plan = bizPlanOf(o.plan || bizPlan);
+  if(!plan) return {ok:false, error:'위탁 플랜을 골라 주세요'};
+  var id = o.plot || bizPick;
+  if(!PLOT_MAP[id]) return {ok:false, error:'두둑을 골라 주세요'};
+  var st = state[id];
+  if(st && st.planted && !st.dead && !isMine(st)){
+    return {ok:false, error:ownerOf(st)+'님 재배 중이라 분양할 수 없습니다'};
+  }
+  var ownerName = myOwnerName();
+  var rawName = (o.name!=null? o.name : bizDraft.name);
+  var rawContact = (o.contact!=null? o.contact : bizDraft.contact);
+  var rawMemo = (o.memo!=null? o.memo : bizDraft.memo);
+  var already = !!(st && st.planted && !st.dead);
+  var no = bizNextNo('SBL','lease');
+  var at = nowStamp();
+  if(already){
+    st.lease = {no:no, plan:plan.id, at:at};
+    persist(id);
+  } else {
+    state[id] = {planted:true, age:3, health:72, moisture:58, shade:78, weeds:6,
+                 plantedDate:todayISO(), dead:false, owner:ownerName, locked:true,
+                 plantedAt:todayISO(), community:false,
+                 lease:{no:no, plan:plan.id, at:at}};
+    anims[id] = {type:'plant', start:performance.now()};
+    persist(id);
+    if(char) charXp(CHAR_XP.plant, 'plant');
+  }
+  var rec = {no:no, plan:plan.id, planName:plan.name, price:plan.price, cycle:plan.cycle,
+             plot:id, tier:TIER_NAMES[PLOT_MAP[id].tier]||'', plotOwner:ownerName,
+             name:String(rawName||'').slice(0,20) || ownerName,
+             contact:String(rawContact||'').slice(0,60),
+             memo:String(rawMemo||'').slice(0,120),
+             at:at, status:'신청 접수', replanted:already};
+  biz.leases.unshift(rec);
+  bizSave();
+  bizPick = id;
+  bizDone = no;
+  bizScroll = true;
+  renderPanel();
+  renderBiz();
+  toast(id+' 두둑 분양 신청 접수 · '+plan.name+' · 🔒 '+ownerName+' 소유로 잠김');
+  return {ok:true, no:no, lease:rec, replanted:already, owner:ownerName};
+}
+function bizLeaseByNo(no){
+  bizEnsure();
+  for(var i=0;i<biz.leases.length;i++){ if(biz.leases[i].no===no) return biz.leases[i]; }
+  return null;
+}
+function bizMrr(){
+  bizEnsure();
+  var monthly=0, once=0;
+  for(var i=0;i<biz.leases.length;i++){
+    var L=biz.leases[i], p=Number(L.price)||0;
+    if(L.cycle==='월') monthly += p;
+    else if(L.cycle==='년') monthly += p/12;
+    else once += p;
+  }
+  monthly = Math.round(monthly);
+  return {monthly:monthly, once:once, year:monthly*12 + once, count:biz.leases.length};
+}
+
+/* ---- 매출 시뮬레이터 ---- */
+function bizSim(){
+  bizEnsure();
+  var f = biz.sim.fee, p = biz.sim.plots;
+  return {fee:f, plots:p, mrr:f*p, year:f*p*12};
+}
+function bizSetSim(fee, plots){
+  bizEnsure();
+  if(fee!=null) biz.sim.fee = clamp(Math.round(Number(fee)||29000), 5000, 200000);
+  if(plots!=null) biz.sim.plots = clamp(Math.round(Number(plots)||1), 1, IDS.length);
+  bizSave();
+  bizUpdateSimLabels();
+  return bizSim();
+}
+function bizUpdateSimLabels(){
+  var sim = bizSim();
+  var f=document.getElementById('bizFeeLbl'), p=document.getElementById('bizPlotsLbl'),
+      mm=document.getElementById('bizSimMrr'), yy=document.getElementById('bizSimYear');
+  if(f) f.textContent = bizWon(sim.fee);
+  if(p) p.textContent = sim.plots+'두둑';
+  if(mm) mm.textContent = bizWon(sim.mrr);
+  if(yy) yy.textContent = bizWon(sim.year);
+}
+
+/* ---- 2. 산양삼 장터 ---- */
+function bizGoodsList(){
+  bizEnsure();
+  var out=[];
+  for(var i=0;i<BIZ_GOODS.length;i++){
+    var g=BIZ_GOODS[i];
+    out.push({id:g.id, name:g.name, note:g.note+' · '+g.age+'년근 '+g.qty+'주', emoji:g.emoji,
+              age:g.age, qty:g.qty, price:unitPrice(g.age)*g.qty,
+              owner:'고려산삼영농조합', origin:'farm', listed:true});
+  }
+  for(var j=0;j<biz.market.length;j++) out.push(biz.market[j]);
+  return out;
+}
+function bizGoods(id){
+  var all = bizGoodsList();
+  for(var i=0;i<all.length;i++){ if(all[i].id===id) return all[i]; }
+  return null;
+}
+function bizHarvestIn(o){
+  o = o||{};
+  bizEnsure();
+  var item = {id:bizNextNo('SBI','item'), plot:String(o.plot||''), age:Number(o.age)||0,
+              roots:Number(o.roots)||PER_PLOT, weight:String(o.weight||''),
+              value:Number(o.value)||0, at:nowStamp(), listed:false, marketId:''};
+  biz.inventory.unshift(item);
+  bizSave();
+  return item;
+}
+function bizRegister(itemId, price){
+  bizEnsure();
+  var it = null;
+  for(var i=0;i<biz.inventory.length;i++){ if(biz.inventory[i].id===itemId){ it=biz.inventory[i]; break; } }
+  if(!it) return {ok:false, error:'수확 창고에서 찾을 수 없습니다'};
+  if(it.listed) return {ok:false, error:'이미 장터에 올렸습니다'};
+  var p = Math.round(Number(price)||0);
+  if(!(p>0)) p = Math.round(Number(it.value)||0);
+  if(!(p>0)) p = unitPrice(it.age||5)*PER_PLOT;
+  var rec = {id:bizNextNo('SBM','item'),
+             name:(it.age? it.age+'년근 ':'')+'내 두둑 '+it.plot+' 수확',
+             note:'내 수확 창고 · '+it.at, emoji:'🧺', age:it.age||0, qty:1, price:p,
+             owner:myOwnerName(), origin:'inventory', plot:it.plot, inventoryId:it.id,
+             listed:true, at:nowStamp(), status:'판매중'};
+  biz.market.unshift(rec);
+  it.listed = true;
+  it.marketId = rec.id;
+  it.price = p;
+  bizSave();
+  renderBiz();
+  toast('장터에 내놓았습니다 · '+rec.name+' · '+bizWon(p));
+  return {ok:true, item:rec};
+}
+function bizUnlist(marketId){
+  bizEnsure();
+  for(var i=0;i<biz.market.length;i++){
+    if(biz.market[i].id===marketId){
+      var rec = biz.market[i];
+      for(var j=0;j<biz.inventory.length;j++){
+        if(biz.inventory[j].id===rec.inventoryId){ biz.inventory[j].listed=false; biz.inventory[j].marketId=''; }
+      }
+      biz.market.splice(i,1);
+      bizSave();
+      renderBiz();
+      toast('장터에서 내렸습니다 · '+rec.name);
+      return {ok:true};
+    }
+  }
+  return {ok:false, error:'매물을 찾을 수 없습니다'};
+}
+function bizAdd(id, qty){
+  var it = bizGoods(id);
+  if(!it) return {ok:false, error:'매물을 찾을 수 없습니다'};
+  bizCart[id] = (bizCart[id]||0) + (Number(qty)||1);
+  renderBiz();
+  toast('주문서에 담았습니다 · '+it.name);
+  return {ok:true, id:id, qty:bizCart[id]};
+}
+function bizSub(id){
+  if(!bizCart[id]) return {ok:false};
+  bizCart[id] = bizCart[id]-1;
+  if(bizCart[id]<=0) delete bizCart[id];
+  renderBiz();
+  return {ok:true};
+}
+function bizCartLines(){
+  var all = bizGoodsList(), lines=[], total=0;
+  for(var i=0;i<all.length;i++){
+    var q = bizCart[all[i].id];
+    if(!q) continue;
+    lines.push({id:all[i].id, name:all[i].name, price:all[i].price, qty:q,
+                amount:all[i].price*q, age:all[i].age});
+    total += all[i].price*q;
+  }
+  return {lines:lines, total:total};
+}
+function bizCartClear(){ bizCart = {}; renderBiz(); return {ok:true}; }
+function bizOrder(o){
+  o = o||{};
+  bizEnsure();
+  var c = bizCartLines();
+  if(!c.lines.length) return {ok:false, error:'주문서에 담긴 매물이 없습니다'};
+  var no = bizNextNo('SBO','order');
+  var buyer = (o.buyer!=null? o.buyer : bizDraft.buyer);
+  var contact = (o.contact!=null? o.contact : bizDraft.bcontact);
+  var memo = (o.memo!=null? o.memo : bizDraft.bmemo);
+  var rec = {no:no, lines:c.lines, total:c.total,
+             buyer:String(buyer||'').slice(0,20) || myOwnerName(),
+             contact:String(contact||'').slice(0,60),
+             memo:String(memo||'').slice(0,120),
+             at:nowStamp(), status:'문의 접수'};
+  biz.orders.unshift(rec);
+  bizCart = {};
+  bizOrderNo = no;
+  bizScroll = true;
+  bizSave();
+  renderBiz();
+  toast('주문서 '+no+' 를 만들었습니다 · '+bizWon(c.total));
+  return {ok:true, no:no, order:rec, total:c.total};
+}
+function bizOrderByNo(no){
+  bizEnsure();
+  for(var i=0;i<biz.orders.length;i++){ if(biz.orders[i].no===no) return biz.orders[i]; }
+  return null;
+}
+function bizOrderDone(no){
+  bizEnsure();
+  for(var i=0;i<biz.orders.length;i++){
+    if(biz.orders[i].no===no){
+      biz.orders[i].status='처리 완료';
+      bizSave();
+      renderBiz();
+      toast('주문 '+no+' 를 처리 완료로 표시했습니다');
+      return {ok:true};
+    }
+  }
+  return {ok:false, error:'주문을 찾을 수 없습니다'};
+}
+
+/* ---- 신청서·주문서 글 (복사·메일용) ---- */
+function bizLinesText(arr){ return arr.join(BIZ_NL); }
+function bizLeaseText(no){
+  bizEnsure();
+  var L = bizLeaseByNo(no || bizDone) || biz.leases[0];
+  if(!L) return '';
+  return bizLinesText([
+    '[고려산삼영농조합] 두둑 분양·위탁 신청서',
+    '강원특별자치도 원주시 신림면 싸리치길 122',
+    '',
+    '신청번호 : '+L.no,
+    '접수일 : '+L.at,
+    '두둑 : '+L.plot+' ('+(L.tier||'')+' · SSRC-'+L.plot+')',
+    '플랜 : '+L.planName+' · '+bizWon(L.price)+bizCycleSuffix(L.cycle),
+    '신청자 : '+L.name,
+    '연락처 : '+(L.contact||'(미기재)'),
+    '남길 말 : '+(L.memo||'(없음)'),
+    '비고 : '+(L.replanted? '기존 두둑에 구독 등록' : '3년근 모종 식재 · '+L.plotOwner+' 이름으로 잠금'),
+    '',
+    '입금 계좌와 재배 일정은 담당자가 이 메일에 회신으로 안내합니다.',
+    '문의 : '+BIZ_MAIL,
+    '메타버스 사업장 : '+BIZ_PROMO
+  ]);
+}
+function bizOrderText(no){
+  bizEnsure();
+  var O = bizOrderByNo(no || bizOrderNo) || biz.orders[0];
+  if(!O) return '';
+  var arr = [
+    '[고려산삼영농조합] 산양삼 주문서 · 직거래 문의',
+    '강원특별자치도 원주시 신림면 싸리치길 122',
+    '',
+    '주문서 번호 : '+O.no,
+    '일시 : '+O.at,
+    '주문자 : '+O.buyer,
+    '연락처 : '+(O.contact||'(미기재)'),
+    '남길 말 : '+(O.memo||'(없음)'),
+    '',
+    '— 주문 내역 —'
+  ];
+  for(var i=0;i<O.lines.length;i++){
+    var L=O.lines[i];
+    arr.push('· '+L.name+' × '+L.qty+'  '+bizWon(L.amount));
+  }
+  arr.push('');
+  arr.push('합계 : '+bizWon(O.total));
+  arr.push('');
+  arr.push('입금 계좌와 배송 일정은 담당자가 이 메일에 회신으로 안내합니다.');
+  arr.push('문의 : '+BIZ_MAIL);
+  arr.push('메타버스 사업장 : '+BIZ_PROMO);
+  return bizLinesText(arr);
+}
+function bizGuideText(){
+  return bizLinesText([
+    '[고려산삼영농조합] 산양삼 메타버스 사업 안내 요청',
+    '',
+    '두둑 분양·위탁구독과 산양삼 장터 안내서, 입금 계좌를 보내주세요.',
+    '',
+    '보낼 곳 : '+BIZ_MAIL,
+    '사업장 : '+BIZ_PROMO
+  ]);
+}
+function bizMailto(kind, no){
+  var subject, body;
+  if(kind==='order'){ subject = '산양삼 주문 문의 · '+(no||bizOrderNo||''); body = bizOrderText(no||bizOrderNo); }
+  else if(kind==='guide'){ subject = '산양삼 사업 안내 요청'; body = bizGuideText(); }
+  else { subject = '두둑 분양 신청 · '+(no||bizDone||''); body = bizLeaseText(no||bizDone); }
+  return 'mailto:'+BIZ_MAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+}
+function bizCopy(text, label){
+  if(!text) return false;
+  try{
+    if(typeof navigator!=='undefined' && navigator && navigator.clipboard && navigator.clipboard.writeText){
+      var pr = navigator.clipboard.writeText(text);
+      if(pr && typeof pr.then==='function'){
+        pr.then(function(){ toast((label||'내용')+'을 복사했습니다'); }, function(){ bizCopyFallback(text); });
+      } else {
+        toast((label||'내용')+'을 복사했습니다');
+      }
+      return true;
+    }
+  }catch(e){}
+  return bizCopyFallback(text);
+}
+function bizCopyFallback(text){
+  var ta = document.getElementById('bizCopyBox');
+  if(ta){
+    try{ ta.value = text; if(ta.focus) ta.focus(); if(ta.select) ta.select(); }catch(e){}
+    toast('복사 버튼이 막혀 있어요 · 화면의 칸 글자를 길게 눌러 복사하세요');
+    return false;
+  }
+  toast('복사가 막혀 있어요 · '+String(text).split(BIZ_NL)[0].slice(0,40));
+  return false;
+}
+
+/* ---- 사업 안내서 (.html 저장) ---- */
+var BIZ_DOC_CSS =
+  'body{margin:0;background:#0b120e;color:#22281c;padding:22px;font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}'+
+  '.sheet{max-width:520px;margin:0 auto;background:#f7f0dd;border:1px solid #c9b78c;border-radius:6px;padding:24px 20px 20px}'+
+  '.kicker{font-family:ui-monospace,Menlo,monospace;font-size:8px;letter-spacing:.2em;color:#8d7a52;margin:0 0 8px;text-transform:uppercase}'+
+  'h1{font-family:Hahmlet,"Apple SD Gothic Neo",serif;font-size:21px;margin:0 0 6px;color:#1d2a19;letter-spacing:.01em}'+
+  '.sub{font-size:10.5px;color:#8a7a55;margin:0 0 16px}'+
+  'h2{font-family:Hahmlet,serif;font-size:13.5px;margin:18px 0 8px;color:#26301f}'+
+  'ul.plans{margin:0;padding:0 0 0 16px;font-size:11.5px;line-height:1.65}'+
+  'ul.plans b{color:#1d2a19}'+
+  'ul.plans span{color:#7c6f4d;font-size:10.5px}'+
+  'table{width:100%;border-collapse:collapse;font-size:11.5px}'+
+  'td{padding:7px 0;border-bottom:1px dotted rgba(120,100,60,.32)}'+
+  'td:first-child{color:#8a7a55;width:52%}'+
+  'td:last-child{font-family:ui-monospace,Menlo,monospace;text-align:right;font-weight:600}'+
+  'p{font-size:11.5px;line-height:1.7;margin:0}'+
+  '.note{font-size:9.5px;color:#8a7a55;line-height:1.7;margin:16px 0 0;border-top:1px solid rgba(120,100,60,.28);padding-top:12px}'+
+  '.foot{font-size:9px;color:#8a7a55;text-align:center;margin:10px 0 0}'+
+  '@media print{body{background:#fff;padding:0}.sheet{border:0}}';
+function bizDocHTML(){
+  bizEnsure();
+  var m = bizMrr(), sim = bizSim(), rows='', plans='';
+  rows += '<tr><td>가동 두둑 (식재·재배 중)</td><td>'+bizActiveCount()+' / '+IDS.length+'</td></tr>';
+  rows += '<tr><td>내 보유 두둑</td><td>'+bizMineCount()+' / '+IDS.length+'</td></tr>';
+  rows += '<tr><td>분양·구독 신청</td><td>'+biz.leases.length+'건</td></tr>';
+  rows += '<tr><td>장터 매물</td><td>'+bizGoodsList().length+'건</td></tr>';
+  rows += '<tr><td>접수 주문·문의</td><td>'+biz.orders.length+'건</td></tr>';
+  rows += '<tr><td>월 예상 구독 매출 (MRR)</td><td>'+bizWon(m.monthly)+'</td></tr>';
+  rows += '<tr><td>연 환산 매출</td><td>'+bizWon(m.year)+'</td></tr>';
+  rows += '<tr><td>시뮬레이션 · 월 '+bizWon(sim.fee)+' × '+sim.plots+'두둑</td><td>월 '+bizWon(sim.mrr)+' / 연 '+bizWon(sim.year)+'</td></tr>';
+  for(var i=0;i<BIZ_PLANS.length;i++){
+    var p=BIZ_PLANS[i];
+    plans += '<li><b>'+escHtml(p.name)+'</b> — '+bizWon(p.price)+bizCycleSuffix(p.cycle)+
+             '<br><span>'+escHtml(p.desc)+'</span></li>';
+  }
+  return '<!doctype html><html lang="ko"><head><meta charset="utf-8">'+
+    '<meta name="viewport" content="width=device-width,initial-scale=1">'+
+    '<title>'+escHtml('고려산삼영농조합 · 산양삼 메타버스 사업 안내서')+'</title>'+
+    '<style>'+BIZ_DOC_CSS+'</style></head><body><div class="sheet">'+
+    '<p class="kicker">GORYEO SANSAM · METAVERSE BUSINESS</p>'+
+    '<h1>산양삼 메타버스 사업 안내서</h1>'+
+    '<p class="sub">고려산삼영농조합 · 강원특별자치도 원주시 신림면 싸리치길 122 · 표고 약 480~646m</p>'+
+    '<h2>1. 두둑 분양 · 위탁구독</h2><ul class="plans">'+plans+'</ul>'+
+    '<h2>2. 지금 운영 현황</h2><table>'+rows+'</table>'+
+    '<h2>3. 산양삼 장터</h2><p>5년근 실속 세트, 7년근 선물용, 10년근+ 산신령 특품과 재배자가 직접 올린 수확물을 주문서로 문의할 수 있습니다.</p>'+
+    '<h2>4. 문의 · 입금</h2><p>분양 신청과 주문은 <b>'+BIZ_MAIL+'</b> 로 접수합니다. 입금 계좌는 담당자가 회신으로 안내합니다.</p>'+
+    '<p class="note">이 안내서는 메타버스 사업장 화면에서 저장한 것입니다. PG 자동결제와 다중 사용자 데이터베이스는 아직 연결되지 않아, 신청·주문은 이메일 문의 접수와 현재 기기 장부에만 기록됩니다. 발행 '+escHtml(nowStamp())+'</p>'+
+    '<p class="foot">'+escHtml(BIZ_PROMO)+'</p>'+
+    '</div></body></html>';
+}
+function bizSaveDoc(){
+  try{
+    var blob = new Blob([bizDocHTML()], {type:'text/html;charset=utf-8'});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = '고려산삼영농조합-사업안내서.html';
+    a.rel = 'noopener';
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){
+      try{ URL.revokeObjectURL(url); }catch(e){}
+      try{ if(a.parentNode) a.parentNode.removeChild(a); }catch(e2){}
+    }, 6000);
+    toast('사업 안내서를 저장했습니다 · 고려산삼영농조합-사업안내서.html');
+    return true;
+  }catch(e){
+    toast('이 환경에서는 파일 저장을 지원하지 않습니다');
+    return false;
+  }
+}
+
+/* ---- 화면 ---- */
+function bizUpdateBtn(){
+  if(!bizCntEl) return;
+  bizEnsure();
+  var n=0;
+  for(var i=0;i<biz.orders.length;i++){ if(biz.orders[i].status!=='처리 완료') n++; }
+  for(var j=0;j<biz.leases.length;j++){ if(biz.leases[j].status!=='처리 완료') n++; }
+  bizCntEl.textContent = String(n);
+  if(n>0) bizCntEl.removeAttribute('hidden');
+  else bizCntEl.setAttribute('hidden','');
+}
+function bizTabsHTML(){
+  var h='<div class="biz-tabs" role="tablist" aria-label="사업장 탭">';
+  for(var i=0;i<BIZ_TABS.length;i++){
+    var t=BIZ_TABS[i], on=(bizTab===t.id);
+    h += '<button type="button" role="tab" data-bact="tab" data-tab="'+t.id+'" aria-selected="'+(on?'true':'false')+'"'+(on?' class="on"':'')+'>'+
+         '<em>'+t.emoji+'</em>'+t.name+'</button>';
+  }
+  return h+'</div>';
+}
+function bizLeaseReceiptHTML(L){
+  var h='';
+  h += '<div class="biz-sum"><span>두둑</span><b>'+escHtml(L.plot)+' · '+escHtml(L.tier||'')+'</b></div>';
+  h += '<div class="biz-sum"><span>플랜</span><b>'+escHtml(L.planName)+'</b></div>';
+  h += '<div class="biz-sum"><span>금액</span><b>'+bizWon(L.price)+bizCycleSuffix(L.cycle)+'</b></div>';
+  h += '<div class="biz-sum"><span>신청자</span><b>'+escHtml(L.name)+'</b></div>';
+  h += '<div class="biz-sum"><span>접수</span><b>'+escHtml(L.at)+'</b></div>';
+  h += '<p class="biz-note"><b>입금·문의 안내</b> · 신청서를 '+BIZ_MAIL+' 로 보내면 담당자가 입금 계좌와 재배 일정을 회신합니다. 신청 내역은 이 기기 장부(ssrc_biz)에 기록되었습니다.</p>';
+  return h;
+}
+function bizLeaseHTML(){
+  var h='';
+  var free = bizFree();
+  h += '<p class="biz-label">1. 위탁 플랜 고르기 <i>세 가지 중 하나</i></p>';
+  h += '<div class="biz-plans">';
+  for(var i=0;i<BIZ_PLANS.length;i++){
+    var p=BIZ_PLANS[i], on=(bizPlan===p.id);
+    h += '<button type="button" class="biz-plan'+(on?' on':'')+'" data-bact="plan" data-plan="'+p.id+'" aria-pressed="'+(on?'true':'false')+'">'+
+         '<span class="top"><b>'+escHtml(p.name)+'</b><span class="chip">'+escHtml(p.chip)+'</span></span>'+
+         '<em>'+bizWon(p.price)+bizCycleSuffix(p.cycle)+'</em>'+
+         '<i>'+escHtml(p.desc)+'</i></button>';
+  }
+  h += '</div>';
+  h += '<p class="biz-label" style="margin-top:14px">2. 두둑 고르기 <i>분양 가능 <b>'+free.length+'</b>개 / '+IDS.length+'</i></p>';
+  h += '<div class="biz-tiers" role="tablist" aria-label="고도 선택">';
+  for(var t=0;t<TIER_DEF.length;t++){
+    var d=TIER_DEF[t], on2=(bizTier===d.k), n=bizFreeIn(d.k).length;
+    h += '<button type="button" data-bact="tier" data-tier="'+d.k+'" aria-selected="'+(on2?'true':'false')+'"'+(on2?' class="on"':'')+'>'+d.k+'<small>'+n+'</small></button>';
+  }
+  h += '</div>';
+  h += '<div class="biz-plots">';
+  var any=false;
+  for(var j=0;j<IDS.length;j++){
+    var pid=IDS[j];
+    if(PLOT_MAP[pid].tier!==bizTier) continue;
+    var avail = free.indexOf(pid)>=0;
+    if(avail) any=true;
+    h += '<button type="button" data-bact="plot" data-plot="'+pid+'"'+(avail?'':' disabled')+(bizPick===pid?' class="on"':'')+'>'+pid+(avail?'':' 🔒')+'</button>';
+  }
+  if(!any) h += '<p class="biz-lead" style="grid-column:1/5;margin:4px 0 0">이 고도는 모두 식재·잠금 상태입니다</p>';
+  h += '</div>';
+  var pickSt = bizPick? state[bizPick] : null;
+  h += '<p class="biz-lead" style="margin:8px 0 0">선택한 두둑 <b>'+(bizPick||'—')+'</b>'+
+       (pickSt && pickSt.planted? ' · 이미 내가 심은 두둑(구독만 등록됩니다)' : ' · 비어 있는 두둑')+'</p>';
+  h += '<p class="biz-label" style="margin-top:14px">3. 신청자 정보 <i>선택 입력</i></p>';
+  h += '<div class="biz-inputs">';
+  h += '<input id="bizName" maxlength="20" placeholder="신청자 이름 (기본 '+(char? escHtml(char.name) : '내 농장')+')" value="'+escHtml(bizDraft.name)+'" autocomplete="off">';
+  h += '<input id="bizContact" maxlength="60" placeholder="연락처 · 이메일 (선택)" value="'+escHtml(bizDraft.contact)+'" autocomplete="off">';
+  h += '<input id="bizMemo" maxlength="120" placeholder="남길 말 (선택)" value="'+escHtml(bizDraft.memo)+'" autocomplete="off">';
+  h += '</div>';
+  h += '<button type="button" class="biz-submit" data-bact="submit-lease">🌱 '+escHtml(bizPlanName())+' 신청하고 두둑 잠그기</button>';
+  h += '<p class="biz-lead" style="margin:7px 0 0">신청하면 <b>'+(char? escHtml(char.name) : '내 농장')+'</b> 이름으로 두둑이 잠기고 신청서가 만들어집니다. 결제는 아직 없고 <b>'+BIZ_MAIL+'</b> 회신으로 입금을 안내합니다.</p>';
+  if(bizDone){
+    var L = bizLeaseByNo(bizDone);
+    if(L){
+      h += '<div class="biz-card" id="bizReceipt" style="margin-top:14px">';
+      h += '<p class="biz-label">✅ 분양 신청서 <i>'+escHtml(L.no)+'</i></p>';
+      h += bizLeaseReceiptHTML(L);
+      h += '<textarea class="biz-text" id="bizCopyBox" readonly>'+escHtml(bizLeaseText(L.no))+'</textarea>';
+      h += '<div class="biz-acts">';
+      h += '<a class="biz-mail" data-bact="mail" data-kind="lease" href="'+escHtml(bizMailto('lease', L.no))+'" rel="noopener">📧 메일로 신청서 보내기</a>';
+      h += '<button type="button" data-bact="copy" data-kind="lease">📋 신청서 복사</button>';
+      h += '<button type="button" class="ghost" data-bact="tab" data-tab="dash">📊 매출 대시보드</button>';
+      h += '<button type="button" class="ghost" data-bact="tab" data-tab="market">🛒 장터 보기</button>';
+      h += '</div></div>';
+    }
+  }
+  return h;
+}
+function bizMarketHTML(){
+  var h='';
+  var cart = bizCartLines();
+  h += '<p class="biz-label">🏷️ 조합 직거래 매물 <i>담아서 주문서로 문의</i></p>';
+  for(var i=0;i<BIZ_GOODS.length;i++){
+    var g=BIZ_GOODS[i], it=bizGoods(g.id), q=bizCart[g.id]||0;
+    h += '<div class="biz-item"><span class="ic">'+g.emoji+'</span>'+
+         '<span class="tx"><b>'+escHtml(it.name)+'</b><i>'+escHtml(it.note)+'</i></span>'+
+         '<span class="pr">'+bizWon(it.price)+'</span>'+
+         '<button type="button" data-bact="add" data-id="'+g.id+'"'+(q?' class="on"':'')+'>'+(q? '담김 '+q : '담기')+'</button></div>';
+  }
+  h += '<p class="biz-label" style="margin-top:14px">🧺 내 수확 창고 <i>수확한 삼을 장터에 내놓기</i></p>';
+  if(!biz.inventory.length){
+    h += '<p class="biz-lead">아직 수확한 삼이 없습니다. 5년근 이상 두둑에서 <b>🧺 수확하기</b>를 하면 이 창고에 담기고, 여기서 장터에 내놓을 수 있습니다.</p>';
+  } else {
+    for(var j=0;j<biz.inventory.length;j++){
+      var inv = biz.inventory[j];
+      h += '<div class="biz-item"><span class="ic">🧺</span>'+
+           '<span class="tx"><b>'+inv.age+'년근 · 두둑 '+escHtml(inv.plot)+'</b><i>'+inv.roots+'주 · '+escHtml(inv.at)+(inv.listed? ' · 장터 등록됨':'')+'</i></span>'+
+           '<span class="pr">'+bizWon(inv.value)+'</span>'+
+           (inv.listed
+             ? '<button type="button" data-bact="unlist" data-id="'+escHtml(inv.marketId||'')+'">내리기</button>'
+             : '<button type="button" data-bact="reg" data-id="'+escHtml(inv.id)+'">내놓기</button>')+
+           '</div>';
+    }
+  }
+  if(biz.market.length){
+    h += '<p class="biz-label" style="margin-top:14px">📢 장터에 올린 내 매물 <i>'+biz.market.length+'건</i></p>';
+    for(var k=0;k<biz.market.length;k++){
+      var m=biz.market[k], q2=bizCart[m.id]||0;
+      h += '<div class="biz-item"><span class="ic">'+escHtml(m.emoji||'🧺')+'</span>'+
+           '<span class="tx"><b>'+escHtml(m.name)+'</b><i>'+escHtml(m.note||'')+' · '+escHtml(m.status||'판매중')+'</i></span>'+
+           '<span class="pr">'+bizWon(m.price)+'</span>'+
+           '<button type="button" data-bact="add" data-id="'+escHtml(m.id)+'"'+(q2?' class="on"':'')+'>'+(q2? '담김 '+q2 : '담기')+'</button></div>';
+    }
+  }
+  h += '<p class="biz-label" style="margin-top:14px">📝 주문서 만들기 <i>'+(cart.lines.length? cart.lines.length+'종 · '+bizWon(cart.total) : '담긴 매물 없음')+'</i></p>';
+  h += '<div class="biz-card">';
+  if(cart.lines.length){
+    for(var c=0;c<cart.lines.length;c++){
+      var ln=cart.lines[c];
+      h += '<div class="biz-sum"><span>'+escHtml(ln.name)+' × '+ln.qty+'</span><b>'+bizWon(ln.amount)+'<button type="button" class="mini" data-bact="sub" data-id="'+escHtml(ln.id)+'">−</button></b></div>';
+    }
+    h += '<div class="biz-sum"><span>합계</span><b>'+bizWon(cart.total)+'</b></div>';
+    h += '<div class="biz-inputs" style="margin-top:8px">';
+    h += '<input id="bizBuyer" maxlength="20" placeholder="주문자 이름" value="'+escHtml(bizDraft.buyer)+'" autocomplete="off">';
+    h += '<input id="bizBContact" maxlength="60" placeholder="연락처 · 이메일 (선택)" value="'+escHtml(bizDraft.bcontact)+'" autocomplete="off">';
+    h += '<input id="bizBMemo" maxlength="120" placeholder="남길 말 (선택)" value="'+escHtml(bizDraft.bmemo)+'" autocomplete="off">';
+    h += '</div>';
+    h += '<button type="button" class="biz-submit" data-bact="submit-order">🧾 주문서 만들기 · '+bizWon(cart.total)+'</button>';
+    h += '<div class="biz-acts"><button type="button" class="ghost" data-bact="cartclear">담은 것 비우기</button></div>';
+  } else {
+    h += '<p class="biz-lead" style="margin:0">매물에서 <b>담기</b>를 누르면 주문서를 만들 수 있습니다.</p>';
+  }
+  h += '</div>';
+  if(bizOrderNo){
+    var O = bizOrderByNo(bizOrderNo);
+    if(O){
+      h += '<div class="biz-card" id="bizReceipt" style="margin-top:12px">';
+      h += '<p class="biz-label">✅ 주문서 <i>'+escHtml(O.no)+'</i></p>';
+      for(var o2=0;o2<O.lines.length;o2++){
+        var l2=O.lines[o2];
+        h += '<div class="biz-sum"><span>'+escHtml(l2.name)+' × '+l2.qty+'</span><b>'+bizWon(l2.amount)+'</b></div>';
+      }
+      h += '<div class="biz-sum"><span>합계</span><b>'+bizWon(O.total)+'</b></div>';
+      h += '<div class="biz-sum"><span>주문자</span><b>'+escHtml(O.buyer)+'</b></div>';
+      h += '<textarea class="biz-text" id="bizCopyBox" readonly>'+escHtml(bizOrderText(O.no))+'</textarea>';
+      h += '<div class="biz-acts">';
+      h += '<a class="biz-mail" data-bact="mail" data-kind="order" href="'+escHtml(bizMailto('order', O.no))+'" rel="noopener">📧 메일로 주문서 보내기</a>';
+      h += '<button type="button" data-bact="copy" data-kind="order">📋 주문서 복사</button>';
+      h += '<button type="button" class="ghost" data-bact="tab" data-tab="dash">📊 대시보드</button>';
+      h += '</div>';
+      h += '<p class="biz-note"><b>입금·문의 안내</b> · 주문서를 '+BIZ_MAIL+' 로 보내면 담당자가 입금 계좌·배송 일정을 회신합니다. 실제 결제는 아직 앱에서 처리되지 않습니다.</p>';
+      h += '</div>';
+    }
+  }
+  if(biz.orders.length){
+    h += '<p class="biz-label" style="margin-top:14px">📥 접수된 주문·문의 <i>'+biz.orders.length+'건</i></p>';
+    for(var r=0;r<biz.orders.length && r<5;r++){
+      var od=biz.orders[r];
+      h += '<div class="biz-item"><span class="ic">'+(od.status==='처리 완료'? '✅':'📥')+'</span>'+
+           '<span class="tx"><b>'+escHtml(od.no)+' · '+escHtml(od.buyer)+'</b><i>'+escHtml(od.at)+' · '+bizWon(od.total)+' · '+escHtml(od.status)+'</i></span>'+
+           (od.status==='처리 완료'? '' : '<button type="button" data-bact="done" data-no="'+escHtml(od.no)+'">완료</button>')+'</div>';
+    }
+  }
+  return h;
+}
+function bizDashHTML(){
+  bizEnsure();
+  var m=bizMrr(), sim=bizSim();
+  var h='';
+  h += '<div class="biz-metrics">';
+  h += '<div class="biz-metric"><span>분양·식재 완료</span><b>'+bizActiveCount()+'<small>/ '+IDS.length+' 두둑</small></b></div>';
+  h += '<div class="biz-metric"><span>내 보유 두둑</span><b>'+bizMineCount()+'<small>구획</small></b></div>';
+  h += '<div class="biz-metric"><span>장터 등록 매물</span><b>'+bizGoodsList().length+'<small>건</small></b></div>';
+  h += '<div class="biz-metric"><span>접수 주문·문의</span><b>'+biz.orders.length+'<small>건</small></b></div>';
+  h += '</div>';
+  h += '<div class="biz-card">';
+  h += '<p class="biz-label">💵 장부 기준 매출 <i>분양·구독 신청 '+biz.leases.length+'건</i></p>';
+  h += '<div class="biz-sum"><span>월 예상 구독 매출 (MRR)</span><b>'+bizWon(m.monthly)+'</b></div>';
+  h += '<div class="biz-sum"><span>연 환산 매출</span><b>'+bizWon(m.year)+'</b></div>';
+  h += '<div class="biz-sum"><span>1회 분양 매출</span><b>'+bizWon(m.once)+'</b></div>';
+  h += '</div>';
+  h += '<div class="biz-card">';
+  h += '<p class="biz-label">📈 매출 시뮬레이터 <i>구독료·두둑 수를 조절</i></p>';
+  h += '<div class="biz-range"><label>월 구독료 <b id="bizFeeLbl">'+bizWon(sim.fee)+'</b></label>'+
+       '<input type="range" id="bizFee" min="10000" max="100000" step="1000" value="'+sim.fee+'"></div>';
+  h += '<div class="biz-range"><label>구독 두둑 수 <b id="bizPlotsLbl">'+sim.plots+'두둑</b></label>'+
+       '<input type="range" id="bizPlots" min="1" max="'+IDS.length+'" step="1" value="'+sim.plots+'"></div>';
+  h += '<div class="biz-sum"><span>월 매출 (MRR)</span><b id="bizSimMrr">'+bizWon(sim.mrr)+'</b></div>';
+  h += '<div class="biz-sum"><span>연 매출</span><b id="bizSimYear">'+bizWon(sim.year)+'</b></div>';
+  h += '</div>';
+  h += '<div class="biz-acts">';
+  h += '<button type="button" class="primary" data-bact="doc">📄 사업 안내서 저장(.html)</button>';
+  h += '<button type="button" data-bact="copy" data-kind="promo">🔗 홍보 링크 복사</button>';
+  h += '<button type="button" class="ghost" data-bact="copy" data-kind="guide">✉️ 안내 요청 문구 복사</button>';
+  h += '</div>';
+  h += '<p class="biz-note"><b>지금 상태를 정확히</b> · PG 자동결제와 다중 사용자 DB 는 아직 연결되지 않았습니다. 분양·구독 신청과 주문·문의는 <b>'+BIZ_MAIL+'</b> 메일로 접수하고, 기록은 <b>이 기기 브라우저 장부(localStorage · ssrc_biz)</b>에만 남습니다. 다른 기기에서는 보이지 않습니다.</p>';
+  h += '<p class="biz-label" style="margin-top:12px">🔗 홍보 링크 <i>길게 눌러 복사</i></p>';
+  h += '<input class="biz-link" id="bizCopyBox" readonly value="'+escHtml(BIZ_PROMO)+'">';
+  h += '<p class="biz-lead" style="margin:7px 0 0">두둑 40개 · 다섯 고도 A~E · 해발 480~646m · 문의 <b>'+BIZ_MAIL+'</b></p>';
+  return h;
+}
+function bizSheetHTML(){
+  var h='';
+  h += '<div class="ch-head"><span class="ch-kicker">고려산삼영농조합 · BUSINESS</span>'+
+       '<button class="ch-x" type="button" data-bact="close" aria-label="닫기">✕</button></div>';
+  h += '<div class="biz-title"><h2>💼 사업장</h2><span>METAVERSE BUSINESS</span></div>';
+  h += '<p class="biz-lead">두둑 분양·위탁구독, 산양삼 직거래 장터, 매출 대시보드를 한 화면에 모았습니다. 방문객도 조합원도 같은 화면을 씁니다.</p>';
+  h += bizTabsHTML();
+  h += (bizTab==='market'? bizMarketHTML() : (bizTab==='dash'? bizDashHTML() : bizLeaseHTML()));
+  h += '<p class="biz-foot">시제품 화면입니다 · 결제·계약은 담당자 회신(메일)로 진행됩니다</p>';
+  return h;
+}
+function renderBiz(){
+  if(!bizSheetEl) return;
+  bizEnsure();
+  bizSheetEl.innerHTML = bizSheetHTML();
+  bizUpdateBtn();
+  if(bizScroll){
+    bizScroll = false;
+    try{
+      var el = bizSheetEl.querySelector? bizSheetEl.querySelector('#bizReceipt') : null;
+      if(el && el.scrollIntoView) el.scrollIntoView({block:'center'});
+    }catch(e){}
+  }
+}
+function openBiz(tab){
+  bizEnsure();
+  if(tab) bizTab = tab;
+  renderBiz();
+  if(bizModalEl){
+    bizModalEl.dataset.open='1';
+    bizModalEl.setAttribute('aria-hidden','false');
+  }
+}
+function closeBiz(){
+  if(!bizModalEl) return;
+  bizModalEl.dataset.open='0';
+  bizModalEl.setAttribute('aria-hidden','true');
+}
+function bizSetTab(id){ bizTab = id || 'lease'; renderBiz(); }
+function bizSheet(){ return bizSheetEl? bizSheetEl.innerHTML : ''; }
+
+/* ============================================================
    15. wiring
    ============================================================ */
 function updateSpinBtn(){
@@ -3847,6 +4766,66 @@ function bindUI(){
       }
     });
   }
+  /* ---- 사업장 모달 ---- */
+  if(bizBtnEl){
+    bizBtnEl.addEventListener('click', function(){ openBiz(); });
+  }
+  if(bizModalEl){
+    bizModalEl.addEventListener('click', function(ev){
+      if(ev.target===bizModalEl){ closeBiz(); return; }
+      var b = ev.target.closest? ev.target.closest('button, a') : null;
+      if(!b) return;
+      var a = b.dataset.bact;
+      if(!a) return;
+      if(a==='close'){ closeBiz(); return; }
+      if(a==='tab'){ bizSetTab(b.dataset.tab); return; }
+      if(a==='plan'){ bizPlan = b.dataset.plan; renderBiz(); return; }
+      if(a==='tier'){ bizTier = b.dataset.tier; renderBiz(); return; }
+      if(a==='plot'){ bizPick = b.dataset.plot; renderBiz(); return; }
+      if(a==='submit-lease'){
+        var lr = bizLease({plot:bizPick||undefined, plan:bizPlan});
+        if(!lr.ok) toast('⚠️ '+lr.error);
+        return;
+      }
+      if(a==='add'){ bizAdd(b.dataset.id, 1); return; }
+      if(a==='sub'){ bizSub(b.dataset.id); return; }
+      if(a==='cartclear'){ bizCartClear(); return; }
+      if(a==='submit-order'){
+        var or = bizOrder({});
+        if(!or.ok) toast('⚠️ '+or.error);
+        return;
+      }
+      if(a==='reg'){ bizRegister(b.dataset.id); return; }
+      if(a==='unlist'){ bizUnlist(b.dataset.id); return; }
+      if(a==='done'){ bizOrderDone(b.dataset.no); return; }
+      if(a==='doc'){ bizSaveDoc(); return; }
+      if(a==='copy'){
+        var kind = b.dataset.kind;
+        if(kind==='promo') bizCopy(BIZ_PROMO, '홍보 링크');
+        else if(kind==='guide') bizCopy(bizGuideText(), '안내 요청 문구');
+        else if(kind==='order') bizCopy(bizOrderText(bizOrderNo), '주문서');
+        else bizCopy(bizLeaseText(bizDone), '신청서');
+        return;
+      }
+    });
+    bizModalEl.addEventListener('input', function(ev){
+      var t = ev.target;
+      if(!t || !t.id) return;
+      var v = String(t.value==null? '' : t.value);
+      if(t.id==='bizName') bizDraft.name = v.slice(0,20);
+      else if(t.id==='bizContact') bizDraft.contact = v.slice(0,60);
+      else if(t.id==='bizMemo') bizDraft.memo = v.slice(0,120);
+      else if(t.id==='bizBuyer') bizDraft.buyer = v.slice(0,20);
+      else if(t.id==='bizBContact') bizDraft.bcontact = v.slice(0,60);
+      else if(t.id==='bizBMemo') bizDraft.bmemo = v.slice(0,120);
+      else if(t.id==='bizFee'){ bizSetSim(v, null); }
+      else if(t.id==='bizPlots'){ bizSetSim(null, v); }
+    });
+    bizModalEl.addEventListener('keydown', function(ev){
+      if(ev && ev.key==='Escape') closeBiz();
+    });
+  }
+
   var zin=document.getElementById('zin');
   if(zin) zin.addEventListener('click', function(){ goal.r=clamp(goal.r-0.008*F, R_MIN*F, R_MAX*F); hideHint(); });
   var zout=document.getElementById('zout');
@@ -3892,6 +4871,7 @@ function bindUI(){
 function boot(){
   loadAll();
   charLoad();
+  bizLoad();
   buildStatic();
   resize();
   setSeason(season, false);
@@ -3899,6 +4879,7 @@ function boot(){
   bindUI();
   renderPanel();
   updateCharBtn();
+  bizUpdateBtn();
   requestAnimationFrame(frame);
   if(!char) setTimeout(charNudge, 2600);
 }
@@ -3981,7 +4962,41 @@ window.__ssrc = {
   sha256: sha256hex,
   select: selectPlot,
   frameOnce: function(now){ frame(now||16); },
-  setSeason: setSeason
+  setSeason: setSeason,
+  harvest: harvest,
+  /* 사업장 */
+  bizOpen: openBiz,
+  bizClose: closeBiz,
+  bizTab: bizSetTab,
+  bizCurrentTab: function(){ return bizTab; },
+  bizSheet: bizSheet,
+  bizLedger: bizLedger,
+  bizLease: bizLease,
+  bizOrder: bizOrder,
+  bizOrderDone: bizOrderDone,
+  bizAdd: bizAdd,
+  bizSub: bizSub,
+  bizCart: function(){ return bizCart; },
+  bizGoods: bizGoodsList,
+  bizInventory: function(){ bizEnsure(); return biz.inventory; },
+  bizRegister: bizRegister,
+  bizUnlist: bizUnlist,
+  bizMrr: bizMrr,
+  bizSim: bizSim,
+  bizSetSim: bizSetSim,
+  bizFree: bizFree,
+  bizActive: bizActiveCount,
+  bizMine: bizMineCount,
+  bizWon: bizWon,
+  bizText: function(kind){ return kind==='order'? bizOrderText(bizOrderNo) : bizLeaseText(bizDone); },
+  bizMailto: bizMailto,
+  bizDoc: bizDocHTML,
+  bizSaveDoc: bizSaveDoc,
+  bizSetPlan: function(id){ if(id) bizPlan=id; return bizPlan; },
+  bizSetPlot: function(id){ if(id) bizPick=id; return bizPick; },
+  bizSetTier: function(k){ if(k) bizTier=k; return bizTier; },
+  bizPromo: BIZ_PROMO,
+  bizMail: BIZ_MAIL
 };
 
 })();
