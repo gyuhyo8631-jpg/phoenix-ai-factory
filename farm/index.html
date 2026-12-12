@@ -700,6 +700,11 @@ a.install{text-decoration:none;cursor:pointer}
   background:rgba(217,119,106,.07);border:1px solid rgba(217,119,106,.24);
 }
 .biz-note b{color:var(--text);font-weight:600}
+.biz-flag{
+  font-size:9.5px;line-height:1.5;color:#c58a3c;margin:0 0 10px;padding:7px 10px;border-radius:10px;
+  background:rgba(224,180,92,.1);border:1px solid rgba(224,180,92,.26);word-break:keep-all;
+}
+@media (prefers-color-scheme: light){ .biz-flag{color:#8a5a12} }
 .biz-foot{font-size:9px;color:var(--muted);text-align:center;margin:12px 0 0;line-height:1.6}
 
 @media (min-width:860px){
@@ -4571,6 +4576,7 @@ function bizDashHTML(){
   h += '<div class="biz-metric"><span>장터 등록 매물</span><b>'+bizGoodsList().length+'<small>건</small></b></div>';
   h += '<div class="biz-metric"><span>접수 주문·문의</span><b>'+biz.orders.length+'<small>건</small></b></div>';
   h += '</div>';
+  h += '<p class="biz-flag">⚠️ PG 자동결제·다중 사용자 DB 미연동 · 신청·주문은 메일 접수 + 이 기기 장부 기록</p>';
   h += '<div class="biz-card">';
   h += '<p class="biz-label">💵 장부 기준 매출 <i>분양·구독 신청 '+biz.leases.length+'건</i></p>';
   h += '<div class="biz-sum"><span>월 예상 구독 매출 (MRR)</span><b>'+bizWon(m.monthly)+'</b></div>';
