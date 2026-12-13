@@ -435,6 +435,19 @@ footer .mono-line{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;t
 .dept-chip{font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--gold);cursor:pointer}
 .dept-item.done .dept-chip.st{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,transparent)}
 .dept-chip.del{color:var(--dim2);border-color:var(--line);margin-left:auto}
+/* ---- 📣 해외 광고 캠페인 키트 ---- */
+.adkit{margin-top:18px}
+.adgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+@media (max-width:700px){ .adgrid{grid-template-columns:1fr} }
+.adgrid figure{margin:0;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--panel2)}
+.adgrid img{display:block;width:100%;height:auto;max-height:340px;object-fit:cover}
+.adgrid figcaption{padding:8px 10px;font-size:11px;color:var(--dim);line-height:1.5}
+.adgrid figcaption b{color:var(--ink);font-family:var(--mono);font-size:11px}
+.adcopy{margin-top:8px;border:1px solid var(--line);border-radius:12px;background:var(--bg2);overflow:hidden}
+.adcopy-h{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--panel)}
+.adcopy-h b{font-size:11.5px;font-family:var(--mono);color:var(--gold);letter-spacing:.02em}
+.adcopy-h .dept-chip{margin-left:auto;flex:none}
+.adcopy pre{margin:0;padding:12px;font-family:var(--sans);font-size:12.5px;line-height:1.75;color:var(--ink);white-space:pre-wrap;word-break:keep-all;max-height:280px;overflow:auto}
 .dept-chip:hover{border-color:var(--line2);color:var(--ink)}
 
 /* ---------- 🤖 PHOENIX AI 업무 비서 ---------- */
@@ -1119,12 +1132,14 @@ footer .mono-line{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;t
             <li><b>40개 두둑 분양·위탁재배</b> 계약과 생육 기록을 관리한다</li>
             <li>직거래 장터(3·5·7·10년근) 주문서에 <b>24시간 내 회신</b>한다</li>
             <li>웹·APK 방문객을 분양·주문으로 전환한다</li>
+            <li><b>해외 수출·글로벌 마케팅</b>: 광고 소재 2종과 EN/日本語/中文 카피로 <span class="mono">/farm/global.html</span> 유입을 만들고, 해외 문의는 48시간 안에 회신한다</li>
           </ul>
           <p class="eyebrow" style="margin-top:12px">판매 방식 · 가격 · 유입</p>
           <div class="dept-sales">
             <div><b>돌봄 구독</b><span>월 29,000원 · 내 두둑 생육 상태와 재배 인증서</span></div>
             <div><b>위탁·분양</b><span>1년 위탁재배 연 290,000원 · 3년근 분양 150,000원(1회)</span></div>
             <div><b>직거래</b><span>사이트 주문서 접수 → gyuhyo8631@gmail.com 회신 · 입금 계좌는 담당자 안내</span></div>
+            <div><b>해외</b><span>수출 문의 랜딩(/farm/global.html) · 5년근 $240 / 7년근 $340 / 10년근+ $600 (USD 참고가 · 운송·관세 별도)</span></div>
             <div><b>유입</b><span>메타버스 웹 · 안드로이드 APK · 지인·지역 소개</span></div>
           </div>
           <div class="dept-mine">
@@ -1147,6 +1162,7 @@ footer .mono-line{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;t
           <p class="eyebrow" style="margin-top:12px">대표자 핵심 지시</p>
           <ul class="dept-list">
             <li><b>초기 유료 파일럿 10곳</b>을 확보한다 (B2B·정부지원 신청자 직접 영업)</li>
+            <li><b>해외영업</b>: 산양삼 수출 랜딩·광고 키트로 첫 해외 바이어 문의 3건을 만들고, 수출 서류·통관 가능 여부를 확인한다</li>
             <li>2027 「모두의 창업」·신보/기보 <b>예비창업 사전보증</b>을 준비한다</li>
             <li><b>AI기본법 생성 고지 · 디지털산업법 준수</b>를 문서·화면마다 유지하고, 법인 전에는 코인을 발행하지 않는다</li>
           </ul>
@@ -1162,6 +1178,170 @@ footer .mono-line{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;t
           </div>
         </div>
 
+      </div>
+
+      <!-- ================= 📣 해외 산양삼 광고 캠페인 키트 ================= -->
+      <div class="card adkit" id="global-marketing">
+        <div class="dept-head">
+          <span class="dept-ico" aria-hidden="true">📣</span>
+          <div>
+            <h3>📣 해외 산양삼 광고 캠페인 키트</h3>
+            <p class="tiny">Koryo Wild Ginseng · Global Export · EN / 日本語 / 中文 · 싸리치길 122</p>
+          </div>
+          <span class="badge warn">소재·카피·랜딩 준비 완료</span>
+        </div>
+        <p>해외 바이어와 소비자가 바로 알아볼 수 있게 광고 이미지 2종, 3개 언어 광고 카피 9편, 수출 문의 랜딩 페이지를 한 묶음으로 만들었습니다. 아래 카피를 그대로 Meta·Google·LinkedIn 캠페인에 올리고, 유입은 <span class="mono">/farm/global.html</span> 하나로 모으면 됩니다.</p>
+
+        <div class="dept-status" role="note" style="margin-top:10px">
+          <b>정직한 집행 상태</b>
+          <span>Meta 광고 계정(Meta Ads Manager)·Google Ads 계정과 광고 예산은 <b>아직 연결하지 않았고 광고비도 집행하지 않았습니다</b>. 그래서 지금 해외 노출·클릭·유입은 0입니다. 준비가 끝난 것은 ① 생성 광고 이미지 2종 ② EN/日本語/中文 카피 9편 ③ 3개 언어 수출 랜딩 페이지 ④ 수출 문의 양식입니다. 광고 이미지는 AI가 만든 연출 컷이므로, 실제 유료 집행 전에 농장 실사진으로 바꾸는 것을 권합니다.</span>
+        </div>
+
+        <div class="adgrid">
+          <figure>
+            <img src="farm/assets/ad-hero.jpg" alt="고려산삼영농조합 산양삼 광고 이미지 — 금테 선물 상자에 담긴 산양삼 세 뿌리" loading="lazy">
+            <figcaption><b>ad-hero</b> · 4:5 세로 · Meta/Instagram 피드·스토리 · 원본 <span class="mono">downloads/ad-koryo-ginseng-hero.jpg</span></figcaption>
+          </figure>
+          <figure>
+            <img src="farm/assets/ad-square.jpg" alt="고려산삼영농조합 산양삼 광고 이미지 — 아침 안개 숲 앞 돌 위의 산양삼 뿌리" loading="lazy">
+            <figcaption><b>ad-square</b> · 1:1 정방형 · Google 디스플레이·SNS · 원본 <span class="mono">downloads/ad-koryo-ginseng-square.jpg</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="dept-btns" style="margin-top:14px">
+          <a class="btn primary" href="farm/global.html">🌐 해외 수출·광고 랜딩 페이지 열기</a>
+          <button class="btn" id="adkit-md" type="button">📥 해외 광고 키트 저장(.md)</button>
+          <button class="btn" id="adkit-html" type="button">📥 해외 광고 키트 저장(.html)</button>
+        </div>
+        <p class="tiny" style="margin-top:10px">랜딩 페이지는 <b>영어가 기본</b>이고 日本語·中文으로 바로 바뀝니다. 등급을 고르고 수량·도착 국가·이메일을 넣으면 수출 문의문과 메일 초안을 만들어 줍니다. 국제 배송은 도착 국가의 통관·식품 수입 규정을 따르며 카드 자동 결제는 아직 없다는 점을 페이지에 함께 적어 두었습니다.</p>
+
+        <p class="eyebrow" style="margin-top:18px">광고 카피 · EN (영어권 · 기본)</p>
+        <div class="adcopy">
+          <div class="adcopy-h"><b>Meta · Instagram — primary text</b><button type="button" class="dept-chip" data-adcopy="ad-en-meta">복사</button></div>
+          <pre id="ad-en-meta">One mountain in Wonju, Gangwon-do — 480 to 646 m, 40 terraced plots, and nothing but shade cloth, hand weeding and time.
+
+Koryo Wild Ginseng Cooperative grows sanyangsam: Korean ginseng sown in mountain soil and left to the seasons for five, seven and ten years.
+
+• 5-Year Value Pack — 4 roots
+• 7-Year Royal Gift Box — 3 roots, gold-trimmed
+• 10-Year+ Mountain Spirit Reserve — 2 roots, limited each season
+
+Export and wholesale inquiries, answered by email within two business days.
+ai.phoenix-uos.com/farm/global.html
+
+Headline: Wild-grown Korean ginseng, 5–10 years in the mountain
+Description: Gift-boxed roots, origin record included. Export inquiry by email.
+CTA: Learn more</pre>
+        </div>
+        <div class="adcopy">
+          <div class="adcopy-h"><b>Google Search / Display — headlines · descriptions</b><button type="button" class="dept-chip" data-adcopy="ad-en-google">복사</button></div>
+          <pre id="ad-en-google">Headlines (≤30 chars)
+1. Korean Wild Ginseng Export
+2. Wonju Mountain Ginseng 5-10Y
+3. Wholesale Ginseng from Korea
+
+Descriptions (≤90 chars)
+1. Wild-cultivated ginseng from Wonju, Korea. 5, 7 and 10+ year roots, gift boxed.
+2. Origin records included. Export quote by email within 2 business days.
+
+Display ad (1:1 image ad-square) — short text: Korean wild ginseng · 5–10 years in the mountain · Export inquiry</pre>
+        </div>
+        <div class="adcopy">
+          <div class="adcopy-h"><b>X / LinkedIn — B2B export post</b><button type="button" class="dept-chip" data-adcopy="ad-en-b2b">복사</button></div>
+          <pre id="ad-en-b2b">Container-ready lots from a single mountain farm in Wonju, Korea.
+
+Koryo Wild Ginseng Cooperative — 40 terraced plots at 480–646 m, 5 / 7 / 10+ year sanyangsam, gift-boxed, with a plot cultivation record and an ASTRA SHA3-256 origin hash per lot.
+
+Buyers in Japan, Greater China and North America: we confirm customs and food-import requirements before shipment. Sample requests: gyuhyo8631@gmail.com
+
+#KoreanGinseng #Ginseng #Wholesale #Export #FoodImport</pre>
+        </div>
+
+        <p class="eyebrow" style="margin-top:18px">광고 카피 · 日本語</p>
+        <div class="adcopy">
+          <div class="adcopy-h"><b>Meta · Instagram — 本文</b><button type="button" class="dept-chip" data-adcopy="ad-ja-meta">복사</button></div>
+          <pre id="ad-ja-meta">江原道原州、標高480〜646mの山に40区画。
+ビニールハウスも近道もなく、遮陽布と手作業の草取り、そして時間だけ。
+
+高麗山蔘農業組合法人は、山の土に種をまき、季節に任せて育てる山蔘（サンヤンサム）を作っています。5年根・7年根・10年以上。
+
+・5年根 バリューパック（4本）
+・7年根 ロイヤル ギフトボックス（3本・金縁）
+・10年以上 山霊リザーブ（2本・季節限定）
+
+輸出・卸売のご相談は、メールで2営業日以内にご返信します。
+ai.phoenix-uos.com/farm/global.html
+
+見出し: 山で育った高麗山蔘、5〜10年
+説明: 化粧箱入り・産地記録付き。輸出のご相談はメールで。</pre>
+        </div>
+        <div class="adcopy">
+          <div class="adcopy-h"><b>Google 検索 / ディスプレイ</b><button type="button" class="dept-chip" data-adcopy="ad-ja-google">복사</button></div>
+          <pre id="ad-ja-google">見出し（15字以内）
+1. 高麗山蔘の輸出
+2. 原州の山蔘 5〜10年根
+3. 山蔘の卸売・輸出
+
+説明文（45字以内）
+1. 韓国・原州の山で育った野生栽培山蔘。5・7・10年根、化粧箱入り。
+2. 産地記録付き。輸出見積はメールで2営業日以内にご返信。
+
+ディスプレイ（1:1 / ad-square）短文: 韓国の山の高麗山蔘 · 5〜10年根 · 輸出のご相談</pre>
+        </div>
+        <div class="adcopy">
+          <div class="adcopy-h"><b>X / LinkedIn — B2B 輸出投稿</b><button type="button" class="dept-chip" data-adcopy="ad-ja-b2b">복사</button></div>
+          <pre id="ad-ja-b2b">韓国・原州の一つの山から、5年根・7年根・10年以上の山蔘。
+
+高麗山蔘農業組合法人 — 標高480〜646mの40区画。区画ごとの栽培記録と、ロットごとのASTRA SHA3-256産地ハッシュ付き。化粧箱入り。
+
+日本・中国語圏・北米のバイヤー様へ：発送前に植物検疫・食品輸入規則を確認します。サンプルのご相談は gyuhyo8631@gmail.com まで。
+
+#高麗人参 #山蔘 #輸出 #卸売 #食品輸入</pre>
+        </div>
+
+        <p class="eyebrow" style="margin-top:18px">광고 카피 · 中文</p>
+        <div class="adcopy">
+          <div class="adcopy-h"><b>Meta · Instagram — 正文</b><button type="button" class="dept-chip" data-adcopy="ad-zh-meta">복사</button></div>
+          <pre id="ad-zh-meta">韩国江原道原州，海拔480至646米的山上，40块梯田。
+没有温室，也没有捷径——只有遮阳网、人工除草和时间。
+
+高丽山参农业合作社种植山参：把种子播在山土里，交给四季自然生长五年、七年、十年。
+
+· 5年根 实惠装（4根）
+· 7年根 皇家礼盒（3根·金边）
+· 10年以上 山灵珍藏（2根·每季限量）
+
+出口与批发咨询，两个工作日内邮件回复。
+ai.phoenix-uos.com/farm/global.html
+
+标题：山中生长的高丽山参，5至10年
+说明：礼盒装，附产地记录。出口咨询请邮件联系。</pre>
+        </div>
+        <div class="adcopy">
+          <div class="adcopy-h"><b>Google 搜索 / 展示</b><button type="button" class="dept-chip" data-adcopy="ad-zh-google">복사</button></div>
+          <pre id="ad-zh-google">标题（各15字以内）
+1. 韩国高丽山参出口
+2. 原州山参 5-10年根
+3. 山参批发与出口报价
+
+说明（各45字以内）
+1. 韩国原州山中野生栽培山参，5、7、10年以上，礼盒装。
+2. 附产地记录，出口报价两个工作日内邮件回复。
+
+展示广告（1:1 / ad-square）短文案：韩国山中高丽山参 · 5-10年根 · 出口咨询</pre>
+        </div>
+        <div class="adcopy">
+          <div class="adcopy-h"><b>X / LinkedIn — B2B 出口帖</b><button type="button" class="dept-chip" data-adcopy="ad-zh-b2b">복사</button></div>
+          <pre id="ad-zh-b2b">来自韩国原州同一座山的高丽山参：5年根、7年根、10年以上。
+
+高丽山参农业合作社 — 海拔480至646米的40块梯田，礼盒装，每批附田块栽培记录与ASTRA SHA3-256产地哈希。
+
+面向日本、大中华区与北美买家：发货前确认植物检疫与食品进口规定。样品咨询请邮件 gyuhyo8631@gmail.com。
+
+#高丽参 #山参 #出口 #批发 #食品进口</pre>
+        </div>
+
+        <p class="note" style="margin-top:14px">집행 순서 제안: ① Meta Ads Manager에서 캠페인 목표「리드/메시지」로 두고 ad-hero(4:5) 사용 → ② Google Search 캠페인에 위 헤드라인·설명 그대로 입력, 표시 URL <span class="mono">ai.phoenix-uos.com/farm/global.html</span> → ③ LinkedIn/X에 B2B 글 게시. 결제·광고 계정 개설과 광고비 집행은 대표자 승인 후에 진행합니다.</p>
       </div>
 
       <p class="note" style="margin-top:16px">지시는 대표자 본인이 이 브라우저에서만 내리고 확인합니다. 저장한 .html은 인쇄·공유용이며, 부서별 지시와 판매 전략이 한 장에 담깁니다. 값을 바꾸면 이 페이지의 [📄 부서별 지시·판매전략 저장(.html)]으로 다시 저장하세요.</p>
@@ -4030,6 +4210,131 @@ function phxDeptDownload(){
   return ok;
 }
 
+/* ---- 📣 해외 산양삼 광고 캠페인 키트 ---- */
+const AD_KIT_URL = 'https://ai.phoenix-uos.com/farm/global.html';
+const AD_KIT_ITEMS = [
+  {id: 'ad-en-meta', title: 'EN · Meta / Instagram (primary text + headline)'},
+  {id: 'ad-en-google', title: 'EN · Google Search / Display (headlines + descriptions)'},
+  {id: 'ad-en-b2b', title: 'EN · X / LinkedIn — B2B export post'},
+  {id: 'ad-ja-meta', title: '日本語 · Meta / Instagram'},
+  {id: 'ad-ja-google', title: '日本語 · Google 検索 / ディスプレイ'},
+  {id: 'ad-ja-b2b', title: '日本語 · X / LinkedIn — B2B 輸出投稿'},
+  {id: 'ad-zh-meta', title: '中文 · Meta / Instagram'},
+  {id: 'ad-zh-google', title: '中文 · Google 搜索 / 展示'},
+  {id: 'ad-zh-b2b', title: '中文 · X / LinkedIn — B2B 出口帖'}
+];
+const AD_KIT_TIERS = [
+  ['5-Year Wild Ginseng Value Pack (4 roots)', '4 roots', '$240'],
+  ['7-Year Royal Gift Box (3 roots)', '3 roots', '$340'],
+  ['10-Year+ Mountain Spirit Reserve (2 roots)', '2 roots', '$600']
+];
+const AD_KIT_IMAGES = [
+  ['ad-koryo-ginseng-hero.png / .jpg', '4:5 세로 (1024×1536)', 'Meta / Instagram 피드·스토리', '/farm/assets/ad-hero.jpg'],
+  ['ad-koryo-ginseng-square.png / .jpg', '1:1 정방향 (1254×1254)', 'Google 디스플레이 · SNS', '/farm/assets/ad-square.jpg']
+];
+const AD_KIT_STATUS = 'Meta 광고 계정(Meta Ads Manager)·Google Ads 계정과 광고 예산은 아직 연결하지 않았고 광고비도 집행하지 않았습니다. 해외 노출·클릭·유입은 0입니다. 광고 이미지는 AI가 만든 연출 컷이므로 실제 유료 집행 전에 농장 실사진으로 바꾸는 것을 권합니다.';
+
+function adKitText(id){
+  const el = $(id);
+  return el ? String(el.textContent || '').trim() : '';
+}
+function phxAdKitMarkdown(){
+  const L = [];
+  L.push('# KORYO WILD GINSENG — 해외 산양삼 광고 캠페인 키트');
+  L.push('');
+  L.push('고려산삼영농조합 · 싸리치길 122 산양삼 · 생성 ' + phxStamp());
+  L.push('');
+  L.push('## 1. 수출·광고 랜딩 페이지');
+  L.push('- ' + AD_KIT_URL + ' — 영어 기본, 日本語 / 中文 전환');
+  L.push('- 등급 선택 → 수량 → 도착 국가 → 이메일을 넣으면 수출 문의문과 메일 초안(gyuhyo8631@gmail.com)을 만들어 줍니다.');
+  L.push('- 3D 메타버스 농장: https://ai.phoenix-uos.com/farm/');
+  L.push('');
+  L.push('## 2. 광고 이미지');
+  AD_KIT_IMAGES.forEach(function(r){
+    L.push('- `' + r[0] + '` · ' + r[1] + ' · ' + r[2] + ' · 웹 ' + r[3]);
+  });
+  L.push('- 원본은 워크스페이스 `downloads/` 에 있고, 광고 플랫폼에는 .jpg 로 올리면 됩니다.');
+  L.push('');
+  L.push('## 3. 등급 · USD 참고가');
+  L.push('| 등급 | 뿌리 | USD 참고가(1팩) |');
+  L.push('| --- | --- | --- |');
+  AD_KIT_TIERS.forEach(function(r){ L.push('| ' + r[0] + ' | ' + r[1] + ' | ' + r[2] + ' |'); });
+  L.push('');
+  L.push('국제 운송비·관세는 별도이며, 최종 견적은 메일 회신으로 확정합니다.');
+  L.push('');
+  L.push('## 4. 광고 카피');
+  AD_KIT_ITEMS.forEach(function(it){
+    L.push('');
+    L.push('### ' + it.title);
+    L.push('```');
+    L.push(adKitText(it.id));
+    L.push('```');
+  });
+  L.push('');
+  L.push('## 5. 집행 상태 (정직)');
+  L.push('- ' + AD_KIT_STATUS);
+  L.push('- 국제 배송은 도착 국가의 통관·식품 수입 규정(식물검역·FDA 사전 통지 등)을 따릅니다.');
+  L.push('- 사이트에는 카드 자동 결제(PG)가 아직 없어, 주문은 메일 회신과 계좌 입금으로 확정합니다.');
+  L.push('');
+  L.push('## 6. 집행 순서 제안');
+  L.push('1. Meta Ads Manager 캠페인(리드/메시지 목표) → ad-hero(4:5) + EN/日本語/中文 카피');
+  L.push('2. Google Search 캠페인 → 위 헤드라인·설명, 표시 URL ai.phoenix-uos.com/farm/global.html');
+  L.push('3. LinkedIn / X 에 B2B 글 게시 → 해외 바이어 문의 회신');
+  L.push('4. 광고 계정 개설·예산 집행은 대표자 승인 후 진행');
+  return L.join('\n');
+}
+function phxAdKitHTML(){
+  const esc1 = function(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+  let body = '';
+  body += '<h1>KORYO WILD GINSENG — 해외 산양삼 광고 캠페인 키트</h1>';
+  body += '<p class="sub">고려산삼영농조합 · 싸리치길 122 산양삼 · 생성 ' + phxStamp() + '</p>';
+  body += '<h2>1. 수출·광고 랜딩 페이지</h2><ul>' +
+          '<li><a href="' + AD_KIT_URL + '">' + AD_KIT_URL + '</a> — 영어 기본, 日本語 / 中文 전환</li>' +
+          '<li>등급·수량·도착 국가·이메일을 넣으면 수출 문의문과 메일 초안을 만들어 줍니다 (gyuhyo8631@gmail.com)</li>' +
+          '<li>3D 메타버스 농장: <a href="https://ai.phoenix-uos.com/farm/">ai.phoenix-uos.com/farm/</a></li></ul>';
+  body += '<h2>2. 광고 이미지</h2><div class="imgs">';
+  body += '<figure><img src="' + AD_KIT_URL.replace('global.html', 'assets/ad-hero.jpg') + '" alt="ad-hero"><figcaption>ad-hero · 4:5 세로 · Meta/Instagram</figcaption></figure>';
+  body += '<figure><img src="' + AD_KIT_URL.replace('global.html', 'assets/ad-square.jpg') + '" alt="ad-square"><figcaption>ad-square · 1:1 · Google 디스플레이/SNS</figcaption></figure>';
+  body += '</div>';
+  body += '<h2>3. 등급 · USD 참고가</h2><table><thead><tr><th>등급</th><th>뿌리</th><th>USD 참고가(1팩)</th></tr></thead><tbody>';
+  AD_KIT_TIERS.forEach(function(r){ body += '<tr><td>' + esc1(r[0]) + '</td><td>' + esc1(r[1]) + '</td><td>' + esc1(r[2]) + '</td></tr>'; });
+  body += '</tbody></table><p class="note">국제 운송비·관세는 별도이며, 최종 견적은 메일 회신으로 확정합니다.</p>';
+  body += '<h2>4. 광고 카피</h2>';
+  AD_KIT_ITEMS.forEach(function(it){
+    body += '<h3>' + esc1(it.title) + '</h3><pre>' + esc1(adKitText(it.id)) + '</pre>';
+  });
+  body += '<h2>5. 집행 상태 (정직)</h2><p class="warn">' + esc1(AD_KIT_STATUS) + '</p>' +
+          '<p>국제 배송은 도착 국가의 통관·식품 수입 규정(식물검역·FDA 사전 통지 등)을 따릅니다. 사이트에는 카드 자동 결제(PG)가 아직 없어 주문은 메일 회신과 계좌 입금으로 확정합니다.</p>';
+  body += '<h2>6. 집행 순서 제안</h2><ol><li>Meta Ads Manager 캠페인(리드/메시지) → ad-hero(4:5) + EN/日本語/中文 카피</li>' +
+          '<li>Google Search 캠페인 → 위 헤드라인·설명, 표시 URL ai.phoenix-uos.com/farm/global.html</li>' +
+          '<li>LinkedIn / X B2B 글 게시 → 해외 바이어 문의 회신</li>' +
+          '<li>광고 계정 개설·예산 집행은 대표자 승인 후 진행</li></ol>';
+  const css = 'body{font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo",sans-serif;max-width:860px;margin:0 auto;padding:28px 20px 60px;color:#15181f;line-height:1.68;background:#fffdf9}' +
+    'h1{font-size:24px;letter-spacing:-.02em;margin:0 0 6px}h2{font-size:17px;margin:30px 0 10px;padding-top:14px;border-top:1px solid #e3ddd2}' +
+    'h3{font-size:13px;margin:18px 0 6px;color:#8f6208;font-family:ui-monospace,Menlo,monospace}' +
+    'p.sub{color:#59606e;font-size:13px;margin:0 0 6px}pre{background:#f6f2ea;border:1px solid #e3ddd2;border-radius:10px;padding:12px;font-size:12.5px;line-height:1.7;white-space:pre-wrap;word-break:keep-all;font-family:inherit}' +
+    'table{border-collapse:collapse;width:100%;font-size:13px}th,td{border:1px solid #e3ddd2;padding:7px 9px;text-align:left}th{background:#f6f2ea}' +
+    '.imgs{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:640px){.imgs{grid-template-columns:1fr}}' +
+    'figure{margin:0}img{width:100%;height:auto;border-radius:10px;border:1px solid #e3ddd2}figcaption{font-size:11.5px;color:#59606e;padding-top:6px}' +
+    '.note{color:#59606e;font-size:12.5px}.warn{background:#fff2ee;border:1px solid #f0cfc6;border-radius:10px;padding:12px;font-size:13px}' +
+    '@media print{body{padding:0}pre{page-break-inside:avoid}}';
+  return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+    '<title>KORYO WILD GINSENG — 해외 광고 캠페인 키트</title><style>' + css + '</style></head><body>' + body +
+    '<p class="note">이 문서는 ' + AD_KIT_URL + ' 와 ai.phoenix-uos.com/#global-marketing 에서 저장한 것입니다.</p></body></html>';
+}
+function phxAdKitSave(kind){
+  const d = new Date(), p = function(n){ return String(n).padStart(2, '0'); };
+  const stamp = '' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate());
+  if (kind === 'md'){
+    const ok = saveFile('KORYO_GLOBAL_AD_KIT_' + stamp + '.md', 'text/markdown;charset=utf-8', phxAdKitMarkdown());
+    toast(ok ? '해외 광고 키트 .md 를 저장했습니다' : '저장이 차단되었습니다 — 브라우저 다운로드 설정을 확인하세요');
+    return ok;
+  }
+  const ok2 = saveFile('KORYO_GLOBAL_AD_KIT_' + stamp + '.html', 'text/html;charset=utf-8', phxAdKitHTML());
+  toast(ok2 ? '해외 광고 키트 .html 을 저장했습니다 — 브라우저에서 열거나 인쇄하세요' : '저장이 차단되었습니다 — 브라우저 다운로드 설정을 확인하세요');
+  return ok2;
+}
+
 /* ---- AI 비서: 부서·판매 보고 ---- */
 function phxAiDepartments(){
   const all = phxDeptLoad();
@@ -4266,6 +4571,19 @@ phxKeyLoad();
     submitDept();
   });
   if (dl) dl.addEventListener('click', function(){ phxDeptDownload(); });
+
+  /* 📣 해외 광고 캠페인 키트 — 저장 · 카피 */
+  const kitMd = $('adkit-md'), kitHtml = $('adkit-html'), kitBox = $('global-marketing');
+  if (kitMd) kitMd.addEventListener('click', function(){ phxAdKitSave('md'); });
+  if (kitHtml) kitHtml.addEventListener('click', function(){ phxAdKitSave('html'); });
+  if (kitBox) kitBox.addEventListener('click', function(ev){
+    const el = ev && ev.target;
+    const b = (el && el.closest) ? el.closest('[data-adcopy]') : null;
+    if (!b) return;
+    const txt = adKitText(b.getAttribute('data-adcopy'));
+    if (!txt) return;
+    try { copyText(txt); toast('광고 카피를 복사했습니다'); } catch (e) { toast('복사하지 못했습니다 — 직접 선택해 복사하세요'); }
+  });
   if (briefBtn) briefBtn.addEventListener('click', function(){ phxAiOpen(); phxAiRun({act: 'dept'}); });
   if (grid) grid.addEventListener('click', function(ev){
     const el = ev && ev.target;
