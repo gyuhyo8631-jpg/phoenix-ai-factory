@@ -399,13 +399,19 @@ footer .mono-line{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;t
 @media (min-width:901px){ .dept-grid .dept-card[data-dept="strategy"]{grid-column:1 / -1} }
 @media (max-width:900px){ .dept-grid{grid-template-columns:1fr} }
 .dept-card{display:flex;flex-direction:column}
-.dept-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.dept-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px}
 .dept-head h3{margin:0;font-size:16px;letter-spacing:-.02em}
-.dept-head .badge{margin-left:auto}
+.dept-head .badge{margin-left:auto;align-self:flex-start;flex:none}
 .dept-head .tiny{margin:2px 0 0}
 .dept-ico{
   width:38px;height:38px;flex:none;border-radius:11px;display:grid;place-items:center;font-size:19px;line-height:1;
-  background:var(--panel2);border:1px solid var(--line)
+  background:var(--panel2);border:1px solid var(--line);margin-top:1px
+}
+@media (max-width:560px){
+  .dept-head{display:grid;grid-template-columns:38px 1fr;gap:6px 10px;align-items:start}
+  .dept-head .dept-ico{grid-row:1 / span 2}
+  .dept-head h3{font-size:15.5px}
+  .dept-head .badge{grid-column:2;margin-left:0;justify-self:start;margin-top:2px}
 }
 .dept-list{margin:6px 0 0;padding-left:17px;font-size:12.5px;line-height:1.7;color:var(--dim)}
 .dept-list li{margin:2px 0}
