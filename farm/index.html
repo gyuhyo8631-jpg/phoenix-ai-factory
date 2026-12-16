@@ -882,6 +882,7 @@ a.install{text-decoration:none;cursor:pointer}
      href="https://github.com/gyuhyo8631-jpg/phoenix-ai-factory/releases/latest/download/koryo-sanyangsam-metaverse.apk"
      rel="noopener">🤖 안드로이드 APK 받기</a>
   <a class="install" id="getglobal" data-web-only="1" href="https://ai.phoenix-uos.com/farm/global.html" rel="noopener">🌐 Global Export (EN)</a>
+  <a class="install" id="paylink" data-web-only="1" href="/pay/" rel="noopener">🧾 주문·결제</a>
 </div>
 
 <div class="controls">
@@ -4525,7 +4526,7 @@ function bizLeaseReceiptHTML(L){
   h += '<div class="biz-sum"><span>금액</span><b>'+bizWon(L.price)+bizCycleSuffix(L.cycle)+'</b></div>';
   h += '<div class="biz-sum"><span>신청자</span><b>'+escHtml(L.name)+'</b></div>';
   h += '<div class="biz-sum"><span>접수</span><b>'+escHtml(L.at)+'</b></div>';
-  h += '<p class="biz-note"><b>입금·문의 안내</b> · 신청서를 '+BIZ_MAIL+' 로 보내면 담당자가 입금 계좌와 재배 일정을 회신합니다. 신청 내역은 이 기기 장부(ssrc_biz)에 기록되었습니다.</p>';
+  h += '<p class="biz-note"><b>입금·문의 안내</b> · 신청서를 '+BIZ_MAIL+' 로 보내면 담당자가 입금 계좌와 재배 일정을 회신합니다. 신청 내역은 이 기기 장부(ssrc_biz)에 기록되었습니다. 카드·간편결제 없이 바로 주문하려면 <a href="/pay/" data-web-only="1" rel="noopener">🧾 주문·결제 페이지</a>를 쓰세요.</p>';
   return h;
 }
 function bizLeaseHTML(){
@@ -4659,7 +4660,7 @@ function bizMarketHTML(){
       h += '<button type="button" data-bact="copy" data-kind="order">📋 주문서 복사</button>';
       h += '<button type="button" class="ghost" data-bact="tab" data-tab="dash">📊 대시보드</button>';
       h += '</div>';
-      h += '<p class="biz-note"><b>입금·문의 안내</b> · 주문서를 '+BIZ_MAIL+' 로 보내면 담당자가 입금 계좌·배송 일정을 회신합니다. 실제 결제는 아직 앱에서 처리되지 않습니다.</p>';
+      h += '<p class="biz-note"><b>입금·문의 안내</b> · 주문서를 '+BIZ_MAIL+' 로 보내면 담당자가 입금 계좌·배송 일정을 회신합니다. 실제 결제는 아직 앱에서 처리되지 않습니다. 카드·간편결제 없이 바로 주문하려면 <a href="/pay/" data-web-only="1" rel="noopener">🧾 주문·결제 페이지</a>를 쓰세요.</p>';
       h += '</div>';
     }
   }

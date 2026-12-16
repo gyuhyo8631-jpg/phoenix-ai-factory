@@ -1,0 +1,1059 @@
+<!-- 생성 파일: 손으로 고치지 마세요.
+     생성기: phoenix-astra/tools/build-pay.py
+     데이터: phoenix-astra/data/pay.json (updated 2026-12-16)
+     입금 계좌: 미등록(회신 안내 표시) — 비어 있으면 '주문 접수 시 메일 회신' 안내를 표시한다. 가짜 계좌·가짜 후기·보장 문구 금지. -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07080d">
+<title>주문 · 결제 — PHOENIX AI GROUP</title>
+<meta name="description" content="AI Founder OS 디지털 파일, 고려산삼 산양삼 직거래, 싸리치 산양삼 두둑 분양·돌봄 구독, 1인 사업 AI 자동화 구축 의뢰를 한 페이지에서 주문합니다. 상품을 고르면 주문번호와 총 결제 금액이 즉시 만들어지고, 주문서를 메일로 바로 보낼 수 있습니다. 무통장 입금이며 카드 자동결제는 없습니다.">
+<meta property="og:title" content="주문 · 결제 — PHOENIX AI GROUP">
+<meta property="og:description" content="상품 선택 → 주문번호 발급 → 주문서 메일 전송. 무통장 입금 안내까지 한 화면에서.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://ai.phoenix-uos.com/pay/">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 3c2.6 5.6 1.2 8.6-1.6 11.8-3 3.4-6.9 5.9-6.9 11.4C11.5 32.3 15.3 37 20 37s8.5-4.7 8.5-10.8c0-4.2-2-6.6-4.2-9.2 0 3-1 4.8-2.6 5.8.9-4.6-.7-8.4-2.1-10.6C18 9.4 20.6 6.6 20 3z' fill='%23ff7a45'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#07080d; --bg2:#0a0c13; --panel:rgba(255,255,255,.035); --panel2:rgba(255,255,255,.065);
+  --line:rgba(255,255,255,.10); --line2:rgba(255,255,255,.20);
+  --ink:#eef1f7; --dim:#9aa3b6; --dim2:#6c768c;
+  --ember:#ff7a45; --flame:#ffb27a; --cyan:#5be7d4; --gold:#ffcf73; --violet:#b892ff;
+  --ok:#5ad68b; --bad:#ff7070;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Segoe UI",system-ui,sans-serif;
+  --radius:18px; --maxw:1060px;
+}
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#faf8f4; --bg2:#fffdf9; --panel:#fffdf9; --panel2:#f2ece2;
+    --line:rgba(20,23,31,.13); --line2:rgba(20,23,31,.26);
+    --ink:#15181f; --dim:#59606e; --dim2:#828896;
+    --ember:#c9481a; --flame:#a13a11; --cyan:#0b8b7f; --gold:#8f6208; --violet:#6b45c8;
+    --ok:#1c8552; --bad:#bf3327;
+  }
+  body::before{opacity:.55}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:74px}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink); font-family:var(--sans);
+  font-size:16px; line-height:1.62; letter-spacing:-0.012em;
+  min-height:100vh; overflow-x:hidden;
+  word-break:keep-all; -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
+  background:
+    radial-gradient(900px 520px at 86% -8%, rgba(184,146,255,.20), transparent 62%),
+    radial-gradient(760px 460px at -8% 4%, rgba(91,231,212,.12), transparent 60%),
+    radial-gradient(700px 500px at 50% 120%, rgba(255,122,69,.10), transparent 65%);
+}
+body::after{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.20;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:52px 52px;
+  -webkit-mask-image:radial-gradient(circle at 50% 0%, #000 0%, transparent 62%);
+  mask-image:radial-gradient(circle at 50% 0%, #000 0%, transparent 62%);
+}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+@media (max-width:600px){ .wrap{padding:0 16px} }
+
+/* ---------- nav ---------- */
+.nav{
+  position:sticky; top:0; z-index:60;
+  background:color-mix(in srgb, var(--bg) 82%, transparent);
+  -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+}
+.nav-in{display:flex;align-items:center;gap:14px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex:none}
+.mark{width:30px;height:30px;flex:none}
+.brand-name{font-weight:800;font-size:15px;letter-spacing:.02em;white-space:nowrap;line-height:1.15}
+.brand-sub{font-family:var(--mono);font-size:9px;color:var(--dim2);letter-spacing:.16em;text-transform:uppercase;display:block;line-height:1.1}
+.nav-links{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{
+  text-decoration:none;color:var(--dim);font-size:12.5px;font-weight:600;
+  padding:8px 9px;border-radius:9px;white-space:nowrap;transition:.15s
+}
+.nav-links a:hover{color:var(--ink);background:var(--panel2)}
+.nav-cta{
+  flex:none;text-decoration:none;font-size:12.5px;font-weight:800;padding:9px 14px;border-radius:999px;
+  background:linear-gradient(135deg,var(--flame),var(--ember));color:#180a03;
+  box-shadow:0 6px 18px rgba(255,122,69,.26)
+}
+@media (prefers-color-scheme: light){ .nav-cta{color:#fff} }
+@media (max-width:860px){ .nav-links{display:none} }
+@media (max-width:520px){ .nav-cta{display:none} }
+
+/* ---------- 공통 ---------- */
+section{scroll-margin-top:70px}
+.sec{padding:46px 0 8px}
+.sec-head{margin-bottom:20px;max-width:66ch}
+.kicker{
+  display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10.5px;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--violet);
+  border:1px solid var(--line);background:var(--panel);padding:5px 10px;border-radius:999px;margin-bottom:12px
+}
+h1,h2,h3,h4{margin:0}
+h1{font-size:clamp(27px,5vw,46px);line-height:1.14;letter-spacing:-.035em;font-weight:850}
+h2{font-size:clamp(20px,3vw,28px);line-height:1.28;letter-spacing:-.028em;font-weight:820}
+h3{font-size:16.5px;font-weight:750;letter-spacing:-.02em}
+.lead{color:var(--dim);font-size:15.5px;margin:12px 0 0;max-width:64ch}
+.dim{color:var(--dim)}
+.tiny{font-size:12.5px;color:var(--dim2);line-height:1.65}
+.mono{font-family:var(--mono);letter-spacing:-.02em}
+a{color:var(--cyan)}
+.card{
+  border:1px solid var(--line);border-radius:var(--radius);padding:20px;
+  background:var(--panel)
+}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  text-decoration:none;cursor:pointer;font-family:inherit;font-size:14px;font-weight:750;
+  padding:12px 17px;border-radius:12px;border:1px solid var(--line2);
+  background:var(--panel2);color:var(--ink);transition:.15s
+}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:scale(.995)}
+.btn.primary{
+  border:0;background:linear-gradient(135deg,var(--flame),var(--ember));color:#180a03;
+  box-shadow:0 8px 22px rgba(255,122,69,.26)
+}
+@media (prefers-color-scheme: light){ .btn.primary{color:#fff} }
+.btn.ghost{background:transparent}
+.btn.block{width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.badge{
+  display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10.5px;
+  letter-spacing:.04em;padding:4px 9px;border-radius:999px;
+  border:1px solid var(--line);color:var(--dim);background:var(--panel)
+}
+.badge.hot{color:var(--gold);border-color:rgba(255,207,115,.32);background:rgba(255,207,115,.10)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{
+  display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--dim);
+  border:1px solid var(--line);background:var(--panel);padding:6px 11px;border-radius:999px
+}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);flex:none}
+.hr{height:1px;background:var(--line);margin:30px 0}
+
+/* ---------- hero ---------- */
+.hero{padding:34px 0 6px}
+.hero h1 .fire{color:var(--ember)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+
+/* ---------- 상품 카드 ---------- */
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:760px){ .pgrid{grid-template-columns:1fr} }
+.pcard{display:flex;flex-direction:column;gap:12px;position:relative}
+.pcard .phead{display:flex;align-items:flex-start;gap:12px}
+.pico{
+  width:42px;height:42px;flex:none;border-radius:12px;display:grid;place-items:center;
+  font-size:21px;line-height:1;background:var(--panel2);border:1px solid var(--line)
+}
+.pcard h3{line-height:1.35}
+.pcard .pbadge{margin-top:4px}
+.pprice{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.pprice b{font-size:20px;font-weight:850;letter-spacing:-.03em}
+.pprice .pn{font-size:12px;color:var(--dim2)}
+.poptions{display:flex;flex-direction:column;gap:4px;margin:0;padding:0;list-style:none}
+.poptions li{
+  display:flex;justify-content:space-between;gap:10px;font-size:13px;
+  border-bottom:1px dashed var(--line);padding:5px 0
+}
+.poptions li:last-child{border-bottom:0}
+.poptions b{font-family:var(--mono);font-size:12.5px;font-weight:700;white-space:nowrap}
+.pinc{margin:0;padding-left:18px;font-size:13px;color:var(--dim)}
+.pinc li{margin:3px 0}
+.pcard .foot{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+details.pwarn{border-top:1px solid var(--line);padding-top:10px}
+details.pwarn summary{cursor:pointer;font-size:12.5px;color:var(--dim);font-weight:700}
+details.pwarn ul{margin:8px 0 0;padding-left:18px;font-size:12.5px;color:var(--dim2)}
+details.pwarn li{margin:4px 0}
+
+/* ---------- 주문서 ---------- */
+.order-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:16px;align-items:start}
+@media (max-width:860px){ .order-grid{grid-template-columns:1fr} }
+.field{margin-bottom:13px}
+.field label{display:block;font-size:12.5px;font-weight:750;margin-bottom:6px;color:var(--ink)}
+.field label i{font-style:normal;font-weight:400;color:var(--dim2)}
+.field input,.field select,.field textarea{
+  width:100%;padding:11px 12px;border-radius:11px;border:1px solid var(--line);
+  background:var(--bg2);color:var(--ink);font-family:inherit;font-size:14px
+}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid rgba(91,231,212,.35);outline-offset:1px}
+.field textarea{resize:vertical;min-height:76px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:480px){ .two{grid-template-columns:1fr} }
+.total-row{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  border:1px solid var(--line);border-radius:13px;padding:13px 15px;background:var(--bg2);margin:4px 0 14px
+}
+.total-row .k{font-size:12.5px;color:var(--dim);font-weight:700}
+.total-row .v{font-size:21px;font-weight:850;letter-spacing:-.03em}
+
+/* ---------- 주문서 결과 ---------- */
+#ticket[hidden]{display:none}
+#ticket{border-color:rgba(91,231,212,.34);background:linear-gradient(150deg,rgba(91,231,212,.09),var(--panel) 60%)}
+.tk-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tk-no{font-family:var(--mono);font-size:clamp(19px,4.4vw,25px);font-weight:800;letter-spacing:.01em;color:var(--cyan)}
+.tk-time{font-size:11.5px;color:var(--dim2);font-family:var(--mono)}
+.tk-table{width:100%;border-collapse:collapse;margin:14px 0 0;font-size:13.5px}
+.tk-table th,.tk-table td{padding:8px 0;border-bottom:1px dashed var(--line);text-align:left;vertical-align:top}
+.tk-table th{width:38%;color:var(--dim2);font-weight:600}
+.tk-table td b{font-weight:750}
+.tk-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.deposit{
+  margin-top:14px;border:1px solid rgba(255,207,115,.34);border-radius:13px;
+  background:rgba(255,207,115,.09);padding:13px 15px
+}
+.deposit .dk{
+  display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:5px
+}
+.deposit p{margin:0;font-size:13.5px;color:var(--ink);font-weight:650}
+.deposit .sub{margin-top:6px;font-size:12px;color:var(--dim);font-weight:400;line-height:1.6}
+.acct{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin-top:8px;font-size:13.5px}
+.acct dt{color:var(--dim2);font-size:12.5px}
+.acct dd{margin:0;font-family:var(--mono);font-weight:700}
+.copybox{position:fixed;left:-9999px;top:0}
+
+/* ---------- 안내 ---------- */
+.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{
+  position:relative;padding:10px 0 10px 0;border-bottom:1px dashed var(--line);font-size:14px;color:var(--dim)
+}
+.steps li:last-child{border-bottom:0}
+.note{
+  border-left:3px solid var(--line2);padding:2px 0 2px 14px;font-size:13px;color:var(--dim);margin:12px 0 0
+}
+.note.warn{border-left-color:rgba(255,207,115,.5);color:var(--dim)}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}
+.tbl th,.tbl td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{color:var(--dim2);font-size:12.5px;font-weight:600;white-space:nowrap}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:13px}
+footer{padding:44px 0 40px;margin-top:26px;border-top:1px solid var(--line)}
+.flinks{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px}
+.flinks a{color:var(--dim);text-decoration:none}
+.flinks a:hover{color:var(--ink)}
+@media print{
+  body::before,body::after,.nav,.hero-actions,.btn{display:none!important}
+  body{background:#fff;color:#111}
+  .card{border-color:#ccc}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="https://ai.phoenix-uos.com/" aria-label="PHOENIX AI GROUP 홈">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+        <defs><linearGradient id="fg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ff7a45"/><stop offset="1" stop-color="#ffcf73"/></linearGradient></defs>
+        <path d="M20 3c2.6 5.6 1.2 8.6-1.6 11.8-3 3.4-6.9 5.9-6.9 11.4C11.5 32.3 15.3 37 20 37s8.5-4.7 8.5-10.8c0-4.2-2-6.6-4.2-9.2 0 3-1 4.8-2.6 5.8.9-4.6-.7-8.4-2.1-10.6C18 9.4 20.6 6.6 20 3z" fill="url(#fg)"/>
+        <circle cx="20" cy="27" r="3.4" fill="#07080d" opacity=".55"/>
+      </svg>
+      <span class="brand-txt"><span class="brand-name">PHOENIX AI GROUP</span><span class="brand-sub">Order &amp; payment</span></span>
+    </a>
+    <nav class="nav-links" aria-label="이 페이지의 섹션">
+      <a href="#products">상품 4종</a>
+      <a href="#order">주문서 작성</a>
+      <a href="#deposit">입금 안내</a>
+      <a href="#policy">환불·개인정보</a>
+      <a href="/tools/">🧰 AI 툴 추천</a>
+      <a href="/farm/">🌿 산양삼 농장</a>
+      <a href="/">홈</a>
+    </nav>
+    <a class="nav-cta" href="#order">주문서 만들기</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="kicker"><span class="dot"></span>ORDER · 2026-12-16</span>
+      <h1>고르고, <span class="fire">주문서를 만들고</span>,<br>메일로 보내면 끝.</h1>
+      <p class="lead">
+        네 가지 상품을 이 한 페이지에서 주문합니다. 상품과 수량을 고르면 <b>주문번호(PHX-…)</b>와
+        <b>총 결제 금액</b>이 바로 만들어지고, 그 주문서를 <b>메일로 한 번에</b> 보낼 수 있습니다.
+        결제는 무통장 입금이고, 카드 자동결제는 붙이지 않았습니다.
+      </p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#order">주문서 작성하기 →</a>
+        <a class="btn" href="#products">상품·가격 보기</a>
+        <a class="btn ghost" href="#deposit">입금 안내 보기</a>
+      </div>
+      <div class="chips">
+        <span class="chip"><span class="dot"></span>상품 4종</span>
+        <span class="chip"><span class="dot"></span>주문번호 즉시 발급</span>
+        <span class="chip"><span class="dot"></span>무통장 입금</span>
+        <span class="chip"><span class="dot"></span>카드 자동결제 없음</span>
+        <span class="chip"><span class="dot"></span>사람이 확인 후 처리</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 상품 4종 ================= -->
+  <section class="sec" id="products">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">01 · 상품</span>
+        <h2>담을 수 있는 상품은 네 가지입니다</h2>
+        <p class="lead">가격과 조건은 아래 카드에 그대로 적었습니다. 카드의 버튼을 누르면 그 상품으로 주문서가 채워집니다.</p>
+      </div>
+      <div class="pgrid">
+        <article class="card pcard" id="product-ai-founder-os">
+          <div class="phead">
+            <span class="pico" aria-hidden="true">📦</span>
+            <div>
+              <h3>AI Founder OS 풀 패키지 (디지털 파일)</h3>
+              <p class="pbadge"><span class="badge hot">디지털 파일</span></p>
+            </div>
+          </div>
+          <div class="pprice"><b>24,000원</b><span class="pn">약 $17 상당 (해외 판매가 $17)</span></div>
+          <p class="tiny">1인 사업의 숫자를 한 파일에서 관리하는 MRR 트래커와, 바로 쓰는 AI 프롬프트 모음입니다. 결제 후 사람이 확인하고 파일을 보내는 상품입니다.</p>
+          <ul class="pinc">
+            <li>9시트·수식 394개 MRR 트래커 (.xlsx) — 매출·구독·이탈·현금흐름 시트</li>
+            <li>프롬프트 55개 PDF (A4 30쪽) — 사업계획·제안·랜딩·이메일 문구</li>
+            <li>노션에 붙여 넣는 마크다운 원본</li>
+            <li>표지·썸네일 이미지와 영문 판매문, 한국어 사용 가이드</li>
+            <li>전체 압축 파일 228.5KB (AI_Founder_OS_Toolkit_v1.zip)</li>
+          </ul>
+          <div class="foot">
+            <p class="tiny"><b>전달</b> · 입금 확인 후 1영업일 이내 gyuhyo8631@gmail.com 메일로 압축 파일 다운로드 링크를 보냅니다.</p>
+            <details class="pwarn">
+              <summary>주문 전에 확인할 것</summary>
+              <ul>
+                <li>실행에 엑셀(또는 Numbers·구글 스프레드시트)과 PDF 뷰어가 필요합니다.</li>
+                <li>수익을 보장하는 자료가 아닙니다. 숫자를 관리하는 도구와 문구 모음입니다.</li>
+              </ul>
+            </details>
+            <button class="btn primary block" type="button" data-pick="ai-founder-os">이 상품으로 주문서 작성 →</button>
+          </div>
+        </article>
+        <article class="card pcard" id="product-sanyangsam-direct">
+          <div class="phead">
+            <span class="pico" aria-hidden="true">🌿</span>
+            <div>
+              <h3>고려산삼영농조합 산양삼 직거래</h3>
+              <p class="pbadge"><span class="badge hot">농장 직거래</span></p>
+            </div>
+          </div>
+          <div class="pprice"><b>320,000원부터</b><span class="pn">근수별 고정가 · 배송비는 주문 회신 시 안내</span></div>
+          <p class="tiny">강원특별자치도 원주시 신림면 싸리치길 122, 표고 약 480~646m 농장에서 재배한 산양삼을 조합이 직접 보냅니다. 중량·등급·수확 시기는 주문 회신에서 확정합니다.</p>
+          <ul class="poptions" aria-label="옵션과 가격">
+            <li><span>5년근 실속 세트</span><b>320,000원</b></li>
+            <li><span>7년근 선물용 세트</span><b>450,000원</b></li>
+            <li><span>10년근+ 산신령 특품</span><b>800,000원</b></li>
+          </ul>
+          <ul class="pinc">
+            <li>농장(싸리치길 122) 재배 · 조합 직거래</li>
+            <li>근수별 세트 단위 판매 — 5년근 320,000원 / 7년근 450,000원 / 10년근+ 800,000원</li>
+            <li>수확·손질 상태와 발송 일정을 회신 메일로 먼저 안내</li>
+            <li>두둑별 재배 이력은 메타버스 사업장(/farm/)에서 확인</li>
+          </ul>
+          <div class="foot">
+            <p class="tiny"><b>전달</b> · 입금 확인 후 수확·손질 일정을 회신하고, 발송 시 운송장 번호를 메일로 보냅니다.</p>
+            <details class="pwarn">
+              <summary>주문 전에 확인할 것</summary>
+              <ul>
+                <li>산양삼은 농산물이라 수확 시기·재고에 따라 발송일이 달라집니다. 재고가 없으면 먼저 알리고 일정을 협의합니다.</li>
+                <li>중량(그램)과 등급은 세트마다 다를 수 있어, 결제 전에 회신 메일에서 확정합니다.</li>
+                <li>건강기능식품이 아닌 농산물입니다. 질병 치료·예방 효능을 주장하지 않습니다.</li>
+              </ul>
+            </details>
+            <button class="btn primary block" type="button" data-pick="sanyangsam-direct">이 상품으로 주문서 작성 →</button>
+          </div>
+        </article>
+        <article class="card pcard" id="product-sanyangsam-lease">
+          <div class="phead">
+            <span class="pico" aria-hidden="true">🌱</span>
+            <div>
+              <h3>싸리치 산양삼 두둑 분양·돌봄 구독</h3>
+              <p class="pbadge"><span class="badge hot">분양 · 구독</span></p>
+            </div>
+          </div>
+          <div class="pprice"><b>29,000원부터</b><span class="pn">분양 1회 결제 · 돌봄 구독은 월 단위</span></div>
+          <p class="tiny">메타버스 농장의 두둑 한 칸을 분양받아 1년 동안 농장이 재배하고, 수확기에 분양 수량을 인도합니다. 돌봄 구독은 매월 재배 현황과 두둑 관리 기록을 받습니다.</p>
+          <ul class="poptions" aria-label="옵션과 가격">
+            <li><span>3년근 두둑 분양 (1회, 1년 재배 후 인도)</span><b>150,000원</b></li>
+            <li><span>월 돌봄 구독 (매월)</span><b>29,000원</b></li>
+          </ul>
+          <ul class="pinc">
+            <li>40개 두둑 중 분양 가능한 두둑 선택 · 내 이름으로 소유 잠금</li>
+            <li>두둑별 재배 인증서 파일 저장 (조합 발급)</li>
+            <li>돌봄 구독: 매월 두둑 상태·생육 기록과 사진 안내</li>
+            <li>수확기 분양 수량 인도 (3년근 분양 기준)</li>
+          </ul>
+          <div class="foot">
+            <p class="tiny"><b>전달</b> · 입금 확인 후 두둑 번호를 배정하고, 분양 확인서와 재배 일정을 메일로 보냅니다.</p>
+            <details class="pwarn">
+              <summary>주문 전에 확인할 것</summary>
+              <ul>
+                <li>분양은 농산물 재배 계약입니다. 흉작·기상 피해로 인도 수량이 줄면 그 사실과 대체 방안을 먼저 알립니다.</li>
+                <li>돌봄 구독은 재배 대행과 기록 제공이며, 수확물 인도는 분양 상품에만 포함됩니다.</li>
+                <li>두둑은 40개 한정입니다. 이미 심겨 있는 두둑은 분양할 수 없습니다.</li>
+              </ul>
+            </details>
+            <button class="btn primary block" type="button" data-pick="sanyangsam-lease">이 상품으로 주문서 작성 →</button>
+          </div>
+        </article>
+        <article class="card pcard" id="product-automation-build">
+          <div class="phead">
+            <span class="pico" aria-hidden="true">🛠️</span>
+            <div>
+              <h3>1인 사업 AI 자동화·퍼널 구축 의뢰</h3>
+              <p class="pbadge"><span class="badge hot">상담 후 견적</span></p>
+            </div>
+          </div>
+          <div class="pprice"><b>상담 후 견적</b><span class="pn">상담 후 견적 · 이 주문서는 문의 접수</span></div>
+          <p class="tiny">매일 손으로 하던 발행·주문 접수·회신을 자동으로 돌아가게 만듭니다. 범위와 기간을 상담으로 정하고 견적을 보낸 뒤 시작합니다.</p>
+          <ul class="poptions" aria-label="옵션과 가격">
+            <li><span>랜딩·이메일·결제 퍼널 1개 구축</span><b>상담 후 견적</b></li>
+            <li><span>쇼츠·블로그 자동 발행 파이프라인</span><b>상담 후 견적</b></li>
+            <li><span>주문·문의 자동 접수·회신 자동화</span><b>상담 후 견적</b></li>
+          </ul>
+          <ul class="pinc">
+            <li>현재 업무 확인 → 자동화할 3가지 선정</li>
+            <li>구축·시험 운전 → 인수인계 문서와 실행 로그</li>
+            <li>1개월 무상 수정 (구축 범위 안)</li>
+            <li>쓰는 툴은 무료 플랜부터 — 결제 전에 확인</li>
+          </ul>
+          <div class="foot">
+            <p class="tiny"><b>전달</b> · 주문서를 받으면 2영업일 안에 상담 가능한 시간을 메일로 제안합니다. 견적 확정 전에는 어떤 비용도 청구하지 않습니다.</p>
+            <details class="pwarn">
+              <summary>주문 전에 확인할 것</summary>
+              <ul>
+                <li>이 상품은 결제가 아니라 문의 접수입니다. 견적과 일정을 확정한 뒤에만 입금을 안내합니다.</li>
+                <li>결과(매출·구독자 수)를 보장하지 않습니다. 만드는 것은 자동화 장치입니다.</li>
+              </ul>
+            </details>
+            <button class="btn primary block" type="button" data-pick="automation-build">이 상품으로 주문서 작성 →</button>
+          </div>
+        </article>
+      </div>
+      <p class="tiny" style="margin-top:14px">
+        가격·재고·일정은 2026년 12월 기준이며, 농산물(산양삼·분양)은 수확 시기와 재고에 따라 발송 일정이 달라집니다.
+        결제 전에 회신 메일에서 최종 금액과 일정을 먼저 확인하세요.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= 주문서 ================= -->
+  <section class="sec" id="order">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">02 · 주문서 작성</span>
+        <h2>주문서를 만들면 주문번호와 총액이 바로 나옵니다</h2>
+        <p class="lead">서버에 저장하지 않습니다. 입력한 내용은 이 화면에서만 쓰이고, 메일로 보내야 접수가 됩니다.</p>
+      </div>
+
+      <div class="order-grid">
+        <!-- 입력 -->
+        <div class="card">
+          <div class="field">
+            <label for="fProduct">상품 선택</label>
+            <select id="fProduct"></select>
+          </div>
+          <div class="field" id="fOptionWrap">
+            <label for="fOption">옵션 <i>(근수·분양 종류)</i></label>
+            <select id="fOption"></select>
+          </div>
+          <div class="field">
+            <label for="fQty">수량</label>
+            <input id="fQty" type="number" value="1" min="1" max="99" step="1" inputmode="numeric">
+          </div>
+          <div class="two">
+            <div class="field">
+              <label for="fName">주문자 이름</label>
+              <input id="fName" type="text" placeholder="홍길동" maxlength="40" autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="fPhone">연락처</label>
+              <input id="fPhone" type="tel" placeholder="010-0000-0000" maxlength="30" autocomplete="tel">
+            </div>
+          </div>
+          <div class="field">
+            <label for="fEmail">이메일 <i>(회신 받을 주소)</i></label>
+            <input id="fEmail" type="email" placeholder="name@example.com" maxlength="80" autocomplete="email">
+          </div>
+          <div class="field">
+            <label for="fMemo">요청사항 <i>(선택)</i></label>
+            <textarea id="fMemo" maxlength="300" placeholder="발송 희망 시기, 문의 내용 등"></textarea>
+          </div>
+
+          <div class="total-row">
+            <span class="k">총 결제 금액</span>
+            <span class="v" id="fTotal">—</span>
+          </div>
+          <p class="tiny" id="fPriceLine" style="margin:-6px 0 12px"></p>
+          <button class="btn primary block" id="fMake" type="button">주문서 만들기 · 주문번호 발급</button>
+          <p class="tiny" style="margin-top:10px">결제 버튼이 아닙니다. 주문서를 만든 뒤 메일로 보내야 접수됩니다.</p>
+        </div>
+
+        <!-- 결과 -->
+        <div class="card" id="ticket" hidden aria-live="polite">
+          <div class="tk-top">
+            <div>
+              <span class="badge hot" style="margin-bottom:8px">주문서 발급 완료</span>
+              <div class="tk-no" id="tkNo">PHX-00000000-0000</div>
+              <div class="tk-time" id="tkTime"></div>
+            </div>
+          </div>
+          <table class="tk-table">
+            <tr><th>상품</th><td id="tkProduct"></td></tr>
+            <tr><th>옵션</th><td id="tkOption"></td></tr>
+            <tr><th>수량</th><td id="tkQty"></td></tr>
+            <tr><th>결제 금액</th><td><b id="tkTotal"></b></td></tr>
+            <tr><th>주문자</th><td id="tkBuyer"></td></tr>
+            <tr><th>연락처</th><td id="tkPhone"></td></tr>
+            <tr><th>이메일</th><td id="tkEmail"></td></tr>
+          </table>
+
+          <div class="deposit" id="tkDeposit">
+            <span class="dk">무통장 입금 안내</span>
+            <p>입금 계좌는 주문 접수 시 gyuhyo8631@gmail.com 안내 메일로 즉시 회신됩니다</p>
+            <p class="sub" id="tkDepositSub"></p>
+          </div>
+
+          <div class="tk-actions">
+            <a class="btn primary" id="tkMail" href="#">📧 이 주문서 메일로 보내기</a>
+            <button class="btn" id="tkCopy" type="button">📋 주문서 복사</button>
+            <button class="btn ghost" id="tkReset" type="button">다시 만들기</button>
+          </div>
+          <p class="tiny" style="margin-top:10px">
+            메일 앱이 열리지 않으면 <b>주문서 복사</b>로 내용을 복사해 <a href="mailto:gyuhyo8631@gmail.com">gyuhyo8631@gmail.com</a> 로 보내 주세요.
+          </p>
+        </div>
+
+        <!-- 결과 전 안내 -->
+        <div class="card" id="ticketHelp">
+          <h3 style="margin-bottom:8px">이렇게 진행됩니다</h3>
+          <ol class="steps">
+            <li>① 상품·수량을 고르고 주문서를 만듭니다. 주문번호가 바로 발급됩니다.</li>
+            <li>② 주문서를 메일로 보냅니다(버튼 한 번). 화면의 주문서를 복사해 문자로 보내도 됩니다.</li>
+            <li>③ 회신 메일로 입금 계좌와 최종 금액을 받습니다.</li>
+            <li>④ 입금이 확인되면 디지털 파일은 메일로, 산양삼·분양 상품은 일정 안내와 함께 처리됩니다.</li>
+          </ol>
+          <p class="note">입금 전에 금액·일정을 먼저 확인하고 싶으시면, 주문서의 요청사항에 그대로 적어 보내 주세요.</p>
+        </div>
+      </div>
+      <textarea class="copybox" id="copyArea" readonly aria-hidden="true" tabindex="-1"></textarea>
+    </div>
+  </section>
+
+  <!-- ================= 입금 안내 ================= -->
+  <section class="sec" id="deposit">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">03 · 입금</span>
+        <h2>무통장 입금 — 계좌는 주문 회신으로</h2>
+      </div>
+      <div class="card">
+        <div class="deposit" style="margin-top:0">
+          <span class="dk">입금 계좌</span>
+          <p>입금 계좌는 주문 접수 시 gyuhyo8631@gmail.com 안내 메일로 즉시 회신됩니다</p>
+          <p class="sub">대표자 계좌를 이 페이지에 아직 넣지 않았습니다. 주문서를 메일로 보내면 담당자가 계좌와 입금 금액을 회신하고, 입금이 확인된 뒤 파일·상품을 보냅니다.</p>
+        </div>
+        <p class="note warn" style="margin-top:14px">이 페이지는 카드 결제(PG)를 붙이지 않았습니다. 자동 결제·자동 승인은 없고, 모든 주문은 사람이 확인한 뒤 진행합니다. 결제 전에 금액·일정·환불 조건을 회신 메일에서 먼저 확인하세요.</p>
+        <div class="hr"></div>
+        <div class="sec-head" style="margin-bottom:8px">
+          <h3>주문 → 입금 → 전달 흐름</h3>
+        </div>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>단계</th><th>무엇이 일어나나</th><th>누가</th></tr></thead>
+            <tbody>
+              <tr><td>1. 주문서 생성</td><td>이 화면에서 주문번호·총액이 만들어집니다(저장 없음)</td><td>고객(브라우저)</td></tr>
+              <tr><td>2. 메일 발송</td><td>주문서가 gyuhyo8631@gmail.com 로 접수됩니다</td><td>고객</td></tr>
+              <tr><td>3. 회신</td><td>입금 계좌·최종 금액(배송비 포함)·일정을 회신합니다</td><td>판매자</td></tr>
+              <tr><td>4. 입금</td><td>회신받은 계좌로 입금합니다</td><td>고객</td></tr>
+              <tr><td>5. 전달</td><td>디지털 파일은 메일로, 산양삼·분양은 일정 안내와 함께 처리</td><td>판매자</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 환불·개인정보 ================= -->
+  <section class="sec" id="policy">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">04 · 조건</span>
+        <h2>환불·세금·개인정보</h2>
+      </div>
+      <div class="pgrid">
+        <div class="card">
+          <h3>환불</h3>
+          <p class="tiny" style="margin-top:8px">디지털 파일은 다운로드 링크를 받은 뒤에는 환불하지 않습니다(파일 특성). 산양삼·분양 상품의 교환·환불 조건은 주문 회신 메일과 상품 안내에 함께 적습니다.</p>
+        </div>
+        <div class="card">
+          <h3>금액과 세금</h3>
+          <p class="tiny" style="margin-top:8px">표시 금액은 부가세를 따로 더하지 않은 판매가입니다. 사업자등록·세금계산서 발행 여부는 주문 회신 때 확인해 드립니다.</p>
+        </div>
+        <div class="card">
+          <h3>개인정보</h3>
+          <p class="tiny" style="margin-top:8px">
+            주문서에 적은 이름·연락처·이메일은 이 페이지에 저장되지 않습니다(서버·쿠키·localStorage 모두 사용하지 않습니다).
+            고객이 메일로 보낸 내용만 판매자의 메일함에 남고, 주문 처리와 회신 목적으로만 씁니다.
+            처리 완료 후 삭제를 원하시면 같은 메일에 회신해 주세요.
+          </p>
+        </div>
+        <div class="card">
+          <h3>문의</h3>
+          <p class="tiny" style="margin-top:8px">
+            주문·상품 문의: <a href="mailto:gyuhyo8631@gmail.com">gyuhyo8631@gmail.com</a><br>
+            상품 소개: <a href="/tools/">AI 툴 추천</a> · <a href="/farm/">싸리치 산양삼 메타버스</a><br>
+            회사 소개: <a href="/">PHOENIX AI GROUP</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="flinks">
+        <a href="/">PHOENIX AI GROUP</a>
+        <a href="/tools/">AI 툴 추천</a>
+        <a href="/farm/">산양삼 농장</a>
+        <a href="#order">주문서</a>
+        <a href="mailto:gyuhyo8631@gmail.com">gyuhyo8631@gmail.com</a>
+      </div>
+      <p class="tiny" style="margin-top:12px">
+        PHOENIX AI GROUP · 대표 김규효 · gyuhyo8631@gmail.com<br>
+        이 페이지는 카드 자동결제(PG)를 쓰지 않습니다. 표시 가격은 2026-12-16 기준이며, 결제 전 회신 메일에서 최종 조건을 확인합니다.
+      </p>
+    </div>
+  </footer>
+</main>
+
+<script type="application/json" id="payData">{
+  "version": 1,
+  "updated": "2026-12-16",
+  "note": "통합 주문·결제 허브(https://ai.phoenix-uos.com/pay/)의 단일 데이터 파일. 상품·가격·안내 문구는 여기서만 고치고 'python3 phoenix-astra/tools/build-pay.py' 로 페이지를 다시 만든 뒤 푸시한다. payment.bank 의 세 칸(bankName·accountNumber·accountHolder)을 모두 채우면 입금 계좌 박스가 실제 계좌로 바뀌고, 비어 있으면 '입금 계좌는 주문 접수 시 메일로 회신' 안내가 그대로 표시된다. 확인하지 않은 가격·계좌·재고를 넣지 않는다.",
+  "shop": {
+    "name": "PHOENIX AI GROUP",
+    "owner": "김규효",
+    "email": "gyuhyo8631@gmail.com",
+    "siteUrl": "https://ai.phoenix-uos.com/",
+    "toolsUrl": "https://ai.phoenix-uos.com/tools/",
+    "farmUrl": "https://ai.phoenix-uos.com/farm/",
+    "orderPrefix": "PHX",
+    "orderNote": "주문번호는 이 브라우저에서 바로 만들어집니다(서버 저장 없음). 메일로 보내야 접수가 완료됩니다."
+  },
+  "payment": {
+    "method": "무통장 입금",
+    "bank": {
+      "bankName": "",
+      "accountNumber": "",
+      "accountHolder": ""
+    },
+    "pendingLine": "입금 계좌는 주문 접수 시 gyuhyo8631@gmail.com 안내 메일로 즉시 회신됩니다",
+    "pendingDetail": "대표자 계좌를 이 페이지에 아직 넣지 않았습니다. 주문서를 메일로 보내면 담당자가 계좌와 입금 금액을 회신하고, 입금이 확인된 뒤 파일·상품을 보냅니다.",
+    "steps": [
+      "① 상품·수량을 고르고 주문서를 만듭니다. 주문번호가 바로 발급됩니다.",
+      "② 주문서를 메일로 보냅니다(버튼 한 번). 화면의 주문서를 복사해 문자로 보내도 됩니다.",
+      "③ 회신 메일로 입금 계좌와 최종 금액을 받습니다.",
+      "④ 입금이 확인되면 디지털 파일은 메일로, 산양삼·분양 상품은 일정 안내와 함께 처리됩니다."
+    ],
+    "honesty": "이 페이지는 카드 결제(PG)를 붙이지 않았습니다. 자동 결제·자동 승인은 없고, 모든 주문은 사람이 확인한 뒤 진행합니다. 결제 전에 금액·일정·환불 조건을 회신 메일에서 먼저 확인하세요.",
+    "refund": "디지털 파일은 다운로드 링크를 받은 뒤에는 환불하지 않습니다(파일 특성). 산양삼·분양 상품의 교환·환불 조건은 주문 회신 메일과 상품 안내에 함께 적습니다.",
+    "tax": "표시 금액은 부가세를 따로 더하지 않은 판매가입니다. 사업자등록·세금계산서 발행 여부는 주문 회신 때 확인해 드립니다."
+  },
+  "products": [
+    {
+      "id": "ai-founder-os",
+      "rank": 1,
+      "kind": "digital",
+      "emoji": "📦",
+      "name": "AI Founder OS 풀 패키지 (디지털 파일)",
+      "shortName": "AI Founder OS 풀 패키지",
+      "badge": "디지털 파일",
+      "price": 24000,
+      "priceNote": "약 $17 상당 (해외 판매가 $17)",
+      "unit": "세트",
+      "options": [],
+      "summary": "1인 사업의 숫자를 한 파일에서 관리하는 MRR 트래커와, 바로 쓰는 AI 프롬프트 모음입니다. 결제 후 사람이 확인하고 파일을 보내는 상품입니다.",
+      "includes": [
+        "9시트·수식 394개 MRR 트래커 (.xlsx) — 매출·구독·이탈·현금흐름 시트",
+        "프롬프트 55개 PDF (A4 30쪽) — 사업계획·제안·랜딩·이메일 문구",
+        "노션에 붙여 넣는 마크다운 원본",
+        "표지·썸네일 이미지와 영문 판매문, 한국어 사용 가이드",
+        "전체 압축 파일 228.5KB (AI_Founder_OS_Toolkit_v1.zip)"
+      ],
+      "delivery": "입금 확인 후 1영업일 이내 gyuhyo8631@gmail.com 메일로 압축 파일 다운로드 링크를 보냅니다.",
+      "cautions": [
+        "실행에 엑셀(또는 Numbers·구글 스프레드시트)과 PDF 뷰어가 필요합니다.",
+        "수익을 보장하는 자료가 아닙니다. 숫자를 관리하는 도구와 문구 모음입니다."
+      ]
+    },
+    {
+      "id": "sanyangsam-direct",
+      "rank": 2,
+      "kind": "goods",
+      "emoji": "🌿",
+      "name": "고려산삼영농조합 산양삼 직거래",
+      "shortName": "고려산삼 산양삼 직거래",
+      "badge": "농장 직거래",
+      "price": null,
+      "priceNote": "근수별 고정가 · 배송비는 주문 회신 시 안내",
+      "unit": "세트",
+      "options": [
+        {
+          "id": "y5",
+          "label": "5년근 실속 세트",
+          "price": 320000
+        },
+        {
+          "id": "y7",
+          "label": "7년근 선물용 세트",
+          "price": 450000
+        },
+        {
+          "id": "y10",
+          "label": "10년근+ 산신령 특품",
+          "price": 800000
+        }
+      ],
+      "summary": "강원특별자치도 원주시 신림면 싸리치길 122, 표고 약 480~646m 농장에서 재배한 산양삼을 조합이 직접 보냅니다. 중량·등급·수확 시기는 주문 회신에서 확정합니다.",
+      "includes": [
+        "농장(싸리치길 122) 재배 · 조합 직거래",
+        "근수별 세트 단위 판매 — 5년근 320,000원 / 7년근 450,000원 / 10년근+ 800,000원",
+        "수확·손질 상태와 발송 일정을 회신 메일로 먼저 안내",
+        "두둑별 재배 이력은 메타버스 사업장(/farm/)에서 확인"
+      ],
+      "delivery": "입금 확인 후 수확·손질 일정을 회신하고, 발송 시 운송장 번호를 메일로 보냅니다.",
+      "cautions": [
+        "산양삼은 농산물이라 수확 시기·재고에 따라 발송일이 달라집니다. 재고가 없으면 먼저 알리고 일정을 협의합니다.",
+        "중량(그램)과 등급은 세트마다 다를 수 있어, 결제 전에 회신 메일에서 확정합니다.",
+        "건강기능식품이 아닌 농산물입니다. 질병 치료·예방 효능을 주장하지 않습니다."
+      ]
+    },
+    {
+      "id": "sanyangsam-lease",
+      "rank": 3,
+      "kind": "service",
+      "emoji": "🌱",
+      "name": "싸리치 산양삼 두둑 분양·돌봄 구독",
+      "shortName": "두둑 분양·돌봄 구독",
+      "badge": "분양 · 구독",
+      "price": null,
+      "priceNote": "분양 1회 결제 · 돌봄 구독은 월 단위",
+      "unit": "구좌",
+      "options": [
+        {
+          "id": "lease3",
+          "label": "3년근 두둑 분양 (1회, 1년 재배 후 인도)",
+          "price": 150000
+        },
+        {
+          "id": "care",
+          "label": "월 돌봄 구독 (매월)",
+          "price": 29000
+        }
+      ],
+      "summary": "메타버스 농장의 두둑 한 칸을 분양받아 1년 동안 농장이 재배하고, 수확기에 분양 수량을 인도합니다. 돌봄 구독은 매월 재배 현황과 두둑 관리 기록을 받습니다.",
+      "includes": [
+        "40개 두둑 중 분양 가능한 두둑 선택 · 내 이름으로 소유 잠금",
+        "두둑별 재배 인증서 파일 저장 (조합 발급)",
+        "돌봄 구독: 매월 두둑 상태·생육 기록과 사진 안내",
+        "수확기 분양 수량 인도 (3년근 분양 기준)"
+      ],
+      "delivery": "입금 확인 후 두둑 번호를 배정하고, 분양 확인서와 재배 일정을 메일로 보냅니다.",
+      "cautions": [
+        "분양은 농산물 재배 계약입니다. 흉작·기상 피해로 인도 수량이 줄면 그 사실과 대체 방안을 먼저 알립니다.",
+        "돌봄 구독은 재배 대행과 기록 제공이며, 수확물 인도는 분양 상품에만 포함됩니다.",
+        "두둑은 40개 한정입니다. 이미 심겨 있는 두둑은 분양할 수 없습니다."
+      ]
+    },
+    {
+      "id": "automation-build",
+      "rank": 4,
+      "kind": "quote",
+      "emoji": "🛠️",
+      "name": "1인 사업 AI 자동화·퍼널 구축 의뢰",
+      "shortName": "AI 자동화·퍼널 구축 의뢰",
+      "badge": "상담 후 견적",
+      "price": null,
+      "priceNote": "상담 후 견적 · 이 주문서는 문의 접수",
+      "unit": "건",
+      "options": [
+        {
+          "id": "funnel",
+          "label": "랜딩·이메일·결제 퍼널 1개 구축",
+          "price": null
+        },
+        {
+          "id": "shorts",
+          "label": "쇼츠·블로그 자동 발행 파이프라인",
+          "price": null
+        },
+        {
+          "id": "order",
+          "label": "주문·문의 자동 접수·회신 자동화",
+          "price": null
+        }
+      ],
+      "summary": "매일 손으로 하던 발행·주문 접수·회신을 자동으로 돌아가게 만듭니다. 범위와 기간을 상담으로 정하고 견적을 보낸 뒤 시작합니다.",
+      "includes": [
+        "현재 업무 확인 → 자동화할 3가지 선정",
+        "구축·시험 운전 → 인수인계 문서와 실행 로그",
+        "1개월 무상 수정 (구축 범위 안)",
+        "쓰는 툴은 무료 플랜부터 — 결제 전에 확인"
+      ],
+      "delivery": "주문서를 받으면 2영업일 안에 상담 가능한 시간을 메일로 제안합니다. 견적 확정 전에는 어떤 비용도 청구하지 않습니다.",
+      "cautions": [
+        "이 상품은 결제가 아니라 문의 접수입니다. 견적과 일정을 확정한 뒤에만 입금을 안내합니다.",
+        "결과(매출·구독자 수)를 보장하지 않습니다. 만드는 것은 자동화 장치입니다."
+      ]
+    }
+  ]
+}</script>
+<script>
+(function(){
+  "use strict";
+  var DATA = JSON.parse(document.getElementById('payData').textContent);
+  var MAIL = DATA.shop.email;
+  var PRODUCTS = DATA.products;
+
+  var $ = function(id){ return document.getElementById(id); };
+  var won = function(n){ return (n||0).toLocaleString('ko-KR') + '원'; };
+
+  function byId(id){ for (var i=0;i<PRODUCTS.length;i++) if (PRODUCTS[i].id===id) return PRODUCTS[i]; return null; }
+  function optOf(p, oid){ if(!p) return null; for (var i=0;i<(p.options||[]).length;i++) if(p.options[i].id===oid) return p.options[i]; return null; }
+  function optPrice(p, o){
+    if (o && typeof o.price === 'number') return o.price;
+    if (p && typeof p.price === 'number') return p.price;
+    return null;
+  }
+
+  // ---- 상품 select 채우기 ----
+  var selP = $('fProduct');
+  PRODUCTS.slice().sort(function(a,b){ return a.rank-b.rank; }).forEach(function(p){
+    var o = document.createElement('option');
+    o.value = p.id;
+    o.textContent = p.name;
+    selP.appendChild(o);
+  });
+
+  function fillOptions(){
+    var p = byId(selP.value), selO = $('fOption'), wrap = $('fOptionWrap');
+    selO.innerHTML = '';
+    var opts = (p && p.options) || [];
+    if (!opts.length){
+      wrap.style.display = 'none';
+      var none = document.createElement('option');
+      none.value = ''; none.textContent = '옵션 없음';
+      selO.appendChild(none);
+    } else {
+      wrap.style.display = '';
+      opts.forEach(function(o){
+        var el = document.createElement('option');
+        el.value = o.id;
+        el.textContent = o.label + (typeof o.price === 'number' ? ' · ' + won(o.price) : ' · 상담 후 견적');
+        selO.appendChild(el);
+      });
+    }
+    updateTotal();
+  }
+
+  function unitInfo(){
+    var p = byId(selP.value), o = optOf(p, $('fOption').value);
+    return { p: p, o: o, price: optPrice(p, o) };
+  }
+
+  function updateTotal(){
+    var u = unitInfo(), qty = Math.max(1, parseInt($('fQty').value || '1', 10) || 1);
+    $('fQty').value = qty;
+    if (!u.p) { $('fTotal').textContent = '—'; return; }
+    if (u.price === null){
+      $('fTotal').textContent = '상담 후 견적';
+      $('fPriceLine').textContent = '이 상품은 결제가 아니라 문의 접수입니다. 범위를 확인한 뒤 견적과 일정을 메일로 보내드립니다.';
+      return;
+    }
+    var total = u.price * qty;
+    $('fTotal').textContent = won(total);
+    $('fPriceLine').textContent = won(u.price) + ' × ' + qty + (u.p.unit || '개') + ' = ' + won(total) + ' (배송비는 회신 시 별도 안내)';
+  }
+
+  selP.addEventListener('change', fillOptions);
+  $('fOption').addEventListener('change', updateTotal);
+  $('fQty').addEventListener('input', updateTotal);
+
+  // 카드의 "이 상품으로 주문" 버튼
+  Array.prototype.forEach.call(document.querySelectorAll('[data-pick]'), function(btn){
+    btn.addEventListener('click', function(e){
+      e.preventDefault();
+      selP.value = btn.getAttribute('data-pick');
+      fillOptions();
+      var target = document.getElementById('order');
+      if (target && target.scrollIntoView) target.scrollIntoView({behavior:'smooth', block:'start'});
+      try { $('fName').focus(); } catch(err){}
+    });
+  });
+
+  // ---- 주문번호 ----
+  function pad(n){ return (n<10?'0':'') + n; }
+  function stamp(d){
+    return d.getFullYear() + pad(d.getMonth()+1) + pad(d.getDate());
+  }
+  function rand4(){
+    var AB = '0123456789ABCDEF', out = '';
+    var buf = new Uint8Array(4);
+    if (window.crypto && window.crypto.getRandomValues){ window.crypto.getRandomValues(buf); }
+    else { for (var i=0;i<4;i++) buf[i] = Math.floor(Math.random()*256); }
+    for (var j=0;j<4;j++) out += AB.charAt(buf[j] % 16);
+    return out;
+  }
+  function newOrderNo(d){ return DATA.shop.orderPrefix + '-' + stamp(d) + '-' + rand4(); }
+  function nowText(d){
+    return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate()) + ' ' +
+           pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+
+  var current = null;
+
+  function buildOrder(){
+    var u = unitInfo();
+    if (!u.p) { alert('상품을 선택해 주세요.'); return null; }
+    var name = $('fName').value.trim();
+    var phone = $('fPhone').value.trim();
+    var email = $('fEmail').value.trim();
+    if (!name || !phone || !email){
+      alert('주문자 이름, 연락처, 이메일을 모두 적어 주세요.');
+      return null;
+    }
+    if (email.indexOf('@') < 1 || email.indexOf('.') < 0){
+      alert('이메일 주소를 확인해 주세요.');
+      return null;
+    }
+    var qty = Math.max(1, parseInt($('fQty').value || '1', 10) || 1);
+    var d = new Date();
+    var price = optPrice(u.p, u.o);
+    return {
+      no: newOrderNo(d),
+      at: nowText(d),
+      productId: u.p.id,
+      product: u.p.name,
+      emoji: u.p.emoji || '',
+      option: u.o ? u.o.label : '없음',
+      qty: qty,
+      unit: u.p.unit || '개',
+      unitPrice: price,
+      total: price === null ? null : price * qty,
+      name: name,
+      phone: phone,
+      email: email,
+      memo: $('fMemo').value.trim()
+    };
+  }
+
+  function orderText(o){
+    var L = [];
+    L.push('[PHOENIX AI GROUP 주문서]');
+    L.push('주문번호 : ' + o.no);
+    L.push('주문일시 : ' + o.at);
+    L.push('');
+    L.push('— 주문 상품 —');
+    L.push(o.product);
+    if (o.option && o.option !== '없음') L.push('옵션 : ' + o.option);
+    L.push('수량 : ' + o.qty + o.unit);
+    L.push(o.total === null ? '금액 : 상담 후 견적' : '금액 : ' + won(o.total) + ' (' + won(o.unitPrice) + ' × ' + o.qty + ')');
+    L.push('');
+    L.push('— 결제 —');
+    if (o.total === null){
+      L.push('이 주문은 문의 접수입니다. 견적 확정 후 입금을 안내합니다.');
+    } else {
+      L.push('무통장 입금 · 입금 계좌는 이 메일에 회신으로 안내됩니다');
+      L.push('합계 : ' + won(o.total));
+    }
+    L.push('');
+    L.push('— 주문자 —');
+    L.push('이름 : ' + o.name);
+    L.push('연락처 : ' + o.phone);
+    L.push('이메일 : ' + o.email);
+    if (o.memo) L.push('요청사항 : ' + o.memo);
+    L.push('');
+    L.push('주문 페이지 : ' + DATA.shop.siteUrl + 'pay/');
+    return L.join('\n');
+  }
+
+  function renderTicket(o){
+    current = o;
+    $('tkNo').textContent = o.no;
+    $('tkTime').textContent = o.at + ' 발급';
+    $('tkProduct').textContent = (o.emoji ? o.emoji + ' ' : '') + o.product;
+    $('tkOption').textContent = o.option || '없음';
+    $('tkQty').textContent = o.qty + o.unit;
+    $('tkTotal').textContent = o.total === null ? '상담 후 견적 (문의 접수)' : won(o.total);
+    $('tkBuyer').textContent = o.name;
+    $('tkPhone').textContent = o.phone;
+    $('tkEmail').textContent = o.email;
+    $('tkDepositSub').textContent = o.total === null
+      ? '이 주문은 결제가 아니라 문의 접수입니다. 범위와 일정을 확인한 뒤 견적과 입금 계좌를 보내드립니다.'
+      : (DATA.payment.pendingDetail || '');
+
+    var subject = '[주문] ' + o.no + ' · ' + o.product;
+    $('tkMail').setAttribute('href',
+      'mailto:' + MAIL + '?subject=' + encodeURIComponent(subject) +
+      '&body=' + encodeURIComponent(orderText(o)));
+
+    $('ticket').hidden = false;
+    $('ticketHelp').hidden = true;
+    var t = document.getElementById('ticket');
+    if (t && t.scrollIntoView) t.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+
+  $('fMake').addEventListener('click', function(){
+    var o = buildOrder();
+    if (o) renderTicket(o);
+  });
+
+  $('tkCopy').addEventListener('click', function(){
+    if (!current) return;
+    var text = orderText(current);
+    var done = function(){
+      var b = $('tkCopy');
+      var old = b.textContent;
+      b.textContent = '✅ 복사했습니다';
+      setTimeout(function(){ b.textContent = old; }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ legacyCopy(text, done); });
+    } else { legacyCopy(text, done); }
+  });
+
+  function legacyCopy(text, done){
+    var area = $('copyArea');
+    area.value = text;
+    area.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(e){ ok = false; }
+    area.value = '';
+    if (ok) { done(); } else { alert('복사가 막혀 있습니다. 화면의 주문서를 길게 눌러 직접 복사해 주세요.'); }
+  }
+
+  $('tkReset').addEventListener('click', function(){
+    current = null;
+    $('ticket').hidden = true;
+    $('ticketHelp').hidden = false;
+    $('fMemo').value = '';
+  });
+
+  // ---- 초기화 ----
+  fillOptions();
+  updateTotal();
+})();
+</script>
+</body>
+</html>
