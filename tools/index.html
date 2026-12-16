@@ -9,12 +9,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07080d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PHOENIX 툴">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>AI 툴 추천 TOP 5 — 매달 일하는 AI 툴 | PHOENIX AI GROUP</title>
 <meta name="description" content="쇼츠 제작·업무 자동화·랜딩 운영에 실제로 쓰이는 AI 툴 5개(ElevenLabs·Make·Submagic·Systeme.io·n8n)를 2026년 12월 조건으로 정리했습니다. 무료로 시작하는 방법, 제휴 수수료 조건, 가입 전에 확인할 제약까지 함께 공개합니다.">
 <meta property="og:title" content="AI 툴 추천 TOP 5 — 매달 일하는 AI 툴">
 <meta property="og:description" content="ElevenLabs·Make·Submagic·Systeme.io·n8n. 무엇을 하는 툴인지, 누구에게 맞는지, 무료로 어디까지 되는지, 제휴 조건은 어떤지 한 장에 정리.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://ai.phoenix-uos.com/tools/">
+<link rel="manifest" href="/tools/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/tools/icons/apple-touch-icon.png">
 <meta name="color-scheme" content="dark light">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 3c2.6 5.6 1.2 8.6-1.6 11.8-3 3.4-6.9 5.9-6.9 11.4C11.5 32.3 15.3 37 20 37s8.5-4.7 8.5-10.8c0-4.2-2-6.6-4.2-9.2 0 3-1 4.8-2.6 5.8.9-4.6-.7-8.4-2.1-10.6C18 9.4 20.6 6.6 20 3z' fill='%23ff7a45'/%3E%3C/svg%3E">
 <style>
@@ -221,7 +227,9 @@ td b{font-weight:800}
   border:1px solid color-mix(in srgb,var(--gold) 34%,var(--line));background:rgba(255,207,115,.07);
   font-size:12.8px;line-height:1.65;color:var(--dim);margin:0 0 16px
 }
-.note b{color:var(--gold);flex:none;white-space:nowrap}
+.note b{color:var(--gold)}
+.note > b{flex:none;white-space:nowrap}
+.note > span{min-width:0;word-break:normal;overflow-wrap:anywhere}
 .note.cool{border-color:color-mix(in srgb,var(--cyan) 30%,var(--line));background:rgba(91,231,212,.06)}
 .note.cool b{color:var(--cyan)}
 .honest-list{margin:8px 0 0;padding-left:18px;font-size:13px;line-height:1.75;color:var(--dim)}
@@ -240,6 +248,65 @@ pre.code{
   font-family:var(--mono);font-size:12px;line-height:1.7;color:var(--ink)
 }
 pre.code .c{color:var(--dim2)}
+
+/* ---------- calculator ---------- */
+.calc-card{padding:22px}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:820px){ .calc-grid{grid-template-columns:1fr} }
+.calc-controls{display:grid;gap:12px;align-content:start}
+.calc-field{display:block;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:12px 14px}
+.calc-field .calc-k{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12.5px;color:var(--dim)}
+.calc-field .calc-k b{font-family:var(--mono);font-size:15px;color:var(--ink);letter-spacing:-.02em}
+.calc-field input[type=range]{width:100%;margin:10px 0 2px;accent-color:var(--ember);height:24px}
+.calc-results{display:grid;gap:10px;align-content:start}
+.calc-res{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:11px 14px}
+.calc-res .k{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;color:var(--dim2)}
+.calc-res .v{display:block;margin-top:3px;font-size:22px;font-weight:850;letter-spacing:-.03em;color:var(--ink);line-height:1.25}
+.calc-res.hot{border-color:color-mix(in srgb,var(--ember) 40%,var(--line));background:rgba(255,122,69,.07)}
+.calc-res.hot .v{color:var(--ember)}
+.calc-res .s{display:block;font-size:11.5px;color:var(--dim2);margin-top:2px}
+.calc-cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+.calc-cta-note{font-family:var(--mono);font-size:10.5px;letter-spacing:.02em;color:var(--dim2)}
+@media (max-width:520px){ .calc-cta .btn{flex:1 1 100%} }
+
+/* ---------- checklist ---------- */
+.check-progress{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.check-progress .bar{flex:1;height:8px;border-radius:99px;background:var(--panel2);overflow:hidden;border:1px solid var(--line)}
+.check-progress .bar span{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--cyan),var(--ember));transition:width .2s}
+.check-progress .txt{font-family:var(--mono);font-size:12px;color:var(--dim);white-space:nowrap}
+.checklist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.check-item{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:13px 14px}
+.check-item label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;flex:1 1 260px;min-width:0}
+.check-item input[type=checkbox]{width:20px;height:20px;margin:2px 0 0;accent-color:var(--cyan);flex:none}
+.check-item .n{font-family:var(--mono);font-size:11px;color:var(--violet);padding-top:4px;flex:none}
+.check-item .t{font-weight:750;font-size:14.5px;display:block}
+.check-item .s{font-size:12.5px;color:var(--dim);display:block;margin-top:2px;line-height:1.55}
+.check-item.done{border-color:color-mix(in srgb,var(--ok) 45%,var(--line));background:rgba(90,214,139,.07)}
+.check-item.done .t{color:var(--dim);text-decoration:line-through}
+.check-item .btn{flex:none}
+@media (max-width:520px){ .check-item .btn{width:100%} }
+.check-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+
+/* ---------- app download ---------- */
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media (max-width:820px){ .g2{grid-template-columns:1fr} }
+.app-card .steps{margin:10px 0 0;padding-left:18px;font-size:12.8px;line-height:1.7;color:var(--dim)}
+.app-card .steps li{margin:3px 0}
+.hero-app{padding-top:2px}
+.btn.apk{background:linear-gradient(135deg,#8ef0ac,#3fbf77);color:#05230f;border-color:transparent;font-weight:820}
+.btn.ios{background:linear-gradient(135deg,#f0f3fa,#b9c2d6);color:#10141d;border-color:transparent;font-weight:820}
+@media (prefers-color-scheme: light){ .btn.apk{background:linear-gradient(135deg,#1f9d55,#167a41);color:#fff} .btn.ios{background:linear-gradient(135deg,#3a4152,#252b38);color:#fff} }
+
+/* ---------- iOS install sheet ---------- */
+.sheet{position:fixed;inset:0;z-index:100;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.62);padding:14px}
+.sheet[hidden]{display:none}
+@media (min-width:700px){ .sheet{align-items:center} }
+.sheet-card{width:min(520px,100%);max-height:88vh;overflow:auto;border:1px solid var(--line2);border-radius:20px;background:var(--bg2);color:var(--ink);padding:20px;box-shadow:0 24px 80px rgba(0,0,0,.45);text-align:left}
+.sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.sheet-head h3{font-size:18px}
+.sheet .ios-steps{margin:12px 0 0;padding-left:20px;font-size:14px;line-height:1.75}
+.sheet .ios-steps li{margin:6px 0}
+.sheet .url-box{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-family:var(--mono);font-size:12px;word-break:break-all}
 
 /* ---------- footer ---------- */
 footer{border-top:1px solid var(--line);margin-top:52px;padding:26px 0 40px}
@@ -280,11 +347,12 @@ footer{border-top:1px solid var(--line);margin-top:52px;padding:26px 0 40px}
       </span>
     </a>
     <nav class="nav-links" aria-label="이 페이지의 섹션">
+      <a href="#calc">수익 계산기</a>
+      <a href="#checklist">체크리스트</a>
       <a href="#top5">TOP 5</a>
+      <a href="#app">앱 받기</a>
       <a href="#compare">한눈 비교</a>
-      <a href="#criteria">선정 기준</a>
       <a href="#honest">정직 고지</a>
-      <a href="#operate">운영 방식</a>
       <a href="/">홈</a>
     </nav>
     <a class="nav-cta" href="#top5">추천 보기</a>
@@ -305,8 +373,14 @@ footer{border-top:1px solid var(--line);margin-top:52px;padding:26px 0 40px}
       </p>
       <div class="hero-actions">
         <a class="btn primary" href="#top5">TOP 5 보기</a>
+        <a class="btn" href="#calc">🧮 수익 계산기</a>
+        <a class="btn" href="#checklist">✅ 자동화 체크리스트</a>
         <a class="btn" href="#compare">수수료 한눈 비교</a>
         <a class="btn" href="#honest">정직 고지 먼저 읽기</a>
+      </div>
+      <div class="hero-actions hero-app">
+        <a class="btn apk" id="apk-download-hero" href="https://github.com/gyuhyo8631-jpg/phoenix-ai-factory/releases/download/tools-apk-v1.0.0/phoenix-ai-tools-hub.apk" download="phoenix-ai-tools-hub.apk" rel="noopener" data-web-only="1">📱 안드로이드 앱(.apk) 받기</a>
+        <a class="btn ios" id="ios-install-hero" href="#app" data-ios-install="1" data-web-only="1">🍎 아이폰 앱으로 설치</a>
       </div>
 
       <div class="status-strip">
@@ -324,6 +398,131 @@ footer{border-top:1px solid var(--line);margin-top:52px;padding:26px 0 40px}
           <span class="k">이 페이지의 수익</span>
           <span class="v">0원 <span class="tiny">(정직 표기)</span></span>
           <span class="s">아직 유입·가입·정산 실적이 없습니다. 발생하면 그대로 숫자로 적습니다.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CALCULATOR ================= -->
+  <section class="sec" id="calc">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">실용 도구 01 · 월 수익 계산기</span>
+        <h2>🧮 1인 사업 월 수익 계산기</h2>
+        <p class="lead">목표 월 수입과 월 구독 단가, 예상 구독자 수를 움직여 보세요. <b>필요 고객 수</b>와 <b>예상 월·연 매출</b>이 바로 다시 계산됩니다.</p>
+      </div>
+      <div class="card calc-card">
+        <div class="calc-grid">
+          <div class="calc-controls">
+            <label class="calc-field" for="calc-goal">
+              <span class="calc-k"><span>목표 월 수입</span><b id="calc-goal-out">300만원</b></span>
+              <input type="range" id="calc-goal" min="100" max="3000" step="50" value="300" inputmode="numeric">
+            </label>
+            <label class="calc-field" for="calc-price">
+              <span class="calc-k"><span>월 구독 단가</span><b id="calc-price-out">29,000원</b></span>
+              <input type="range" id="calc-price" min="5000" max="200000" step="1000" value="29000" inputmode="numeric">
+            </label>
+            <label class="calc-field" for="calc-subs">
+              <span class="calc-k"><span>예상 구독자 수</span><b id="calc-subs-out">100명</b></span>
+              <input type="range" id="calc-subs" min="1" max="1000" step="1" value="100" inputmode="numeric">
+            </label>
+            <p class="tiny" style="margin:0">슬라이더를 움직이면 숫자가 바로 바뀝니다. 목표 월 수입 100만~3,000만원 · 단가 5,000~20만원 · 구독자 1~1,000명 범위에서 계산합니다.</p>
+          </div>
+          <div class="calc-results" aria-live="polite">
+            <div class="calc-res hot">
+              <span class="k">필요 고객 수 (목표 달성 기준)</span>
+              <span class="v" id="calc-need">104명</span>
+              <span class="s">목표 월 수입 ÷ 월 구독 단가 (올림)</span>
+            </div>
+            <div class="calc-res">
+              <span class="k">예상 월 매출 (예상 구독자 기준)</span>
+              <span class="v" id="calc-monthly">2,900,000원</span>
+              <span class="s" id="calc-gap">목표까지 4명 부족</span>
+            </div>
+            <div class="calc-res">
+              <span class="k">예상 연 매출 (예상 월 매출 × 12)</span>
+              <span class="v" id="calc-yearly">34,800,000원</span>
+              <span class="s">결제 수수료·환불·세금·이탈률은 빼지 않은 ‘매출’ 기준</span>
+            </div>
+          </div>
+        </div>
+        <div class="calc-cta">
+          <a class="btn primary" id="calc-cta" href="https://systeme.io/?sa=sa0288983671235968de259579fcb5c7c2e72d0ea7" target="_blank" rel="sponsored nofollow noopener">Systeme.io로 내 퍼널 무료로 만들기 →</a>
+          <span class="calc-cta-note">제휴 링크 포함 · 이 버튼으로 가입하면 이 사이트가 수수료를 받습니다</span>
+        </div>
+        <p class="tiny" style="margin-top:12px">
+          숫자는 단순 곱셈·나눗셈으로 계산한 참고값이며 수익을 보장하지 않습니다. 실제 수익은 가입·해지·환불·결제 수수료에 따라 달라집니다.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CHECKLIST ================= -->
+  <section class="sec" id="checklist">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">실용 도구 02 · 자동화 런칭 체크리스트</span>
+        <h2>✅ 1인 사업 AI 자동화 체크리스트</h2>
+        <p class="lead">상품을 정하고 자동으로 팔리게 만들기까지 6단계입니다. 체크 상태는 이 브라우저(<span class="mono">localStorage</span>)에만 저장되며 서버로 보내지 않습니다.</p>
+      </div>
+      <div class="card">
+        <div class="check-progress">
+          <div class="bar" role="progressbar" aria-label="체크리스트 진행률" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><span id="checklist-bar"></span></div>
+          <span class="txt" id="checklist-count">0 / 6 완료</span>
+        </div>
+        <ol class="checklist" id="checklist-list">
+          <li class="check-item" data-step="1">
+            <label>
+              <input type="checkbox" data-step="1">
+              <span class="n">01</span>
+              <span><span class="t">팔 상품 한 가지와 월 가격 정하기</span><span class="s">여러 개보다 하나. ‘누가, 무엇을, 얼마에’를 한 줄로 정리하면 랜딩·결제·자동화가 바로 붙습니다.</span></span>
+            </label>
+            <a class="btn small" href="https://systeme.io/?sa=sa0288983671235968de259579fcb5c7c2e72d0ea7" target="_blank" rel="sponsored nofollow noopener">추천 툴: Systeme.io →</a>
+          </li>
+          <li class="check-item" data-step="2">
+            <label>
+              <input type="checkbox" data-step="2">
+              <span class="n">02</span>
+              <span><span class="t">랜딩 페이지와 무료 체험 퍼널 만들기</span><span class="s">이메일만 받는 페이지 하나를 먼저 띄웁니다. 방문자는 여기서 상품을 처음 경험합니다.</span></span>
+            </label>
+            <a class="btn small" href="https://systeme.io/?sa=sa0288983671235968de259579fcb5c7c2e72d0ea7" target="_blank" rel="sponsored nofollow noopener">추천 툴: Systeme.io →</a>
+          </li>
+          <li class="check-item" data-step="3">
+            <label>
+              <input type="checkbox" data-step="3">
+              <span class="n">03</span>
+              <span><span class="t">홍보 쇼츠·영상에 자막 자동으로 입히기</span><span class="s">얼굴 없이도 짧은 영상을 꾸준히 올려야 유입이 쌓입니다. 자막·편집 자동화로 시간을 줄입니다.</span></span>
+            </label>
+            <a class="btn small" href="https://www.submagic.co" target="_blank" rel="noopener">추천 툴: Submagic →</a>
+          </li>
+          <li class="check-item" data-step="4">
+            <label>
+              <input type="checkbox" data-step="4">
+              <span class="n">04</span>
+              <span><span class="t">AI 음성 나레이션으로 목소리 대신하기</span><span class="s">녹음 없이 스크립트만으로 영상·상품 안내 음성을 만듭니다.</span></span>
+            </label>
+            <a class="btn small" href="https://elevenlabs.io" target="_blank" rel="noopener">추천 툴: ElevenLabs →</a>
+          </li>
+          <li class="check-item" data-step="5">
+            <label>
+              <input type="checkbox" data-step="5">
+              <span class="n">05</span>
+              <span><span class="t">반복 업무(메일·시트·알림)를 노코드로 연결</span><span class="s">코드 없이 앱과 앱을 이어 새 고객 알림·후속 메일을 자동으로 흐르게 합니다.</span></span>
+            </label>
+            <a class="btn small" href="https://www.make.com" target="_blank" rel="noopener">추천 툴: Make →</a>
+          </li>
+          <li class="check-item" data-step="6">
+            <label>
+              <input type="checkbox" data-step="6">
+              <span class="n">06</span>
+              <span><span class="t">매일 반복되는 발행·수집을 코드로 자동화</span><span class="s">단계가 많아지면 코드 기반 자동화로 옮겨 스스로 돌아가게 만듭니다.</span></span>
+            </label>
+            <a class="btn small" href="https://n8n.io" target="_blank" rel="noopener">추천 툴: n8n →</a>
+          </li>
+        </ol>
+        <div class="check-foot">
+          <p class="tiny" style="margin:0">각 단계의 추천 툴은 이 페이지에서 소개하는 5개 툴입니다. 제휴 링크가 등록된 툴은 추적 링크로 연결됩니다.</p>
+          <button type="button" class="btn small" id="checklist-reset">체크 초기화</button>
         </div>
       </div>
     </div>
@@ -615,6 +814,52 @@ footer{border-top:1px solid var(--line);margin-top:52px;padding:26px 0 40px}
     </div>
   </section>
 
+  <!-- ================= APP DOWNLOAD ================= -->
+  <section class="sec" id="app">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">앱으로 받기</span>
+        <h2>📱 안드로이드 앱 · 🍎 아이폰 홈 화면 앱</h2>
+        <p class="lead">같은 툴 허브를 휴대폰 앱처럼 열 수 있습니다. 안드로이드는 <b>.apk 설치 파일</b>을 바로 내려받고, 아이폰은 사파리 <b>공유 → 홈 화면에 추가</b>로 설치합니다.</p>
+      </div>
+      <div class="grid g2">
+        <div class="card app-card" id="app-android">
+          <p class="eyebrow">Android · APK 설치 파일</p>
+          <h3>PHOENIX AI 툴 허브</h3>
+          <p class="tiny" style="color:var(--dim);font-size:13px;margin-top:8px">
+            인터넷이 있으면 항상 최신 <span class="mono">/tools/</span> 페이지를 열고, 연결이 없으면 앱에 저장된 페이지를 엽니다.
+            외부 제휴 링크는 기본 브라우저로 열립니다.
+          </p>
+          <div class="hero-actions" style="margin-top:14px">
+            <a class="btn apk" id="apk-download" href="https://github.com/gyuhyo8631-jpg/phoenix-ai-factory/releases/download/tools-apk-v1.0.0/phoenix-ai-tools-hub.apk" download="phoenix-ai-tools-hub.apk" rel="noopener" data-web-only="1">📱 안드로이드 앱(.apk) 받기</a>
+          </div>
+          <ol class="steps">
+            <li>내려받은 <span class="mono">phoenix-ai-tools-hub.apk</span> 파일을 누릅니다.</li>
+            <li>처음 한 번 ‘출처를 알 수 없는 앱 설치’를 허용합니다.</li>
+            <li>설치 후 홈 화면의 <b>PHOENIX AI 툴 허브</b> 아이콘으로 엽니다.</li>
+          </ol>
+          <p class="tiny" style="margin-top:10px">파일: <span class="mono">phoenix-ai-tools-hub.apk</span> · v1.0.0 · 서명된 APK · 아이폰에는 설치되지 않습니다.</p>
+        </div>
+        <div class="card app-card" id="app-ios">
+          <p class="eyebrow">iPhone · 홈 화면 앱(PWA)</p>
+          <h3>PHOENIX 툴</h3>
+          <p class="tiny" style="color:var(--dim);font-size:13px;margin-top:8px">
+            사파리에서 공유 버튼을 눌러 홈 화면에 추가하면 주소창 없는 전체 화면 앱처럼 열립니다.
+            체크리스트 상태도 그대로 유지됩니다.
+          </p>
+          <div class="hero-actions" style="margin-top:14px">
+            <a class="btn ios" href="#ios-sheet" id="ios-install-btn" data-ios-install="1" data-web-only="1">🍎 아이폰 앱으로 설치</a>
+          </div>
+          <ol class="steps">
+            <li>사파리로 이 페이지를 엽니다(아이폰 기본 브라우저).</li>
+            <li>아래 <span class="mono">공유 □↑</span> → <b>홈 화면에 추가</b>를 누르고 이름 <b>PHOENIX 툴</b>로 추가합니다.</li>
+          </ol>
+          <p class="tiny" style="margin-top:10px">아이폰은 애플 정책상 <b>.ipa 직접 설치가 불가능</b>합니다. App Store 앱은 연 $99 개발자 계정이 필요해 아직 없습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= CRITERIA ================= -->
   <section class="sec" id="criteria">
     <div class="wrap">
@@ -804,6 +1049,34 @@ cd phoenix-astra/deploy-repo &amp;&amp; git add tools/index.html &amp;&amp; git 
     </div>
   </section>
 
+  <!-- ================= iOS 설치 안내 시트 ================= -->
+  <div class="sheet" id="ios-sheet" hidden>
+    <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="ios-sheet-title">
+      <div class="sheet-head">
+        <div>
+          <p class="eyebrow">iPhone · Safari</p>
+          <h3 id="ios-sheet-title">🍎 아이폰에는 이렇게 설치합니다</h3>
+        </div>
+        <button type="button" class="btn small" id="ios-sheet-close" aria-label="닫기">닫기 ✕</button>
+      </div>
+      <p class="tiny" id="ios-sheet-status" style="margin-top:6px">사파리에서 이 페이지를 연 뒤, 아래 두 단계만 하면 홈 화면에 <b>PHOENIX 툴</b> 앱이 생깁니다.</p>
+      <ol class="ios-steps">
+        <li><b>공유 버튼</b>을 누릅니다 — 사파리 아래(또는 위)의 <span class="mono">□↑</span> 모양.</li>
+        <li><b>홈 화면에 추가</b>를 누르고 → 이름 <b>PHOENIX 툴</b> 확인 → <b>추가</b>.</li>
+      </ol>
+      <div class="url-box">
+        <span style="flex:1 1 200px" id="ios-url">https://ai.phoenix-uos.com/tools/</span>
+        <button type="button" class="btn small" id="ios-copy">주소 복사</button>
+        <a class="btn small" id="ios-open" href="https://ai.phoenix-uos.com/tools/" target="_blank" rel="noopener">사파리에서 열기</a>
+      </div>
+      <p class="tiny" id="ios-copy-msg" aria-live="polite" style="margin-top:6px"></p>
+      <div class="note" style="margin:12px 0 0">
+        <b>정직 안내</b>
+        <span>아이폰은 애플 정책상 안드로이드처럼 <b>.ipa 파일을 직접 설치할 수 없습니다</b>. App Store 정식 앱은 연 $99 개발자 계정이 필요해 아직 없습니다. 대신 홈 화면에 추가하면 전체 화면 앱처럼 열리고, 한 번 열면 인터넷이 없어도 저장본이 열립니다.</span>
+      </div>
+    </div>
+  </div>
+
 </main>
 
 <footer>
@@ -840,6 +1113,140 @@ cd phoenix-astra/deploy-repo &amp;&amp; git add tools/index.html &amp;&amp; git 
     for (var i = 0; i < opened.length; i++) opened[i].open = false;
     opened = [];
   });
+})();
+
+(function(){
+  /* ---------- 🧮 1인 사업 월 수익 계산기 ---------- */
+  var goalEl = document.getElementById('calc-goal');
+  var priceEl = document.getElementById('calc-price');
+  var subsEl = document.getElementById('calc-subs');
+  function fmt(n){ return Math.round(n).toLocaleString('ko-KR'); }
+  function setText(id, text){ var e = document.getElementById(id); if (e) e.textContent = text; }
+  function drawCalc(){
+    if (!goalEl || !priceEl || !subsEl) return;
+    var goalMan = parseInt(goalEl.value, 10) || 0;
+    var price = parseInt(priceEl.value, 10) || 0;
+    var subs = parseInt(subsEl.value, 10) || 0;
+    var goal = goalMan * 10000;
+    var need = price > 0 ? Math.ceil(goal / price) : 0;
+    var monthly = subs * price;
+    var yearly = monthly * 12;
+    setText('calc-goal-out', fmt(goalMan) + '만원');
+    setText('calc-price-out', fmt(price) + '원');
+    setText('calc-subs-out', fmt(subs) + '명');
+    setText('calc-need', fmt(need) + '명');
+    setText('calc-monthly', fmt(monthly) + '원');
+    setText('calc-yearly', fmt(yearly) + '원');
+    var gap = need - subs;
+    setText('calc-gap', gap > 0 ? ('목표까지 ' + fmt(gap) + '명 부족')
+      : (gap === 0 ? '예상 구독자로 목표 달성' : '목표보다 ' + fmt(-gap) + '명 많음'));
+  }
+  [goalEl, priceEl, subsEl].forEach(function(el){ if (el) el.addEventListener('input', drawCalc); });
+  drawCalc();
+
+  /* ---------- ✅ 1인 사업 AI 자동화 체크리스트 (localStorage) ---------- */
+  var CHECK_KEY = 'phoenix-tools-checklist-v1';
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('#checklist-list input[type=checkbox]'));
+  function loadChecks(){
+    try { return JSON.parse(localStorage.getItem(CHECK_KEY) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveChecks(state){
+    try { localStorage.setItem(CHECK_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  function drawChecks(){
+    var done = 0;
+    boxes.forEach(function(box){
+      var item = box.parentNode ? box.parentNode.parentNode : null;
+      while (item && item.className && item.className.indexOf('check-item') < 0) { item = item.parentNode; }
+      if (item && item.classList) item.classList.toggle('done', box.checked);
+      if (box.checked) done++;
+    });
+    var count = boxes.length;
+    setText('checklist-count', done + ' / ' + count + ' 완료');
+    var bar = document.getElementById('checklist-bar');
+    if (bar) {
+      bar.style.width = (count ? Math.round(done * 100 / count) : 0) + '%';
+      var track = bar.parentNode;
+      if (track && track.setAttribute) track.setAttribute('aria-valuenow', String(done));
+    }
+  }
+  if (boxes.length) {
+    var saved = loadChecks();
+    boxes.forEach(function(box){
+      box.checked = !!saved[box.getAttribute('data-step')];
+      box.addEventListener('change', function(){
+        var state = {};
+        boxes.forEach(function(b){ state[b.getAttribute('data-step')] = !!b.checked; });
+        saveChecks(state);
+        drawChecks();
+      });
+    });
+    drawChecks();
+    var resetBtn = document.getElementById('checklist-reset');
+    if (resetBtn) resetBtn.addEventListener('click', function(){
+      boxes.forEach(function(b){ b.checked = false; });
+      try { localStorage.removeItem(CHECK_KEY); } catch (e) {}
+      drawChecks();
+    });
+  }
+
+  /* ---------- 🍎 아이폰 홈 화면 설치 안내 시트 ---------- */
+  var sheet = document.getElementById('ios-sheet');
+  var CANON = 'https://ai.phoenix-uos.com/tools/';
+  var pageUrl = (location.protocol === 'http:' || location.protocol === 'https:') ? location.href.split('#')[0] : CANON;
+  function openSheet(ev){
+    if (ev && ev.preventDefault) ev.preventDefault();
+    if (!sheet) return;
+    sheet.hidden = false;
+    setText('ios-url', pageUrl);
+    var openEl = document.getElementById('ios-open');
+    if (openEl) openEl.setAttribute('href', pageUrl);
+    var statusEl = document.getElementById('ios-sheet-status');
+    if (statusEl) {
+      if (window.navigator && window.navigator.standalone) {
+        statusEl.textContent = '이미 홈 화면 앱으로 실행 중입니다.';
+      } else if (!/iphone|ipad|ipod/i.test(navigator.userAgent || '')) {
+        statusEl.textContent = '아이폰 사파리에서 열어야 홈 화면에 추가할 수 있습니다. 지금은 주소 복사로 아이폰에 보낼 수 있습니다.';
+      }
+    }
+    var closeEl = document.getElementById('ios-sheet-close');
+    if (closeEl && closeEl.focus) closeEl.focus();
+  }
+  function closeSheet(){ if (sheet) sheet.hidden = true; }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-ios-install]'), function(btn){
+    btn.addEventListener('click', openSheet);
+  });
+  if (sheet) {
+    sheet.addEventListener('click', function(ev){ if (ev.target === sheet) closeSheet(); });
+  }
+  var closeBtn = document.getElementById('ios-sheet-close');
+  if (closeBtn) closeBtn.addEventListener('click', closeSheet);
+  document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape') closeSheet(); });
+  var copyBtn = document.getElementById('ios-copy');
+  if (copyBtn) copyBtn.addEventListener('click', function(){
+    var msg = document.getElementById('ios-copy-msg');
+    var ok = function(){
+      if (msg) msg.textContent = '주소를 복사했습니다: ' + pageUrl;
+      copyBtn.textContent = '복사됨 ✓';
+    };
+    var fail = function(){
+      if (msg) msg.textContent = '복사가 막혔습니다. 위 주소를 길게 눌러 복사해 주세요: ' + pageUrl;
+    };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(pageUrl).then(ok).catch(fail);
+      } else { fail(); }
+    } catch (e) { fail(); }
+  });
+
+  /* ---------- PWA 서비스 워커 등록 ---------- */
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    window.addEventListener('load', function(){
+      try {
+        navigator.serviceWorker.register('/tools/sw.js', {scope:'/tools/'}).catch(function(){});
+      } catch (e) {}
+    });
+  }
 })();
 </script>
 </body>

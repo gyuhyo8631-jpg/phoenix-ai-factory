@@ -1,0 +1,21 @@
+{
+  "id": "/tools/",
+  "name": "PHOENIX 툴 — AI 툴 허브 · 수익 계산기",
+  "short_name": "PHOENIX 툴",
+  "description": "AI 툴 추천 TOP 5, 1인 사업 월 수익 계산기, AI 자동화 체크리스트를 한 화면에서 쓰는 PHOENIX AI GROUP 툴 허브.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/tools/",
+  "scope": "/tools/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "portrait",
+  "background_color": "#07080d",
+  "theme_color": "#07080d",
+  "categories": ["business", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,10 @@
+.gradle/
+build/
+local.properties
+*.iml
+.idea/
+keystore/
+*.p12
+*.jks
+*.keystore
+app/src/main/assets/index.html
