@@ -45,6 +45,15 @@ AI 비즈니스 문서 공장 · ASTRA 2.0 양자내성 진본 증명 · AI 에�
 - **⬇️ 파일로 받기**: 같은 자리의 버튼을 누르면 지금 페이지에서 `data-web-only` 요소(매니페스트·설치/다운로드 버튼)를 걷어낸 **`고려산삼영농조합_산양삼_메타버스.html`**(약 90KB)을 Blob으로 내려줍니다. 내려받은 파일은 외부 요청 없이 더블클릭으로 열리는 단독 실행본입니다. 웹 배포본에만 보이고(Pickle 미니앱·내려받은 파일에서는 숨김) `tests/test_site.py [17]`이 검증합니다.
 - 외부 CDN·폰트·추적 없이 페이지 하나로 동작합니다.
 
+## AI 툴 제휴 허브 — `/tools/` (PHOENIX TOOLS)
+
+- 라이브: https://ai.phoenix-uos.com/tools/
+- 2026-12-16에 확인한 AI 툴 5개(ElevenLabs · Make · Submagic · Systeme.io · n8n)의 소개·무료 시작 방법·제휴 조건·주의사항을 한 장에 정리한 큐레이션 페이지. 쇼츠·블로그 유입은 모두 이 페이지 하나로 모읍니다.
+- **생성 파일입니다.** 손으로 고치지 말고 `affiliate-tools/links.json`(링크·수수료) 을 고친 뒤 `python3 phoenix-astra/tools/build-tools.py` 로 다시 만듭니다. 템플릿은 `phoenix-astra/build-parts/tools.tpl.html`.
+- 제휴 링크는 아직 **0/5 등록**(승인 전)이라 모든 버튼이 각 툴의 공식 사이트로 연결되고, 페이지에 `제휴 링크 미등록 · 공식 링크 연결 중` 이 표시됩니다. 링크를 넣으면 해당 카드만 `지금 시작하기` + `rel="sponsored nofollow noopener"` 로 바뀝니다.
+- 콘텐츠 주제 10개(쇼츠 대본 5편 · 블로그 초안 5편)는 `affiliate-tools/topics.json` 에 있고, 모든 CTA 는 이 페이지 주소로 통일되어 있습니다.
+- 검사: `python3 phoenix-astra/tests/test_site.py` [25]·[26] (정적·생성기 재현성), `python3 phoenix-astra/tests/check_tools.py` (실제 크롬 렌더·콘솔 오류·스크린샷).
+
 ## 관련 자산
 
 - 실행계획서: `PHOENIX_EXECUTION_PLAN.md` (비공개 작업 저장소)

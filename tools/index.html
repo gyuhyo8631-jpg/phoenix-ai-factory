@@ -1,0 +1,809 @@
+<!-- 생성 파일: 손으로 고치지 마세요.
+     생성기: phoenix-astra/tools/build-tools.py
+     데이터: affiliate-tools/links.json (updated 2026-12-16)
+     제휴 링크 상태: 0/5 · 공식 링크 연결 중 — affiliateUrl 이 null 인 툴은 officialUrl(공식 사이트)로 연결하고
+     '제휴 링크 미등록(공식 링크 연결 중)' 을 화면에 표시한다. 가짜 제휴 링크·추정 수익 금지. -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07080d">
+<title>AI 툴 추천 TOP 5 — 매달 일하는 AI 툴 | PHOENIX AI GROUP</title>
+<meta name="description" content="쇼츠 제작·업무 자동화·랜딩 운영에 실제로 쓰이는 AI 툴 5개(ElevenLabs·Make·Submagic·Systeme.io·n8n)를 2026년 12월 조건으로 정리했습니다. 무료로 시작하는 방법, 제휴 수수료 조건, 가입 전에 확인할 제약까지 함께 공개합니다.">
+<meta property="og:title" content="AI 툴 추천 TOP 5 — 매달 일하는 AI 툴">
+<meta property="og:description" content="ElevenLabs·Make·Submagic·Systeme.io·n8n. 무엇을 하는 툴인지, 누구에게 맞는지, 무료로 어디까지 되는지, 제휴 조건은 어떤지 한 장에 정리.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://ai.phoenix-uos.com/tools/">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 3c2.6 5.6 1.2 8.6-1.6 11.8-3 3.4-6.9 5.9-6.9 11.4C11.5 32.3 15.3 37 20 37s8.5-4.7 8.5-10.8c0-4.2-2-6.6-4.2-9.2 0 3-1 4.8-2.6 5.8.9-4.6-.7-8.4-2.1-10.6C18 9.4 20.6 6.6 20 3z' fill='%23ff7a45'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#07080d; --bg2:#0a0c13; --panel:rgba(255,255,255,.035); --panel2:rgba(255,255,255,.065);
+  --line:rgba(255,255,255,.10); --line2:rgba(255,255,255,.20);
+  --ink:#eef1f7; --dim:#9aa3b6; --dim2:#6c768c;
+  --ember:#ff7a45; --flame:#ffb27a; --cyan:#5be7d4; --gold:#ffcf73; --violet:#b892ff;
+  --ok:#5ad68b; --bad:#ff7070;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Segoe UI",system-ui,sans-serif;
+  --radius:18px; --maxw:1120px;
+}
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#faf8f4; --bg2:#fffdf9; --panel:#fffdf9; --panel2:#f2ece2;
+    --line:rgba(20,23,31,.13); --line2:rgba(20,23,31,.26);
+    --ink:#15181f; --dim:#59606e; --dim2:#828896;
+    --ember:#c9481a; --flame:#a13a11; --cyan:#0b8b7f; --gold:#8f6208; --violet:#6b45c8;
+    --ok:#1c8552; --bad:#bf3327;
+  }
+  body::before{opacity:.55}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:74px}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink); font-family:var(--sans);
+  font-size:16px; line-height:1.62; letter-spacing:-0.012em;
+  min-height:100vh; overflow-x:hidden;
+  word-break:keep-all; -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
+  background:
+    radial-gradient(900px 520px at 86% -8%, rgba(184,146,255,.20), transparent 62%),
+    radial-gradient(760px 460px at -8% 4%, rgba(91,231,212,.12), transparent 60%),
+    radial-gradient(700px 500px at 50% 120%, rgba(255,122,69,.10), transparent 65%);
+}
+body::after{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.20;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:52px 52px;
+  -webkit-mask-image:radial-gradient(circle at 50% 0%, #000 0%, transparent 62%);
+  mask-image:radial-gradient(circle at 50% 0%, #000 0%, transparent 62%);
+}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+@media (max-width:600px){ .wrap{padding:0 16px} }
+
+/* ---------- nav ---------- */
+.nav{
+  position:sticky; top:0; z-index:60;
+  background:color-mix(in srgb, var(--bg) 82%, transparent);
+  -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px);
+  border-bottom:1px solid transparent; transition:border-color .2s;
+}
+.nav.stuck{border-bottom-color:var(--line)}
+.nav-in{display:flex;align-items:center;gap:14px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex:none}
+.mark{width:30px;height:30px;flex:none}
+.brand-name{font-weight:800;font-size:15px;letter-spacing:.02em;white-space:nowrap;line-height:1.15}
+.brand-sub{font-family:var(--mono);font-size:9px;color:var(--dim2);letter-spacing:.16em;text-transform:uppercase;display:block;line-height:1.1}
+.nav-links{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{
+  text-decoration:none;color:var(--dim);font-size:12.5px;font-weight:600;
+  padding:8px 9px;border-radius:9px;white-space:nowrap;transition:.15s
+}
+.nav-links a:hover{color:var(--ink);background:var(--panel2)}
+.nav-cta{
+  flex:none;text-decoration:none;font-size:12.5px;font-weight:800;padding:9px 14px;border-radius:999px;
+  background:linear-gradient(135deg,var(--flame),var(--ember));color:#180a03;
+  box-shadow:0 6px 18px rgba(255,122,69,.26)
+}
+@media (prefers-color-scheme: light){ .nav-cta{color:#fff} }
+@media (max-width:900px){ .nav-links{display:none} }
+@media (max-width:520px){ .nav-cta{display:none} }
+
+/* ---------- sections ---------- */
+section{scroll-margin-top:70px}
+.sec{padding:54px 0 8px}
+.sec-head{margin-bottom:20px;max-width:64ch}
+.kicker{
+  display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10.5px;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--violet);
+  border:1px solid var(--line);background:var(--panel);padding:5px 10px;border-radius:999px;margin-bottom:12px
+}
+h1,h2,h3,h4{margin:0}
+h1{font-size:clamp(29px,5.2vw,50px);line-height:1.12;letter-spacing:-.035em;font-weight:850}
+h2{font-size:clamp(21px,3.1vw,30px);line-height:1.26;letter-spacing:-.028em;font-weight:820}
+h3{font-size:16.5px;font-weight:750;letter-spacing:-.02em}
+.lead{color:var(--dim);font-size:15.5px;margin:12px 0 0;max-width:62ch}
+.fire{color:var(--ember)}
+.mono{font-family:var(--mono);letter-spacing:-.02em}
+.dim{color:var(--dim)}
+.tiny{font-size:12.5px;color:var(--dim2);line-height:1.6}
+a{color:var(--cyan)}
+
+/* ---------- hero ---------- */
+.hero{padding:34px 0 6px}
+.hero h1 .grad{background:linear-gradient(100deg,var(--violet),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.status-strip{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px
+}
+@media (max-width:760px){ .status-strip{grid-template-columns:1fr} }
+.status-strip .cell{
+  border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:13px 15px
+}
+.status-strip .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim2)}
+.status-strip .v{display:block;margin-top:4px;font-size:14px;font-weight:750;letter-spacing:-.02em}
+.status-strip .v.warn{color:var(--gold)}
+.status-strip .v.ok{color:var(--ok)}
+.status-strip .s{display:block;margin-top:3px;font-size:11.5px;color:var(--dim2);line-height:1.5}
+
+/* ---------- cards ---------- */
+.card{
+  border:1px solid var(--line);border-radius:var(--radius);
+  background:linear-gradient(168deg,var(--panel2),var(--panel));
+  padding:20px;position:relative;overflow:hidden
+}
+.grid{display:grid;gap:12px}
+.g3{grid-template-columns:repeat(3,1fr)}
+@media (max-width:900px){ .g3{grid-template-columns:1fr} }
+.eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--dim2);text-transform:uppercase;margin:0 0 7px}
+.hr{height:1px;background:var(--line);margin:14px 0}
+.btn{
+  appearance:none;border:1px solid var(--line2);background:var(--panel2);color:var(--ink);
+  font-family:var(--sans);font-weight:700;font-size:13.5px;padding:11px 16px;border-radius:11px;
+  cursor:pointer;transition:.16s;text-align:center;text-decoration:none;display:inline-flex;
+  align-items:center;justify-content:center;gap:6px;line-height:1.2
+}
+.btn:hover{border-color:var(--line2);transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(135deg,var(--flame),var(--ember));color:#180a03;border-color:transparent;box-shadow:0 8px 22px rgba(255,122,69,.24);font-weight:820}
+@media (prefers-color-scheme: light){ .btn.primary{color:#fff} }
+.btn.small{padding:8px 12px;font-size:12.5px;border-radius:9px}
+.badge{font-family:var(--mono);font-size:10px;padding:2px 7px;border-radius:5px;border:1px solid var(--line);color:var(--dim);white-space:nowrap}
+.badge.hot{color:var(--ember);border-color:color-mix(in srgb,var(--ember) 45%,transparent)}
+.badge.vio{color:var(--violet);border-color:color-mix(in srgb,var(--violet) 45%,transparent)}
+.badge.warn{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 40%,transparent)}
+
+/* ---------- tool cards ---------- */
+.tool-list{display:grid;gap:14px}
+.tool-card{padding:22px}
+.tool-head{display:flex;align-items:flex-start;gap:12px}
+.tool-rank{
+  font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.04em;
+  width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;
+  background:rgba(184,146,255,.12);border:1px solid rgba(184,146,255,.32);color:var(--violet)
+}
+.tool-title{flex:1;min-width:0}
+.tool-title h3{margin:0;font-size:19px;letter-spacing:-.025em}
+.tool-title .tiny{margin:2px 0 0}
+.tool-head .badge{margin-left:auto;flex:none;margin-top:3px}
+@media (max-width:560px){
+  .tool-head{flex-wrap:wrap}
+  .tool-head .badge{margin-left:46px}
+}
+.tool-tag{margin:12px 0 0;font-size:14.5px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.fit{
+  display:flex;gap:9px;align-items:flex-start;margin:12px 0 0;padding:11px 13px;border-radius:12px;
+  border:1px solid color-mix(in srgb,var(--cyan) 26%,var(--line));background:rgba(91,231,212,.06);
+  font-size:13px;line-height:1.6;color:var(--dim)
+}
+.fit-k{flex:none;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);padding-top:3px}
+.feat{margin:12px 0 0;padding-left:18px;font-size:13px;line-height:1.7;color:var(--dim)}
+.feat li{margin:3px 0}
+.tool-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+@media (max-width:700px){ .tool-meta{grid-template-columns:1fr} }
+.tool-meta > div{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:10px 12px}
+.tool-meta .k{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim2)}
+.tool-meta .v{display:block;margin-top:3px;font-size:12.5px;line-height:1.55;color:var(--ink)}
+.tool-meta .v b{color:var(--gold);font-weight:800}
+.tool-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
+.tool-actions .btn{flex:0 1 auto}
+@media (max-width:520px){ .tool-actions .btn{flex:1 1 100%} }
+.link-state{font-family:var(--mono);font-size:10.5px;letter-spacing:.02em;color:var(--dim2)}
+.link-state.live{color:var(--ok)}
+.tool-warn{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.tool-warn summary{
+  cursor:pointer;font-size:12px;font-weight:700;color:var(--gold);list-style:none
+}
+.tool-warn summary::-webkit-details-marker{display:none}
+.tool-warn summary::before{content:"⚠ "}
+.tool-warn ul{margin:8px 0 0;padding-left:18px;font-size:12.5px;line-height:1.65;color:var(--dim)}
+
+/* ---------- table ---------- */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:720px}
+th,td{padding:11px 13px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim2);font-weight:600;background:var(--panel)}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-family:var(--mono);letter-spacing:-.02em}
+td b{font-weight:800}
+
+/* ---------- misc blocks ---------- */
+.note{
+  display:flex;gap:10px;align-items:flex-start;padding:13px 15px;border-radius:13px;
+  border:1px solid color-mix(in srgb,var(--gold) 34%,var(--line));background:rgba(255,207,115,.07);
+  font-size:12.8px;line-height:1.65;color:var(--dim);margin:0 0 16px
+}
+.note b{color:var(--gold);flex:none;white-space:nowrap}
+.note.cool{border-color:color-mix(in srgb,var(--cyan) 30%,var(--line));background:rgba(91,231,212,.06)}
+.note.cool b{color:var(--cyan)}
+.honest-list{margin:8px 0 0;padding-left:18px;font-size:13px;line-height:1.75;color:var(--dim)}
+.honest-list li{margin:4px 0}
+.honest-list b{color:var(--ink)}
+.road{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:0}
+.road li{position:relative;padding:0 0 18px 30px;border-left:1px solid var(--line2);margin-left:6px}
+.road li:last-child{border-left-color:transparent;padding-bottom:0}
+.road li::before{content:"";position:absolute;left:-5.5px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--dim2);box-shadow:0 0 0 3px var(--bg)}
+.road li.now::before{background:var(--ember);box-shadow:0 0 0 3px var(--bg),0 0 12px var(--ember)}
+.road .t{font-weight:750;font-size:14px}
+.road .s{font-size:12.5px;color:var(--dim);margin-top:3px}
+pre.code{
+  margin:10px 0 0;padding:13px 15px;border-radius:12px;overflow-x:auto;
+  border:1px solid var(--line);background:var(--bg2);
+  font-family:var(--mono);font-size:12px;line-height:1.7;color:var(--ink)
+}
+pre.code .c{color:var(--dim2)}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);margin-top:52px;padding:26px 0 40px}
+.foot-in{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.foot-links{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px}
+.foot-links a{color:var(--dim);text-decoration:none}
+.foot-links a:hover{color:var(--ink)}
+.to-top{font-family:var(--mono);font-size:11px;color:var(--dim2);text-decoration:none}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="/">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3c2.6 5.6 1.2 8.6-1.6 11.8-3 3.4-6.9 5.9-6.9 11.4C11.5 32.3 15.3 37 20 37s8.5-4.7 8.5-10.8c0-4.2-2-6.6-4.2-9.2 0 3-1 4.8-2.6 5.8.9-4.6-.7-8.4-2.1-10.6C18 9.4 20.6 6.6 20 3z" fill="#ff7a45"/></svg>
+      <span>
+        <span class="brand-name">PHOENIX TOOLS</span>
+        <span class="brand-sub">AI GROUP · Curation</span>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="이 페이지의 섹션">
+      <a href="#top5">TOP 5</a>
+      <a href="#compare">한눈 비교</a>
+      <a href="#criteria">선정 기준</a>
+      <a href="#honest">정직 고지</a>
+      <a href="#operate">운영 방식</a>
+      <a href="/">홈</a>
+    </nav>
+    <a class="nav-cta" href="#top5">추천 보기</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="kicker">AI 툴 큐레이션 · 2026.12 기준</span>
+      <h1>매달 일하는 AI 툴 추천 —<br><span class="grad">실전 검증 TOP 5</span></h1>
+      <p class="lead">
+        쇼츠를 만들고, 반복 업무를 자동화하고, 랜딩에서 상품을 파는 일은 이제 툴 조합으로 끝납니다.
+        여기서는 <b>1인이 실제로 월 구독으로 굴릴 수 있는 5개 툴</b>만 골라, 무엇을 하는지·누구에게 맞는지·
+        무료로 어디까지 되는지·제휴 조건은 어떤지를 한 장에 정리했습니다.
+      </p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#top5">TOP 5 보기</a>
+        <a class="btn" href="#compare">수수료 한눈 비교</a>
+        <a class="btn" href="#honest">정직 고지 먼저 읽기</a>
+      </div>
+
+      <div class="status-strip">
+        <div class="cell">
+          <span class="k">제휴 링크 상태</span>
+          <span class="v warn">0/5 · 공식 링크 연결 중</span>
+          <span class="s">승인 전이라 모든 버튼이 각 툴의 공식 사이트로 연결됩니다.</span>
+        </div>
+        <div class="cell">
+          <span class="k">수수료 기준</span>
+          <span class="v">각 프로그램 공시 조건</span>
+          <span class="s">2026-12-16에 공식 페이지에서 확인 · 정책에 따라 변경될 수 있음</span>
+        </div>
+        <div class="cell">
+          <span class="k">이 페이지의 수익</span>
+          <span class="v">0원 <span class="tiny">(정직 표기)</span></span>
+          <span class="s">아직 유입·가입·정산 실적이 없습니다. 발생하면 그대로 숫자로 적습니다.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TOP 5 ================= -->
+  <section class="sec" id="top5">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">TOP 5 · 2026-12-16 확인</span>
+        <h2>고른 툴과 고른 이유</h2>
+        <p class="lead">
+          순서는 제가 붙인 <b>월 구독 상품화 가능성</b>(자동화 난이도 · 무료 플랜 · 반복 수익 구조) 기준입니다.
+          각 카드의 ‘제휴 조건’은 독자가 내는 금액과 무관하며, 이 사이트가 받는 소개 수수료입니다.
+        </p>
+      </div>
+
+      <div class="tool-list">
+        <article class="card tool-card" id="tool-elevenlabs">
+          <div class="tool-head">
+            <span class="tool-rank" aria-hidden="true">01</span>
+            <div class="tool-title">
+              <h3>ElevenLabs</h3>
+              <p class="tiny">AI 성우·더빙 · PartnerStack</p>
+            </div>
+            <span class="badge hot">22% · 첫 12개월</span>
+          </div>
+          <p class="tool-tag">🎙️ 내 목소리 대신 AI가 읽는다 — 쇼츠 나레이션·해외 더빙</p>
+          <p class="fit"><span class="fit-k">이런 사람에게</span><span>쇼츠·유튜브 나레이션을 직접 녹음하지 않으려는 제작자, 같은 영상을 여러 언어로 내보내려는 1인 사업자</span></p>
+          <ul class="feat">
+            <li>텍스트를 자연스러운 음성으로 (한국어 포함 다국어 TTS)</li>
+            <li>더빙 스튜디오 — 영상 음성을 다른 언어로 바꿔 내보내기</li>
+            <li>목소리 복제(Voice Cloning)와 음성 디자인</li>
+            <li>효과음·음악 생성, 음성-텍스트 변환</li>
+          </ul>
+          <div class="tool-meta">
+            <div>
+              <span class="k">무료로 시작</span>
+              <span class="v">무료 플랜 월 10,000 크레딧 · 유료는 Starter 월 $5부터(연 결제 기준)</span>
+            </div>
+            <div>
+              <span class="k">제휴 조건 (이 사이트가 받는 수수료)</span>
+              <span class="v"><b>22%</b> · 첫 12개월 · PartnerStack · 최소 $5 · 매월 1~15일 정산(첫 결제 후 90일 뒤부터 지급)</span>
+            </div>
+          </div>
+          <div class="tool-actions">
+            <a class="btn" href="https://elevenlabs.io" target="_blank" rel="noopener">공식 사이트 열기 →</a>
+            <span class="link-state">제휴 링크 미등록 · 공식 링크 연결 중</span>
+          </div>
+          <details class="tool-warn">
+            <summary>가입 전에 확인할 것</summary>
+            <ul>
+              <li>Business 티어는 11%, Enterprise 계약은 수수료 대상이 아닙니다.</li>
+              <li>Google Ads 등 유료 광고에 제휴 링크를 쓰는 것이 금지되어 있습니다(적발 시 프로그램 제외).</li>
+              <li>근거: <a href="https://elevenlabs.io/affiliate-partner-guide" target="_blank" rel="noopener">elevenlabs.io</a> (2026-12 확인)</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="card tool-card" id="tool-make">
+          <div class="tool-head">
+            <span class="tool-rank" aria-hidden="true">02</span>
+            <div class="tool-title">
+              <h3>Make</h3>
+              <p class="tiny">AI 에이전트·업무 자동화 · 자체 프로그램(정산 Wise)</p>
+            </div>
+            <span class="badge hot">35% · 첫 12개월</span>
+          </div>
+          <p class="tool-tag">⚙️ 시트·메일·메신저를 코드 없이 이어 붙이는 자동화</p>
+          <p class="fit"><span class="fit-k">이런 사람에게</span><span>매일 반복되는 주문 접수·재고·문의 회신을 손으로 처리하는 1인 사업자, 직원 없이 업무를 돌리려는 사람</span></p>
+          <ul class="feat">
+            <li>3,500개 이상 앱을 잇는 비주얼 시나리오 빌더</li>
+            <li>AI 에이전트(Maia)로 자연어로 자동화 만들기</li>
+            <li>라우터·필터·스케줄 실행, 무료 플랜 월 1,000 크레딧</li>
+            <li>실행 로그로 어디서 멈췄는지 확인</li>
+          </ul>
+          <div class="tool-meta">
+            <div>
+              <span class="k">무료로 시작</span>
+              <span class="v">무료 플랜 월 1,000 크레딧 · Core 월 $12부터</span>
+            </div>
+            <div>
+              <span class="k">제휴 조건 (이 사이트가 받는 수수료)</span>
+              <span class="v"><b>35%</b> · 첫 12개월 · Wise · 최소 $100 + 유료 고객 3명 조건 · 요청 후 2~3주</span>
+            </div>
+          </div>
+          <div class="tool-actions">
+            <a class="btn" href="https://www.make.com" target="_blank" rel="noopener">공식 사이트 열기 →</a>
+            <span class="link-state">제휴 링크 미등록 · 공식 링크 연결 중</span>
+          </div>
+          <details class="tool-warn">
+            <summary>가입 전에 확인할 것</summary>
+            <ul>
+              <li>35% 요율은 2026-11-01까지 결제분 기준으로 안내된 이력이 있어, 가입 전에 프로그램 페이지에서 연장 여부를 다시 확인해야 합니다.</li>
+              <li>구독 결제만 수수료 대상이고, 추가 구매(크레딧 등)는 제외됩니다.</li>
+              <li>근거: <a href="https://www.make.com/affiliate" target="_blank" rel="noopener">www.make.com</a> (2026-12 확인)</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="card tool-card" id="tool-submagic">
+          <div class="tool-head">
+            <span class="tool-rank" aria-hidden="true">03</span>
+            <div class="tool-title">
+              <h3>Submagic</h3>
+              <p class="tiny">쇼츠 AI 자막·편집 · FirstPromoter</p>
+            </div>
+            <span class="badge hot">30% · 평생</span>
+          </div>
+          <p class="tool-tag">✂️ 세로 영상 자막·컷 편집을 자동으로 — 쇼츠 제작 시간 단축</p>
+          <p class="fit"><span class="fit-k">이런 사람에게</span><span>쇼츠를 매일 올리는 크리에이터, 긴 영상을 세로 클립으로 쪼개 쓰는 사람</span></p>
+          <ul class="feat">
+            <li>자동 자막과 애니메이션 캡션(스타일 템플릿)</li>
+            <li>무음·실수 구간 자동 제거, 오디오 클린</li>
+            <li>긴 영상을 쇼츠 클립으로 잘라내기</li>
+            <li>1080p 내보내기, 워터마크 없음(Starter 기준)</li>
+          </ul>
+          <div class="tool-meta">
+            <div>
+              <span class="k">무료로 시작</span>
+              <span class="v">카드 등록 없이 시작 · Starter 월 $12부터(연 결제 기준, 월 결제 $19)</span>
+            </div>
+            <div>
+              <span class="k">제휴 조건 (이 사이트가 받는 수수료)</span>
+              <span class="v"><b>30%</b> · 고객이 구독하는 동안 계속 · PayPal 전용 · 최소 $50 · 매월 7일 자동 지급</span>
+            </div>
+          </div>
+          <div class="tool-actions">
+            <a class="btn" href="https://www.submagic.co" target="_blank" rel="noopener">공식 사이트 열기 →</a>
+            <span class="link-state">제휴 링크 미등록 · 공식 링크 연결 중</span>
+          </div>
+          <details class="tool-warn">
+            <summary>가입 전에 확인할 것</summary>
+            <ul>
+              <li>유료 광고로 발생한 가입은 수수료가 지급되지 않습니다.</li>
+              <li>할인 코드로 가입해도 추적되지만, 반대로 고객 이탈이 곧 수익 종료입니다.</li>
+              <li>근거: <a href="https://www.submagic.co/affiliate" target="_blank" rel="noopener">www.submagic.co</a> (2026-12 확인)</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="card tool-card" id="tool-systeme-io">
+          <div class="tool-head">
+            <span class="tool-rank" aria-hidden="true">04</span>
+            <div class="tool-title">
+              <h3>Systeme.io</h3>
+              <p class="tiny">AI 퍼널·이메일·랜딩 올인원 · 자체 프로그램</p>
+            </div>
+            <span class="badge hot">60% · 평생</span>
+          </div>
+          <p class="tool-tag">🧩 랜딩·이메일·판매 퍼널을 한 계정에서 — 월 구독 상품의 최소 구성</p>
+          <p class="fit"><span class="fit-k">이런 사람에게</span><span>월 구독 상품(강의·템플릿·컨설팅)을 팔려고 랜딩·메일·결제를 한 번에 묶으려는 1인 사업자</span></p>
+          <ul class="feat">
+            <li>판매 퍼널·랜딩 페이지 빌더</li>
+            <li>이메일 마케팅과 자동화 규칙</li>
+            <li>온라인 코스·커뮤니티·예약 캘린더</li>
+            <li>내 상품에 제휴 프로그램까지 붙일 수 있음</li>
+          </ul>
+          <div class="tool-meta">
+            <div>
+              <span class="k">무료로 시작</span>
+              <span class="v">무료 플랜으로 시작 · Startup 월 $17부터</span>
+            </div>
+            <div>
+              <span class="k">제휴 조건 (이 사이트가 받는 수수료)</span>
+              <span class="v"><b>60%</b> · 평생(구독 유지 기간) · PayPal 또는 계좌이체 · 최소 $30 · 매월 10일(30일 보류)</span>
+            </div>
+          </div>
+          <div class="tool-actions">
+            <a class="btn" href="https://systeme.io" target="_blank" rel="noopener">공식 사이트 열기 →</a>
+            <span class="link-state">제휴 링크 미등록 · 공식 링크 연결 중</span>
+          </div>
+          <details class="tool-warn">
+            <summary>가입 전에 확인할 것</summary>
+            <ul>
+              <li>수수료는 부가세를 뺀 금액 기준으로 계산됩니다.</li>
+              <li>제휴 링크는 www 없는 systeme.io 주소를 써야 추적됩니다.</li>
+              <li>근거: <a href="https://systeme.io/affiliate-program" target="_blank" rel="noopener">systeme.io</a> (2026-12 확인)</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="card tool-card" id="tool-n8n">
+          <div class="tool-head">
+            <span class="tool-rank" aria-hidden="true">05</span>
+            <div class="tool-title">
+              <h3>n8n</h3>
+              <p class="tiny">오픈소스 AI 워크플로우 · PartnerStack</p>
+            </div>
+            <span class="badge hot">30% · 첫 12개월</span>
+          </div>
+          <p class="tool-tag">🕸️ 자동화를 직접 소유한다 — 셀프호스팅이 가능한 워크플로우 엔진</p>
+          <p class="fit"><span class="fit-k">이런 사람에게</span><span>자동화를 코드로 통제하고 싶은 개발자형 1인 사업자, 데이터를 내 서버에 두려는 사람</span></p>
+          <ul class="feat">
+            <li>오픈소스 Community Edition — 무료 셀프호스팅</li>
+            <li>다양한 통합 노드와 AI 에이전트·MCP 노드</li>
+            <li>클라우드는 카드 등록 없이 시작</li>
+            <li>워크플로 전체를 Git으로 버전 관리(유료 플랜)</li>
+          </ul>
+          <div class="tool-meta">
+            <div>
+              <span class="k">무료로 시작</span>
+              <span class="v">Community Edition 무료 · 클라우드 Starter 월 €20부터(연 결제 기준)</span>
+            </div>
+            <div>
+              <span class="k">제휴 조건 (이 사이트가 받는 수수료)</span>
+              <span class="v"><b>30%</b> · 첫 12개월 · PayPal · 최소 €100 · 매월 정산(가입 심사 후 승인)</span>
+            </div>
+          </div>
+          <div class="tool-actions">
+            <a class="btn" href="https://n8n.io" target="_blank" rel="noopener">공식 사이트 열기 →</a>
+            <span class="link-state">제휴 링크 미등록 · 공식 링크 연결 중</span>
+          </div>
+          <details class="tool-warn">
+            <summary>가입 전에 확인할 것</summary>
+            <ul>
+              <li>수수료는 n8n Cloud 구독에만 붙습니다. 셀프호스팅(Community) 사용자는 대상이 아닙니다.</li>
+              <li>모든 종류의 유료 광고 캠페인이 금지되어 있습니다.</li>
+              <li>근거: <a href="https://n8n.io/affiliates/" target="_blank" rel="noopener">n8n.io</a> (2026-12 확인)</li>
+            </ul>
+          </details>
+        </article>
+      </div>
+
+      <p class="tiny" style="margin-top:14px">
+        ※ 가격·요금제는 각 툴의 공식 요금 페이지(2026-12-16 확인) 기준이며, 결제 통화·연 결제 할인·부가세에 따라 실제 청구액이 달라집니다.
+        수수료율과 정산 조건은 아래 <a href="#honest">정직 고지</a>를 함께 읽어 주세요.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= COMPARE ================= -->
+  <section class="sec" id="compare">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">한눈 비교</span>
+        <h2>수수료 · 기간 · 정산 · 무료 시작</h2>
+        <p class="lead">같은 ‘반복’이라도 끝나는 날이 다릅니다. 12개월 반복과 평생 반복은 3년 뒤 수익이 완전히 달라집니다.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>툴</th><th class="num">수수료</th><th>기간</th><th>정산</th><th>무료로 시작</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>ElevenLabs</b><br><span class="tiny">AI 성우·더빙</span></td>
+              <td class="num">22%</td>
+              <td>첫 12개월</td>
+              <td>PartnerStack<br><span class="tiny">PartnerStack · 최소 $5</span></td>
+              <td>무료 플랜 월 10,000 크레딧 · 유료는 Starter 월 $5부터(연 결제 기준)</td>
+            </tr>
+            <tr>
+              <td><b>Make</b><br><span class="tiny">AI 에이전트·업무 자동화</span></td>
+              <td class="num">35%</td>
+              <td>첫 12개월</td>
+              <td>자체 프로그램(정산 Wise)<br><span class="tiny">Wise · 최소 $100 + 유료 고객 3명 조건</span></td>
+              <td>무료 플랜 월 1,000 크레딧 · Core 월 $12부터</td>
+            </tr>
+            <tr>
+              <td><b>Submagic</b><br><span class="tiny">쇼츠 AI 자막·편집</span></td>
+              <td class="num">30%</td>
+              <td>평생</td>
+              <td>FirstPromoter<br><span class="tiny">PayPal 전용 · 최소 $50</span></td>
+              <td>카드 등록 없이 시작 · Starter 월 $12부터(연 결제 기준, 월 결제 $19)</td>
+            </tr>
+            <tr>
+              <td><b>Systeme.io</b><br><span class="tiny">AI 퍼널·이메일·랜딩 올인원</span></td>
+              <td class="num">60%</td>
+              <td>평생</td>
+              <td>자체 프로그램<br><span class="tiny">PayPal 또는 계좌이체 · 최소 $30</span></td>
+              <td>무료 플랜으로 시작 · Startup 월 $17부터</td>
+            </tr>
+            <tr>
+              <td><b>n8n</b><br><span class="tiny">오픈소스 AI 워크플로우</span></td>
+              <td class="num">30%</td>
+              <td>첫 12개월</td>
+              <td>PartnerStack<br><span class="tiny">PayPal · 최소 €100</span></td>
+              <td>Community Edition 무료 · 클라우드 Starter 월 €20부터(연 결제 기준)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tiny" style="margin-top:10px">
+        ‘기간’은 각 프로그램이 공개한 지급 기간입니다. 고객이 중간에 해지하면 그 달부터 수수료도 끊깁니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= CRITERIA ================= -->
+  <section class="sec" id="criteria">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">선정 기준</span>
+        <h2>왜 이 5개인가</h2>
+        <p class="lead">기능이 많은 툴이 아니라, <b>혼자서도 굴러가는 툴</b>을 골랐습니다. 아래 세 가지를 모두 넘긴 것만 남겼습니다.</p>
+      </div>
+
+      <div class="grid g3">
+        <div class="card">
+          <p class="eyebrow">Criterion 01</p>
+          <h3>반복 수익 구조</h3>
+          <p class="tiny" style="color:var(--dim);font-size:13px;margin-top:8px">
+            한 번 소개하고 끝나는 일회성 수수료가 아니라, 고객이 구독을 유지하는 동안 매달 정산되는 프로그램만 넣었습니다.
+            12개월 반복(ElevenLabs·Make·n8n)과 평생 반복(Submagic·Systeme.io)을 구분해 표기했습니다.
+          </p>
+        </div>
+        <div class="card">
+          <p class="eyebrow">Criterion 02</p>
+          <h3>혼자서 운영 가능</h3>
+          <p class="tiny" style="color:var(--dim);font-size:13px;margin-top:8px">
+            직원·개발팀 없이 계정 하나로 시작할 수 있고, 한국어 콘텐츠 제작(쇼츠·블로그·랜딩)에 바로 쓰이는 툴입니다.
+            자동화는 코드 없이(Make) 또는 코드로(n8n) 두 갈래로 남겨 두었습니다.
+          </p>
+        </div>
+        <div class="card">
+          <p class="eyebrow">Criterion 03</p>
+          <h3>무료로 먼저 확인</h3>
+          <p class="tiny" style="color:var(--dim);font-size:13px;margin-top:8px">
+            결제 전에 무료 플랜이나 카드 등록 없는 시작이 가능한지 확인했습니다.
+            무료로 써 보고 판단할 수 없는 툴은 추천 목록에 넣지 않았습니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="note cool" style="margin-top:14px">
+        <b>이 페이지의 구조</b>
+        <span>
+          독자가 이 페이지의 링크로 가입하면 <b>독자가 내는 금액은 그대로</b>이고, 각 프로그램이 이 사이트에 소개 수수료를 지급합니다.
+          그래서 추천 기준을 먼저 공개합니다. 수수료율이 높은 툴이 항상 좋은 툴은 아니며, 위 5개는 순서와 무관하게 각자의 자리가 있습니다.
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= OPERATE ================= -->
+  <section class="sec" id="operate">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">운영 방식</span>
+        <h2>링크 하나 등록하면 콘텐츠 전체가 연결됩니다</h2>
+        <p class="lead">
+          쇼츠·블로그의 모든 유입은 이 페이지 <span class="mono">/tools/</span> 하나로 모으고, 실제 제휴 링크는 이 페이지 안에서만 관리합니다.
+          그래야 링크가 바뀌어도 이미 올린 콘텐츠를 다시 손대지 않아도 됩니다.
+        </p>
+      </div>
+
+      <ol class="road">
+        <li class="now">
+          <div class="t">1. 프로그램 가입 → 승인 → 추적 링크 발급</div>
+          <div class="s">ElevenLabs·Make·Submagic·Systeme.io·n8n 각각의 제휴 페이지에서 신청합니다. 승인 전에는 링크가 발급되지 않습니다.</div>
+        </li>
+        <li>
+          <div class="t">2. <span class="mono">affiliate-tools/links.json</span> 의 <span class="mono">affiliateUrl</span> 에 붙여넣기</div>
+          <div class="s">발급받은 추적 URL만 넣습니다. 비어 있으면 페이지는 공식 사이트로 연결하고 ‘제휴 링크 미등록’을 표시합니다.</div>
+        </li>
+        <li>
+          <div class="t">3. 페이지 다시 만들기</div>
+          <div class="s"><span class="mono">python3 phoenix-astra/tools/build-tools.py</span> — 링크가 등록된 카드는 자동으로 ‘제휴 링크’ 표시와 함께 추적 URL로 바뀝니다.</div>
+        </li>
+        <li>
+          <div class="t">4. 배포</div>
+          <div class="s">생성된 <span class="mono">phoenix-astra/deploy-repo/tools/index.html</span> 을 푸시하면 <span class="mono">https://ai.phoenix-uos.com/tools/</span> 에 반영됩니다.</div>
+        </li>
+        <li>
+          <div class="t">5. 콘텐츠 발행</div>
+          <div class="s">쇼츠 5편·블로그 5편의 주제와 대본·초안은 <span class="mono">affiliate-tools/topics.json</span> 에 있습니다. 모든 설명·본문의 마지막 링크는 <span class="mono">https://ai.phoenix-uos.com/tools/</span> 하나로 통일합니다.</div>
+        </li>
+      </ol>
+
+      <pre class="code"><span class="c"># 링크 등록 후 재빌드 (예)</span>
+python3 phoenix-astra/tools/build-tools.py
+<span class="c"># → deploy-repo/tools/index.html 갱신, 제휴 링크 0/5 등록 상태 표시</span>
+cd phoenix-astra/deploy-repo &amp;&amp; git add tools/index.html &amp;&amp; git commit -m "tools: 제휴 링크 갱신" &amp;&amp; git push</pre>
+      <p class="tiny" style="margin-top:10px">
+        지금은 제휴 링크 0/5 등록 상태입니다. 링크를 넣기 전에는 어떤 버튼도 수익을 만들지 않습니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= HONEST ================= -->
+  <section class="sec" id="honest">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">정직 고지</span>
+        <h2>추천 전에 알아야 할 것</h2>
+        <p class="lead">수수료율은 홍보 문구가 아니라 계약 조건입니다. 아래 네 가지를 먼저 확인하세요.</p>
+      </div>
+
+      <div class="note">
+        <b>아직 실적 없음</b>
+        <span>
+          2026-12-16 기준 이 사이트의 제휴 링크 등록 <b>0건</b>, 제휴 수익 <b>0원</b>입니다.
+          ‘실전 검증 TOP 5’의 검증은 <b>① 프로그램이 실제로 공개되어 있는지 ② 요금·수수료·정산 조건을 공식 페이지에서 확인했는지</b>를 뜻합니다.
+          5개 툴을 오래 유료로 써 보며 성능을 비교한 기록은 아직 없으므로, 그런 척하지 않습니다.
+        </span>
+      </div>
+
+      <div class="grid g3">
+        <div class="card">
+          <p class="eyebrow">Caution 01</p>
+          <h3>유료 광고는 대부분 금지</h3>
+          <ul class="honest-list">
+            <li><b>ElevenLabs</b> — Google Ads 등 유료 광고에 제휴 링크 사용 금지</li>
+            <li><b>Submagic</b> — 유료 광고 유입은 수수료 미지급</li>
+            <li><b>n8n</b> — 모든 종류의 유료 광고 캠페인 금지</li>
+            <li>즉, 이 구조는 <b>광고비를 쓰는 사업이 아니라 콘텐츠를 쌓는 사업</b>입니다.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <p class="eyebrow">Caution 02</p>
+          <h3>수수료율은 바뀝니다</h3>
+          <ul class="honest-list">
+            <li>수수료율·지급 기간은 프로그램이 예고 없이 바꿀 수 있습니다.</li>
+            <li>Make의 35%는 2026-11-01까지 결제분 기준으로 안내된 이력이 있어 가입 전 재확인이 필요합니다.</li>
+            <li>고객이 해지하면 그 달부터 수수료도 0이 됩니다.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <p class="eyebrow">Caution 03</p>
+          <h3>표기 의무와 세금</h3>
+          <ul class="honest-list">
+            <li>제휴 링크 근처에는 <b>“이 글은 제휴 활동으로 수수료를 받습니다”</b>를 표시해야 합니다(공정위 추천·보증 심사지침).</li>
+            <li>해외 프로그램 정산금은 소득입니다. 사업자 여부·금액에 따라 종합소득세 신고 대상이 됩니다.</li>
+            <li>정산은 달러·유로 기준이라 환율과 수취 수수료가 붙습니다.</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="tiny" style="margin-top:14px">
+        이 페이지는 특정 툴의 성능·수익을 보장하지 않습니다. 가입·결제 판단과 그 결과는 이용자 본인의 몫입니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= NEXT ================= -->
+  <section class="sec" id="next">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">다음 단계</span>
+        <h2>이 페이지 다음에 할 일</h2>
+      </div>
+      <div class="grid g3">
+        <div class="card">
+          <p class="eyebrow">Step 1</p>
+          <h3>5개 프로그램 가입</h3>
+          <p class="tiny" style="color:var(--dim);font-size:13px;margin-top:8px">사업자등록 전이라면 개인 자격으로 신청 가능한 프로그램(ElevenLabs·Make·Systeme.io·Submagic)부터 시작합니다. n8n은 심사가 있습니다.</p>
+        </div>
+        <div class="card">
+          <p class="eyebrow">Step 2</p>
+          <h3>쇼츠 5편 · 블로그 5편</h3>
+          <p class="tiny" style="color:var(--dim);font-size:13px;margin-top:8px">대본과 초안은 <span class="mono">affiliate-tools/topics.json</span> 에 준비되어 있습니다. 발행할 때마다 이 페이지 하나로 유입을 모읍니다.</p>
+        </div>
+        <div class="card">
+          <p class="eyebrow">Step 3</p>
+          <h3>숫자로 확인</h3>
+          <p class="tiny" style="color:var(--dim);font-size:13px;margin-top:8px">링크 클릭 → 가입 → 첫 결제 → 정산까지 각 대시보드에서 확인하고, 이 페이지의 수익 표기도 실제 숫자로 바꿉니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="sec" id="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">문의</span>
+        <h2>이 툴을 우리 업무에 붙일 수 있을까?</h2>
+        <p class="lead">자동화 설계·콘텐츠 제작 문의는 아래 메일로 받습니다. 답장은 사람이 직접 씁니다.</p>
+      </div>
+      <div class="card">
+        <p class="eyebrow">Contact</p>
+        <h3><a href="mailto:gyuhyo8631@gmail.com" style="color:var(--ink);text-decoration:none">gyuhyo8631@gmail.com</a></h3>
+        <p class="tiny" style="margin-top:8px">PHOENIX AI GROUP · 운영: 김규효 · <a href="https://ai.phoenix-uos.com/">ai.phoenix-uos.com</a></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <p class="tiny" style="margin:0;max-width:60ch">이 페이지의 링크 일부는 제휴(어필리에이트) 링크입니다. 링크를 통해 가입하시면 독자가 내는 금액은 그대로이고, 이 사이트가 각 프로그램에서 소개 수수료를 받습니다. 지금은 제휴 링크가 아직 등록되기 전이라 모든 버튼이 각 툴의 공식 사이트로 연결됩니다.</p>
+    <div class="foot-links">
+      <a href="/">PHOENIX AI GROUP</a>
+      <a href="/farm/">고려산삼영농조합</a>
+      <a href="#top">맨 위로</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var nav = document.getElementById('nav');
+  if(!nav) return;
+  var onScroll = function(){
+    if (window.scrollY > 8) nav.classList.add('stuck'); else nav.classList.remove('stuck');
+  };
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>
