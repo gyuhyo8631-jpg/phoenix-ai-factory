@@ -244,6 +244,24 @@ footer{border-top:1px solid var(--line);margin-top:52px;padding:26px 0 40px}
 .foot-links a{color:var(--dim);text-decoration:none}
 .foot-links a:hover{color:var(--ink)}
 .to-top{font-family:var(--mono);font-size:11px;color:var(--dim2);text-decoration:none}
+
+/* ---------- print (PDF·인쇄) ---------- */
+@media print{
+  body{background:#fff;color:#111}
+  body::before,body::after{display:none}
+  .nav{position:static;background:none;border-bottom:1px solid #ccc}
+  .nav-cta,.hero-actions,.link-state{display:none}
+  /* 그라데이션 글자는 인쇄·PDF에서 배경이 빠져 사라지므로 단색으로 대체 */
+  .hero h1 .grad{
+    background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;
+    color:#5a35b8!important;-webkit-text-fill-color:#5a35b8!important
+  }
+  .card,.status-strip .cell,.tool-meta > div,.table-wrap{border:1px solid #ccc!important;background:#fff!important}
+  .sec{padding:18px 0 0}
+  section{break-inside:auto}
+  .tool-card,.card{break-inside:avoid}
+  a{color:#111;text-decoration:none}
+}
 </style>
 </head>
 <body>
@@ -798,12 +816,26 @@ cd phoenix-astra/deploy-repo &amp;&amp; git add tools/index.html &amp;&amp; git 
 <script>
 (function(){
   var nav = document.getElementById('nav');
-  if(!nav) return;
-  var onScroll = function(){
-    if (window.scrollY > 8) nav.classList.add('stuck'); else nav.classList.remove('stuck');
-  };
-  window.addEventListener('scroll', onScroll, {passive:true});
-  onScroll();
+  if(nav){
+    var onScroll = function(){
+      if (window.scrollY > 8) nav.classList.add('stuck'); else nav.classList.remove('stuck');
+    };
+    window.addEventListener('scroll', onScroll, {passive:true});
+    onScroll();
+  }
+  // 인쇄·PDF에서는 접혀 있는 '가입 전에 확인할 것' 도 펼쳐서 함께 나가게 한다.
+  var opened = [];
+  window.addEventListener('beforeprint', function(){
+    opened = [];
+    var list = document.querySelectorAll('details.tool-warn');
+    for (var i = 0; i < list.length; i++){
+      if (!list[i].open){ list[i].open = true; opened.push(list[i]); }
+    }
+  });
+  window.addEventListener('afterprint', function(){
+    for (var i = 0; i < opened.length; i++) opened[i].open = false;
+    opened = [];
+  });
 })();
 </script>
 </body>
