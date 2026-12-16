@@ -50,7 +50,7 @@ AI 비즈니스 문서 공장 · ASTRA 2.0 양자내성 진본 증명 · AI 에�
 - 라이브: https://ai.phoenix-uos.com/tools/
 - 2026-12-16에 확인한 AI 툴 5개(ElevenLabs · Make · Submagic · Systeme.io · n8n)의 소개·무료 시작 방법·제휴 조건·주의사항을 한 장에 정리한 큐레이션 페이지. 쇼츠·블로그 유입은 모두 이 페이지 하나로 모읍니다.
 - **생성 파일입니다.** 손으로 고치지 말고 `affiliate-tools/links.json`(링크·수수료) 을 고친 뒤 `python3 phoenix-astra/tools/build-tools.py` 로 다시 만듭니다. 템플릿은 `phoenix-astra/build-parts/tools.tpl.html`.
-- 제휴 링크는 아직 **0/5 등록**(승인 전)이라 모든 버튼이 각 툴의 공식 사이트로 연결되고, 페이지에 `제휴 링크 미등록 · 공식 링크 연결 중` 이 표시됩니다. 링크를 넣으면 해당 카드만 `지금 시작하기` + `rel="sponsored nofollow noopener"` 로 바뀝니다.
+- 제휴 링크는 **1/5 등록**(2026-12-16 Systeme.io 실제 추적 링크 반영) 상태입니다. Systeme.io 카드는 `지금 시작하기` + `rel="sponsored nofollow noopener"` 로 추적 링크에 연결되고, 나머지 4개 버튼은 각 툴의 공식 사이트로 연결되며 페이지에 `제휴 링크 미등록 · 공식 링크 연결 중` 이 표시됩니다.
 - 콘텐츠 주제 10개(쇼츠 대본 5편 · 블로그 초안 5편)는 `affiliate-tools/topics.json` 에 있고, 모든 CTA 는 이 페이지 주소로 통일되어 있습니다.
 - 검사: `python3 phoenix-astra/tests/test_site.py` [25]·[26] (정적·생성기 재현성), `python3 phoenix-astra/tests/check_tools.py` (실제 크롬 렌더·콘솔 오류·스크린샷).
 

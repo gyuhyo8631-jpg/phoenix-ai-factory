@@ -1,7 +1,7 @@
 <!-- 생성 파일: 손으로 고치지 마세요.
      생성기: phoenix-astra/tools/build-tools.py
      데이터: affiliate-tools/links.json (updated 2026-12-16)
-     제휴 링크 상태: 0/5 · 공식 링크 연결 중 — affiliateUrl 이 null 인 툴은 officialUrl(공식 사이트)로 연결하고
+     제휴 링크 상태: 1/5 등록 — affiliateUrl 이 null 인 툴은 officialUrl(공식 사이트)로 연결하고
      '제휴 링크 미등록(공식 링크 연결 중)' 을 화면에 표시한다. 가짜 제휴 링크·추정 수익 금지. -->
 <!DOCTYPE html>
 <html lang="ko">
@@ -312,8 +312,8 @@ footer{border-top:1px solid var(--line);margin-top:52px;padding:26px 0 40px}
       <div class="status-strip">
         <div class="cell">
           <span class="k">제휴 링크 상태</span>
-          <span class="v warn">0/5 · 공식 링크 연결 중</span>
-          <span class="s">승인 전이라 모든 버튼이 각 툴의 공식 사이트로 연결됩니다.</span>
+          <span class="v warn">1/5 등록</span>
+          <span class="s">링크가 등록된 툴은 추적 링크로, 나머지는 각 툴의 공식 사이트로 연결됩니다.</span>
         </div>
         <div class="cell">
           <span class="k">수수료 기준</span>
@@ -493,8 +493,8 @@ footer{border-top:1px solid var(--line);margin-top:52px;padding:26px 0 40px}
             </div>
           </div>
           <div class="tool-actions">
-            <a class="btn" href="https://systeme.io" target="_blank" rel="noopener">공식 사이트 열기 →</a>
-            <span class="link-state">제휴 링크 미등록 · 공식 링크 연결 중</span>
+            <a class="btn primary" href="https://systeme.io/?sa=sa0288983671235968de259579fcb5c7c2e72d0ea7" target="_blank" rel="sponsored nofollow noopener">지금 시작하기 →</a>
+            <span class="link-state live">제휴 링크 등록됨</span>
           </div>
           <details class="tool-warn">
             <summary>가입 전에 확인할 것</summary>
@@ -698,10 +698,10 @@ footer{border-top:1px solid var(--line);margin-top:52px;padding:26px 0 40px}
 
       <pre class="code"><span class="c"># 링크 등록 후 재빌드 (예)</span>
 python3 phoenix-astra/tools/build-tools.py
-<span class="c"># → deploy-repo/tools/index.html 갱신, 제휴 링크 0/5 등록 상태 표시</span>
+<span class="c"># → deploy-repo/tools/index.html 갱신, 제휴 링크 1/5 등록 상태 표시</span>
 cd phoenix-astra/deploy-repo &amp;&amp; git add tools/index.html &amp;&amp; git commit -m "tools: 제휴 링크 갱신" &amp;&amp; git push</pre>
       <p class="tiny" style="margin-top:10px">
-        지금은 제휴 링크 0/5 등록 상태입니다. 링크를 넣기 전에는 어떤 버튼도 수익을 만들지 않습니다.
+        지금은 제휴 링크 1/5 등록 상태입니다. 링크를 넣지 않은 카드는 어떤 수익도 만들지 않습니다.
       </p>
     </div>
   </section>
@@ -718,7 +718,7 @@ cd phoenix-astra/deploy-repo &amp;&amp; git add tools/index.html &amp;&amp; git 
       <div class="note">
         <b>아직 실적 없음</b>
         <span>
-          2026-12-16 기준 이 사이트의 제휴 링크 등록 <b>0건</b>, 제휴 수익 <b>0원</b>입니다.
+          2026-12-16 기준 이 사이트의 제휴 링크 등록 <b>1건</b>, 제휴 수익 <b>0원</b>입니다.
           ‘실전 검증 TOP 5’의 검증은 <b>① 프로그램이 실제로 공개되어 있는지 ② 요금·수수료·정산 조건을 공식 페이지에서 확인했는지</b>를 뜻합니다.
           5개 툴을 오래 유료로 써 보며 성능을 비교한 기록은 아직 없으므로, 그런 척하지 않습니다.
         </span>
@@ -808,7 +808,7 @@ cd phoenix-astra/deploy-repo &amp;&amp; git add tools/index.html &amp;&amp; git 
 
 <footer>
   <div class="wrap foot-in">
-    <p class="tiny" style="margin:0;max-width:60ch">이 페이지의 링크 일부는 제휴(어필리에이트) 링크입니다. 링크를 통해 가입하시면 독자가 내는 금액은 그대로이고, 이 사이트가 각 프로그램에서 소개 수수료를 받습니다. 지금은 제휴 링크가 아직 등록되기 전이라 모든 버튼이 각 툴의 공식 사이트로 연결됩니다.</p>
+    <p class="tiny" style="margin:0;max-width:60ch">이 페이지의 링크 일부는 제휴(어필리에이트) 링크입니다. 링크를 통해 가입하시면 독자가 내는 금액은 그대로이고, 이 사이트가 각 프로그램에서 소개 수수료를 받습니다. 지금은 Systeme.io 한 곳의 제휴 링크가 등록되어 추적 링크로 연결되고, 나머지 툴은 각 툴의 공식 사이트로 연결됩니다.</p>
     <div class="foot-links">
       <a href="/">PHOENIX AI GROUP</a>
       <a href="/farm/">고려산삼영농조합</a>
