@@ -911,20 +911,6 @@ footer{padding:44px 0 40px;margin-top:26px;border-top:1px solid var(--line)}
     });
   });
 
-  // 주소의 ?pick=상품&opt=옵션 으로 주문서를 미리 채운다 (예: /pay/?pick=automation-build&opt=shield)
-  try {
-    var query = new URLSearchParams(window.location.search);
-    var pickId = query.get('pick'), optId = query.get('opt');
-    if (pickId && byId(pickId)){
-      selP.value = pickId;
-      fillOptions();
-      if (optId && optOf(byId(pickId), optId)){
-        $('fOption').value = optId;
-        updateTotal();
-      }
-    }
-  } catch (err) {}
-
   // ---- 주문번호 ----
   function pad(n){ return (n<10?'0':'') + n; }
   function stamp(d){
@@ -1072,6 +1058,20 @@ footer{padding:44px 0 40px;margin-top:26px;border-top:1px solid var(--line)}
     $('ticketHelp').hidden = false;
     $('fMemo').value = '';
   });
+
+  // 주소의 ?pick=상품&opt=옵션 으로 주문서를 미리 채운다 (예: /pay/?pick=automation-build&opt=shield)
+  try {
+    var query = new URLSearchParams(window.location.search);
+    var pickId = query.get('pick'), optId = query.get('opt');
+    if (pickId && byId(pickId)){
+      selP.value = pickId;
+      fillOptions();
+      if (optId && optOf(byId(pickId), optId)){
+        $('fOption').value = optId;
+        updateTotal();
+      }
+    }
+  } catch (err) {}
 
   // ---- 초기화 ----
   fillOptions();
