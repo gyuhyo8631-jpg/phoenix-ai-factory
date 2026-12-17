@@ -267,6 +267,7 @@ footer{padding:44px 0 40px;margin-top:26px;border-top:1px solid var(--line)}
       <a href="#deposit">입금 안내</a>
       <a href="#policy">환불·개인정보</a>
       <a href="/tools/">🧰 AI 툴 추천</a>
+      <a href="/security/">🛡️ AI Shield</a>
       <a href="/farm/">🌿 산양삼 농장</a>
       <a href="/">홈</a>
     </nav>
@@ -420,10 +421,12 @@ footer{padding:44px 0 40px;margin-top:26px;border-top:1px solid var(--line)}
             <li><span>랜딩·이메일·결제 퍼널 1개 구축</span><b>상담 후 견적</b></li>
             <li><span>쇼츠·블로그 자동 발행 파이프라인</span><b>상담 후 견적</b></li>
             <li><span>주문·문의 자동 접수·회신 자동화</span><b>상담 후 견적</b></li>
+            <li><span>AI 프롬프트 인젝션·자동화 공격 방어(PHOENIX AI Shield) 구축</span><b>상담 후 견적</b></li>
           </ul>
           <ul class="pinc">
             <li>현재 업무 확인 → 자동화할 3가지 선정</li>
             <li>구축·시험 운전 → 인수인계 문서와 실행 로그</li>
+            <li>보안 방어(PHOENIX AI Shield) 규칙 맞춤 설정·가드 연결 포함</li>
             <li>1개월 무상 수정 (구축 범위 안)</li>
             <li>쓰는 툴은 무료 플랜부터 — 결제 전에 확인</li>
           </ul>
@@ -802,12 +805,18 @@ footer{padding:44px 0 40px;margin-top:26px;border-top:1px solid var(--line)}
           "id": "order",
           "label": "주문·문의 자동 접수·회신 자동화",
           "price": null
+        },
+        {
+          "id": "shield",
+          "label": "AI 프롬프트 인젝션·자동화 공격 방어(PHOENIX AI Shield) 구축",
+          "price": null
         }
       ],
       "summary": "매일 손으로 하던 발행·주문 접수·회신을 자동으로 돌아가게 만듭니다. 범위와 기간을 상담으로 정하고 견적을 보낸 뒤 시작합니다.",
       "includes": [
         "현재 업무 확인 → 자동화할 3가지 선정",
         "구축·시험 운전 → 인수인계 문서와 실행 로그",
+        "보안 방어(PHOENIX AI Shield) 규칙 맞춤 설정·가드 연결 포함",
         "1개월 무상 수정 (구축 범위 안)",
         "쓰는 툴은 무료 플랜부터 — 결제 전에 확인"
       ],
@@ -901,6 +910,20 @@ footer{padding:44px 0 40px;margin-top:26px;border-top:1px solid var(--line)}
       try { $('fName').focus(); } catch(err){}
     });
   });
+
+  // 주소의 ?pick=상품&opt=옵션 으로 주문서를 미리 채운다 (예: /pay/?pick=automation-build&opt=shield)
+  try {
+    var query = new URLSearchParams(window.location.search);
+    var pickId = query.get('pick'), optId = query.get('opt');
+    if (pickId && byId(pickId)){
+      selP.value = pickId;
+      fillOptions();
+      if (optId && optOf(byId(pickId), optId)){
+        $('fOption').value = optId;
+        updateTotal();
+      }
+    }
+  } catch (err) {}
 
   // ---- 주문번호 ----
   function pad(n){ return (n<10?'0':'') + n; }

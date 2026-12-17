@@ -434,6 +434,34 @@ footer .mono-line{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;t
   .pay-go{width:100%;text-align:center;padding:11px 13px}
 }
 
+/* ---------- 🛡️ PHOENIX AI Shield (/security/) ---------- */
+.shield-band{padding:0 0 30px}
+.shield-card{
+  display:flex;align-items:center;gap:16px;text-decoration:none;color:inherit;
+  border:1px solid color-mix(in srgb,var(--cyan) 40%,var(--line));
+  border-radius:var(--radius);padding:18px 20px;
+  background:linear-gradient(120deg,rgba(91,231,212,.14),rgba(184,146,255,.07) 55%,var(--panel));
+  transition:.18s
+}
+.shield-card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--cyan) 66%,var(--line))}
+.shield-card:active{transform:scale(.995)}
+.shield-ico{
+  width:46px;height:46px;flex:none;border-radius:13px;display:grid;place-items:center;
+  font-size:23px;line-height:1;background:rgba(91,231,212,.14);border:1px solid rgba(91,231,212,.34)
+}
+.shield-txt{flex:1;min-width:0}
+.shield-txt b{display:block;font-size:15.5px;font-weight:800;letter-spacing:-.02em}
+.shield-txt span{display:block;font-size:12.5px;color:var(--dim);margin-top:4px;line-height:1.55}
+.shield-go{
+  flex:none;font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:var(--cyan);
+  border:1px solid rgba(91,231,212,.38);border-radius:10px;padding:9px 13px;white-space:nowrap
+}
+@media (max-width:640px){
+  .shield-card{flex-wrap:wrap;gap:12px;padding:16px}
+  .shield-txt{flex-basis:calc(100% - 62px)}
+  .shield-go{width:100%;text-align:center;padding:11px 13px}
+}
+
 /* ---------- 🏢 부서별 실행 지시 · 판매 방식 ---------- */
 .badge.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 40%,transparent)}
 .badge.warn{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 40%,transparent)}
@@ -598,6 +626,7 @@ footer .mono-line{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;t
       <a href="#departments">🏢 부서·판매</a>
       <a href="/tools/">🧰 AI 툴 추천</a>
       <a href="/pay/">🧾 주문·결제</a>
+      <a href="/security/">🛡️ AI Shield</a>
       <a href="#contact">도입 문의</a>
       <a href="#exchange">ASTRA 거래소</a>
       <a href="#vision">7차 산업 비전</a>
@@ -627,6 +656,7 @@ footer .mono-line{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;t
         <a class="btn" id="ai-hero" href="#ai-assistant">🤖 AI 업무 비서</a>
         <a class="btn" href="#departments">🏢 부서별 지시·판매</a>
         <a class="btn" href="/pay/">🧾 주문·결제 (4종 상품)</a>
+        <a class="btn" href="/security/">🛡️ AI 해킹 방어 검사기</a>
       </div>
       <div class="hero-chips">
         <span class="chip"><span class="dot"></span>NIST FIPS 204 · ML-DSA-65</span>
@@ -681,6 +711,20 @@ footer .mono-line{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;t
           <span>AI Founder OS 디지털 파일 · 고려산삼 산양삼 직거래 · 두둑 분양·돌봄 구독 · AI 자동화 구축 의뢰. 상품을 고르면 주문번호와 총액이 바로 나오고, 주문서를 메일로 한 번에 보냅니다(무통장 입금).</span>
         </span>
         <span class="pay-go">바로가기 →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ================= AI SHIELD (/security/) ================= -->
+  <section class="shield-band">
+    <div class="wrap">
+      <a class="shield-card" href="/security/">
+        <span class="shield-ico" aria-hidden="true">🛡️</span>
+        <span class="shield-txt">
+          <b>PHOENIX AI Shield — AI 해킹·프롬프트 인젝션 방어 검사기</b>
+          <span>프롬프트를 붙여 넣으면 위험도(0~100)와 공격 유형, 차단 여부, 정제된 안전 출력이 바로 나옵니다. 프롬프트 인젝션·탈옥, API 키 유출(DLP), SQL·쉘 인젝션, 봇 자동화 공격을 규칙 기반으로 1차 방어하고, 같은 엔진의 Python 프로그램(phoenix_ai_shield.py)을 무료로 내려받아 내 서버에서 실행할 수 있습니다.</span>
+        </span>
+        <span class="shield-go">검사하기 →</span>
       </a>
     </div>
   </section>
