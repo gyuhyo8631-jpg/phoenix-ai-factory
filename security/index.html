@@ -840,7 +840,7 @@ function shDetectDlp(text){
     var count = 0, re = new RegExp(sec.re.source, sec.re.flags.indexOf('g') >= 0 ? sec.re.flags : sec.re.flags + 'g');
     var m;
     while ((m = re.exec(text)) !== null){
-      var value = m[1] !== undefined && sec.check ? m[1] : m[0];
+      var value = (m.length > 1 && m[1] !== undefined) ? m[1] : m[0];
       var offset = m.index + (m[0].length - value.length);
       if (sec.check === 'rrn' && !shValidRrn(value.replace(/[^0-9]/g, ''))) continue;
       if (sec.check === 'card' && !shLuhn(value.replace(/[^0-9]/g, ''))) continue;
@@ -1060,7 +1060,15 @@ function shRun(){
       shRun();
     });
   }
-  shRender(shieldScan(input ? input.value : ''));
+  if (input && input.value.trim()) { shRun(); }
+  else {
+    var badge0 = document.getElementById('scanVerdict');
+    var score0 = document.getElementById('scanScore');
+    if (badge0) { badge0.textContent = '대기 중'; badge0.className = 'vbadge'; }
+    if (score0) score0.textContent = '0';
+    var safe0 = document.getElementById('scanSafe');
+    if (safe0) safe0.textContent = '—';
+  }
 })();
 
 window.__shield = { scan: shieldScan, presets: SHIELD_PRESETS, rules: SHIELD_RULES,
