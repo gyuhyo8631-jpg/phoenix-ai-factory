@@ -54,6 +54,16 @@ AI 비즈니스 문서 공장 · ASTRA 2.0 양자내성 진본 증명 · AI 에�
 - 콘텐츠 주제 10개(쇼츠 대본 5편 · 블로그 초안 5편)는 `affiliate-tools/topics.json` 에 있고, 모든 CTA 는 이 페이지 주소로 통일되어 있습니다.
 - 검사: `python3 phoenix-astra/tests/test_site.py` [25]·[26] (정적·생성기 재현성), `python3 phoenix-astra/tests/check_tools.py` (실제 크롬 렌더·콘솔 오류·스크린샷).
 
+## AI 해킹 방어 — `/security/` (PHOENIX AI SHIELD)
+
+- 라이브: https://ai.phoenix-uos.com/security/ · 프로그램 내려받기: https://ai.phoenix-uos.com/security/phoenix_ai_shield.py
+- 브라우저 안에서 도는 검사기: 문장·프롬프트·코드·로그를 넣으면 위험도(0~100) · 공격 유형 · 차단 여부 · 정제된 안전 출력 · 권장 조치를 바로 보여줍니다. 프리셋 4종(프롬프트 인젝션 / API 키 탈취 / SQL·명령 인젝션 / 정상 요청). 입력은 서버로 전송·저장되지 않습니다.
+- 함께 배포하는 `phoenix_ai_shield.py`는 같은 규칙표를 쓰는 실제 방어 프로그램입니다(표준 라이브러리만, Python 3.8+). `scan` · `serve`(HTTP 방어 서버) · `hash`/`verify`(SHA3-256 파일 봉인) · `selftest`. 페이지에 적힌 SHA3-256 지문은 배포 파일에서 직접 계산한 값입니다.
+- **생성 파일입니다.** `python3 phoenix-astra/tools/build-security.py` (또는 `build.py`) 로 다시 만들고, 템플릿은 `phoenix-astra/build-parts/security.tpl.html`, 원본 프로그램은 `phoenix-astra/code/phoenix_ai_shield.py` 입니다.
+- 의뢰 연결: `/pay/?pick=automation-build&opt=shield` — 주문서가 「AI 프롬프트 인젝션·자동화 공격 방어(PHOENIX AI Shield) 구축」 옵션으로 미리 채워집니다.
+- 검사: `python3 phoenix-astra/tests/test_site.py` [29] (페이지·다운로드 지문·브라우저 엔진과 Python 판정 일치·생성기 재현성), `python3 phoenix-astra/code/test_ai_shield.py` (64개).
+- 정직 고지: 자체 규칙 기반 1차 방어이며 상용 백신·WAF·정보보호 인증을 대체하지 않습니다. 100% 방어를 보장하지 않고 오탐 가능성도 페이지에 적었습니다.
+
 ## 관련 자산
 
 - 실행계획서: `PHOENIX_EXECUTION_PLAN.md` (비공개 작업 저장소)
