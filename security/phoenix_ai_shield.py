@@ -952,7 +952,10 @@ def _read_text_arg(args) -> str:
     if args.file:
         if args.file == "-":
             return sys.stdin.read()
-        return Path(args.file).read_text(encoding="utf-8", errors="replace")
+        try:
+            return Path(args.file).read_text(encoding="utf-8", errors="replace")
+        except OSError as exc:
+            sys.exit("파일을 읽을 수 없습니다: %s (%s)" % (args.file, exc))
     return sys.stdin.read()
 
 
@@ -999,7 +1002,10 @@ def cmd_serve(args) -> int:
 
 
 def cmd_hash(args) -> int:
-    manifest = seal_files(args.file)
+    try:
+        manifest = seal_files(args.file)
+    except OSError as exc:
+        sys.exit("파일을 읽을 수 없습니다: %s" % exc)
     manifest["_base_dir"] = str(Path.cwd())
     if args.out:
         Path(args.out).write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -1011,7 +1017,12 @@ def cmd_hash(args) -> int:
 
 def cmd_verify(args) -> int:
     manifest_path = Path(args.manifest)
-    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except OSError as exc:
+        sys.exit("manifest 를 읽을 수 없습니다: %s (%s)" % (manifest_path, exc))
+    except json.JSONDecodeError as exc:
+        sys.exit("manifest 형식이 아닙니다: %s (%s)" % (manifest_path, exc))
     manifest["_base_dir"] = str(manifest_path.parent.resolve())
     report = verify_manifest(manifest)
     _print_json(report, pretty=True)
