@@ -1059,7 +1059,12 @@ footer{padding:44px 0 40px;margin-top:26px;border-top:1px solid var(--line)}
     $('fMemo').value = '';
   });
 
+  // ---- 초기화 ----
+  fillOptions();
+  updateTotal();
+
   // 주소의 ?pick=상품&opt=옵션 으로 주문서를 미리 채운다 (예: /pay/?pick=automation-build&opt=shield)
+  // 초기화 뒤에 실행해야 선택이 지워지지 않는다.
   try {
     var query = new URLSearchParams(window.location.search);
     var pickId = query.get('pick'), optId = query.get('opt');
@@ -1072,10 +1077,6 @@ footer{padding:44px 0 40px;margin-top:26px;border-top:1px solid var(--line)}
       }
     }
   } catch (err) {}
-
-  // ---- 초기화 ----
-  fillOptions();
-  updateTotal();
 })();
 </script>
 </body>
