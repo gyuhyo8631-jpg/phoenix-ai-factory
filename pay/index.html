@@ -1,7 +1,7 @@
 <!-- 생성 파일: 손으로 고치지 마세요.
      생성기: phoenix-astra/tools/build-pay.py
-     데이터: phoenix-astra/data/pay.json (updated 2026-12-16)
-     입금 계좌: 미등록(회신 안내 표시) — 비어 있으면 '주문 접수 시 메일 회신' 안내를 표시한다. 가짜 계좌·가짜 후기·보장 문구 금지. -->
+     데이터: phoenix-astra/data/pay.json (updated 2026-12-18)
+     입금 계좌: 등록됨 — 비어 있으면 '주문 접수 시 메일 회신' 안내를 표시한다. 가짜 계좌·가짜 후기·보장 문구 금지. -->
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -223,6 +223,7 @@ details.pwarn li{margin:4px 0}
 .acct dt{color:var(--dim2);font-size:12.5px}
 .acct dd{margin:0;font-family:var(--mono);font-weight:700}
 .copybox{position:fixed;left:-9999px;top:0}
+.deposit .btn{margin-top:10px;padding:8px 13px;font-size:12.5px;font-weight:700;background:rgba(0,0,0,.22)}
 
 /* ---------- 안내 ---------- */
 .steps{margin:0;padding:0;list-style:none;counter-reset:s}
@@ -280,7 +281,7 @@ footer{padding:44px 0 40px;margin-top:26px;border-top:1px solid var(--line)}
   <!-- ================= HERO ================= -->
   <section class="hero">
     <div class="wrap">
-      <span class="kicker"><span class="dot"></span>ORDER · 2026-12-16</span>
+      <span class="kicker"><span class="dot"></span>ORDER · 2026-12-18</span>
       <h1>고르고, <span class="fire">주문서를 만들고</span>,<br>메일로 보내면 끝.</h1>
       <p class="lead">
         네 가지 상품을 이 한 페이지에서 주문합니다. 상품과 수량을 고르면 <b>주문번호(PHX-…)</b>와
@@ -523,7 +524,8 @@ footer{padding:44px 0 40px;margin-top:26px;border-top:1px solid var(--line)}
 
           <div class="deposit" id="tkDeposit">
             <span class="dk">무통장 입금 안내</span>
-            <p>입금 계좌는 주문 접수 시 gyuhyo8631@gmail.com 안내 메일로 즉시 회신됩니다</p>
+            <p>카카오페이증권 02010111668 (예금주 김규효)</p>
+            <button class="btn" id="tkAcctCopy" type="button">📋 계좌번호 복사</button>
             <p class="sub" id="tkDepositSub"></p>
           </div>
 
@@ -543,8 +545,9 @@ footer{padding:44px 0 40px;margin-top:26px;border-top:1px solid var(--line)}
           <ol class="steps">
             <li>① 상품·수량을 고르고 주문서를 만듭니다. 주문번호가 바로 발급됩니다.</li>
             <li>② 주문서를 메일로 보냅니다(버튼 한 번). 화면의 주문서를 복사해 문자로 보내도 됩니다.</li>
-            <li>③ 회신 메일로 입금 계좌와 최종 금액을 받습니다.</li>
-            <li>④ 입금이 확인되면 디지털 파일은 메일로, 산양삼·분양 상품은 일정 안내와 함께 처리됩니다.</li>
+            <li>③ 화면에 있는 입금 계좌로 총 결제 금액을 입금합니다. 입금자명은 주문자 이름과 같게 적어 주세요.</li>
+            <li>④ 배송비나 추가 금액이 필요한 상품은 입금 전에 회신 메일로 최종 금액과 일정을 먼저 확정합니다.</li>
+            <li>⑤ 입금이 확인되면 디지털 파일은 메일로, 산양삼·분양 상품은 일정 안내와 함께 처리됩니다.</li>
           </ol>
           <p class="note">입금 전에 금액·일정을 먼저 확인하고 싶으시면, 주문서의 요청사항에 그대로 적어 보내 주세요.</p>
         </div>
@@ -558,15 +561,20 @@ footer{padding:44px 0 40px;margin-top:26px;border-top:1px solid var(--line)}
     <div class="wrap">
       <div class="sec-head">
         <span class="kicker">03 · 입금</span>
-        <h2>무통장 입금 — 계좌는 주문 회신으로</h2>
+        <h2>무통장 입금 — 아래 계좌로 입금합니다</h2>
       </div>
       <div class="card">
         <div class="deposit" style="margin-top:0">
           <span class="dk">입금 계좌</span>
-          <p>입금 계좌는 주문 접수 시 gyuhyo8631@gmail.com 안내 메일로 즉시 회신됩니다</p>
-          <p class="sub">대표자 계좌를 이 페이지에 아직 넣지 않았습니다. 주문서를 메일로 보내면 담당자가 계좌와 입금 금액을 회신하고, 입금이 확인된 뒤 파일·상품을 보냅니다.</p>
+          <dl class="acct">
+            <dt>은행</dt><dd>카카오페이증권</dd>
+            <dt>계좌번호</dt><dd>02010111668</dd>
+            <dt>예금주</dt><dd>김규효</dd>
+          </dl>
+          <button class="btn" id="acctCopy" type="button" data-acct="02010111668">📋 계좌번호 복사</button>
+          <p class="sub">위 계좌로 총 결제 금액을 입금하고, 입금자명은 주문서의 주문자 이름과 같게 적어 주세요. 입금이 확인되면 메일로 처리 결과와 일정을 보냅니다.</p>
         </div>
-        <p class="note warn" style="margin-top:14px">이 페이지는 카드 결제(PG)를 붙이지 않았습니다. 자동 결제·자동 승인은 없고, 모든 주문은 사람이 확인한 뒤 진행합니다. 결제 전에 금액·일정·환불 조건을 회신 메일에서 먼저 확인하세요.</p>
+        <p class="note warn" style="margin-top:14px">이 페이지는 카드 결제(PG)를 붙이지 않았습니다. 자동 결제·자동 승인은 없고, 모든 주문은 사람이 확인한 뒤 진행합니다. 입금 계좌는 이 페이지에 적힌 계좌가 기준입니다 — 다른 계좌로 입금을 요구받으면 입금 전에 gyuhyo8631@gmail.com 으로 확인하세요. 결제 전에 금액·일정·환불 조건을 회신 메일에서 먼저 확인하세요.</p>
         <div class="hr"></div>
         <div class="sec-head" style="margin-bottom:8px">
           <h3>주문 → 입금 → 전달 흐름</h3>
@@ -577,9 +585,9 @@ footer{padding:44px 0 40px;margin-top:26px;border-top:1px solid var(--line)}
             <tbody>
               <tr><td>1. 주문서 생성</td><td>이 화면에서 주문번호·총액이 만들어집니다(저장 없음)</td><td>고객(브라우저)</td></tr>
               <tr><td>2. 메일 발송</td><td>주문서가 gyuhyo8631@gmail.com 로 접수됩니다</td><td>고객</td></tr>
-              <tr><td>3. 회신</td><td>입금 계좌·최종 금액(배송비 포함)·일정을 회신합니다</td><td>판매자</td></tr>
-              <tr><td>4. 입금</td><td>회신받은 계좌로 입금합니다</td><td>고객</td></tr>
-              <tr><td>5. 전달</td><td>디지털 파일은 메일로, 산양삼·분양은 일정 안내와 함께 처리</td><td>판매자</td></tr>
+              <tr><td>3. 입금</td><td>화면에 있는 입금 계좌로 총 결제 금액을 입금합니다(입금자명 = 주문자 이름)</td><td>고객</td></tr>
+              <tr><td>4. 회신</td><td>배송비·추가 금액·발송 일정은 메일로 확정해 드립니다</td><td>판매자</td></tr>
+              <tr><td>5. 전달</td><td>입금 확인 후 디지털 파일은 메일로, 산양삼·분양은 일정 안내와 함께 처리</td><td>판매자</td></tr>
             </tbody>
           </table>
         </div>
@@ -634,7 +642,7 @@ footer{padding:44px 0 40px;margin-top:26px;border-top:1px solid var(--line)}
       </div>
       <p class="tiny" style="margin-top:12px">
         PHOENIX AI GROUP · 대표 김규효 · gyuhyo8631@gmail.com<br>
-        이 페이지는 카드 자동결제(PG)를 쓰지 않습니다. 표시 가격은 2026-12-16 기준이며, 결제 전 회신 메일에서 최종 조건을 확인합니다.
+        이 페이지는 카드 자동결제(PG)를 쓰지 않습니다. 표시 가격은 2026-12-18 기준이며, 결제 전 회신 메일에서 최종 조건을 확인합니다.
       </p>
     </div>
   </footer>
@@ -642,8 +650,8 @@ footer{padding:44px 0 40px;margin-top:26px;border-top:1px solid var(--line)}
 
 <script type="application/json" id="payData">{
   "version": 1,
-  "updated": "2026-12-16",
-  "note": "통합 주문·결제 허브(https://ai.phoenix-uos.com/pay/)의 단일 데이터 파일. 상품·가격·안내 문구는 여기서만 고치고 'python3 phoenix-astra/tools/build-pay.py' 로 페이지를 다시 만든 뒤 푸시한다. payment.bank 의 세 칸(bankName·accountNumber·accountHolder)을 모두 채우면 입금 계좌 박스가 실제 계좌로 바뀌고, 비어 있으면 '입금 계좌는 주문 접수 시 메일로 회신' 안내가 그대로 표시된다. 확인하지 않은 가격·계좌·재고를 넣지 않는다.",
+  "updated": "2026-12-18",
+  "note": "통합 주문·결제 허브(https://ai.phoenix-uos.com/pay/)의 단일 데이터 파일. 상품·가격·안내 문구는 여기서만 고치고 'python3 phoenix-astra/tools/build-pay.py' 로 페이지를 다시 만든 뒤 푸시한다. payment.bank 의 세 칸(bankName·accountNumber·accountHolder)에 대표자 계좌(카카오페이증권 02010111668 · 김규효)를 채워 두었고, 세 칸 중 하나라도 비우면 '입금 계좌는 주문 접수 시 메일로 회신' 안내로 자동 전환된다. 확인하지 않은 가격·계좌·재고를 넣지 않는다.",
   "shop": {
     "name": "PHOENIX AI GROUP",
     "owner": "김규효",
@@ -657,19 +665,21 @@ footer{padding:44px 0 40px;margin-top:26px;border-top:1px solid var(--line)}
   "payment": {
     "method": "무통장 입금",
     "bank": {
-      "bankName": "",
-      "accountNumber": "",
-      "accountHolder": ""
+      "bankName": "카카오페이증권",
+      "accountNumber": "02010111668",
+      "accountHolder": "김규효"
     },
+    "accountNote": "위 계좌로 총 결제 금액을 입금하고, 입금자명은 주문서의 주문자 이름과 같게 적어 주세요. 입금이 확인되면 메일로 처리 결과와 일정을 보냅니다.",
     "pendingLine": "입금 계좌는 주문 접수 시 gyuhyo8631@gmail.com 안내 메일로 즉시 회신됩니다",
     "pendingDetail": "대표자 계좌를 이 페이지에 아직 넣지 않았습니다. 주문서를 메일로 보내면 담당자가 계좌와 입금 금액을 회신하고, 입금이 확인된 뒤 파일·상품을 보냅니다.",
     "steps": [
       "① 상품·수량을 고르고 주문서를 만듭니다. 주문번호가 바로 발급됩니다.",
       "② 주문서를 메일로 보냅니다(버튼 한 번). 화면의 주문서를 복사해 문자로 보내도 됩니다.",
-      "③ 회신 메일로 입금 계좌와 최종 금액을 받습니다.",
-      "④ 입금이 확인되면 디지털 파일은 메일로, 산양삼·분양 상품은 일정 안내와 함께 처리됩니다."
+      "③ 화면에 있는 입금 계좌로 총 결제 금액을 입금합니다. 입금자명은 주문자 이름과 같게 적어 주세요.",
+      "④ 배송비나 추가 금액이 필요한 상품은 입금 전에 회신 메일로 최종 금액과 일정을 먼저 확정합니다.",
+      "⑤ 입금이 확인되면 디지털 파일은 메일로, 산양삼·분양 상품은 일정 안내와 함께 처리됩니다."
     ],
-    "honesty": "이 페이지는 카드 결제(PG)를 붙이지 않았습니다. 자동 결제·자동 승인은 없고, 모든 주문은 사람이 확인한 뒤 진행합니다. 결제 전에 금액·일정·환불 조건을 회신 메일에서 먼저 확인하세요.",
+    "honesty": "이 페이지는 카드 결제(PG)를 붙이지 않았습니다. 자동 결제·자동 승인은 없고, 모든 주문은 사람이 확인한 뒤 진행합니다. 입금 계좌는 이 페이지에 적힌 계좌가 기준입니다 — 다른 계좌로 입금을 요구받으면 입금 전에 gyuhyo8631@gmail.com 으로 확인하세요. 결제 전에 금액·일정·환불 조건을 회신 메일에서 먼저 확인하세요.",
     "refund": "디지털 파일은 다운로드 링크를 받은 뒤에는 환불하지 않습니다(파일 특성). 산양삼·분양 상품의 교환·환불 조건은 주문 회신 메일과 상품 안내에 함께 적습니다.",
     "tax": "표시 금액은 부가세를 따로 더하지 않은 판매가입니다. 사업자등록·세금계산서 발행 여부는 주문 회신 때 확인해 드립니다."
   },
@@ -838,6 +848,16 @@ footer{padding:44px 0 40px;margin-top:26px;border-top:1px solid var(--line)}
   var $ = function(id){ return document.getElementById(id); };
   var won = function(n){ return (n||0).toLocaleString('ko-KR') + '원'; };
 
+  // ---- 입금 계좌 (data/pay.json 의 payment.bank) ----
+  var BANK = (DATA.payment && DATA.payment.bank) || {};
+  var ACCT_READY = !!(BANK.bankName && BANK.accountNumber && BANK.accountHolder);
+  var ACCT_NUMBER = ACCT_READY ? String(BANK.accountNumber) : '';
+  var ACCT_LINE = ACCT_READY
+    ? (BANK.bankName + ' ' + BANK.accountNumber + ' (예금주 ' + BANK.accountHolder + ')')
+    : '';
+  var ACCT_NOTE = ACCT_READY ? (DATA.payment.accountNote || '')
+                             : (DATA.payment.pendingDetail || '');
+
   function byId(id){ for (var i=0;i<PRODUCTS.length;i++) if (PRODUCTS[i].id===id) return PRODUCTS[i]; return null; }
   function optOf(p, oid){ if(!p) return null; for (var i=0;i<(p.options||[]).length;i++) if(p.options[i].id===oid) return p.options[i]; return null; }
   function optPrice(p, o){
@@ -983,7 +1003,12 @@ footer{padding:44px 0 40px;margin-top:26px;border-top:1px solid var(--line)}
     if (o.total === null){
       L.push('이 주문은 문의 접수입니다. 견적 확정 후 입금을 안내합니다.');
     } else {
-      L.push('무통장 입금 · 입금 계좌는 이 메일에 회신으로 안내됩니다');
+      if (ACCT_READY){
+        L.push('무통장 입금 · ' + ACCT_LINE);
+        L.push('입금자명 : ' + o.name + ' (주문자 이름과 같게)');
+      } else {
+        L.push('무통장 입금 · 입금 계좌는 이 메일에 회신으로 안내됩니다');
+      }
       L.push('합계 : ' + won(o.total));
     }
     L.push('');
@@ -1010,7 +1035,7 @@ footer{padding:44px 0 40px;margin-top:26px;border-top:1px solid var(--line)}
     $('tkEmail').textContent = o.email;
     $('tkDepositSub').textContent = o.total === null
       ? '이 주문은 결제가 아니라 문의 접수입니다. 범위와 일정을 확인한 뒤 견적과 입금 계좌를 보내드립니다.'
-      : (DATA.payment.pendingDetail || '');
+      : ACCT_NOTE;
 
     var subject = '[주문] ' + o.no + ' · ' + o.product;
     $('tkMail').setAttribute('href',
@@ -1030,17 +1055,30 @@ footer{padding:44px 0 40px;margin-top:26px;border-top:1px solid var(--line)}
 
   $('tkCopy').addEventListener('click', function(){
     if (!current) return;
-    var text = orderText(current);
+    copyText(orderText(current), $('tkCopy'), '✅ 복사했습니다');
+  });
+
+  // 계좌번호 복사 (입금 안내 박스 · 주문서 박스). 계좌가 비어 있으면 복사 버튼을 숨긴다.
+  [['acctCopy', ''], ['tkAcctCopy', '']].forEach(function(pair){
+    var b = $(pair[0]);
+    if (!b) return;
+    if (!ACCT_READY){ if (b.style) b.style.display = 'none'; return; }
+    b.addEventListener('click', function(){
+      copyText(b.getAttribute('data-acct') || ACCT_NUMBER, b, '✅ 계좌번호를 복사했습니다');
+    });
+  });
+
+  function copyText(text, btn, okLabel){
     var done = function(){
-      var b = $('tkCopy');
-      var old = b.textContent;
-      b.textContent = '✅ 복사했습니다';
-      setTimeout(function(){ b.textContent = old; }, 1800);
+      if (!btn) return;
+      var old = btn.textContent;
+      btn.textContent = okLabel;
+      setTimeout(function(){ btn.textContent = old; }, 1800);
     };
     if (navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(text).then(done, function(){ legacyCopy(text, done); });
     } else { legacyCopy(text, done); }
-  });
+  }
 
   function legacyCopy(text, done){
     var area = $('copyArea');
